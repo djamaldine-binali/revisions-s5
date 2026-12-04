@@ -21,6 +21,7 @@ export const DOCS = {
   "sta-cm1": { subject: "sta", title: "Stats · CM1 · Le modèle linéaire et la régression simple" },
   "sta-td1": { subject: "sta", title: "Stats · TD1 · Comparer des groupes" },
   "sta-cm2": { subject: "sta", title: "Stats · CM2 · Tester une régression linéaire simple" },
+  "sta-td2": { subject: "sta", title: "Stats · TD2 · Le dégoût et la condamnation morale" },
   "sta-dossier": { subject: "sta", title: "Stats · Le dossier, mode d'emploi" },
   "cli-cm1": { subject: "cli", title: "Clinique · CM1 · Psychanalyse et psychiatrie : l'épistémologie" },
   "cli-td1": { subject: "cli", title: "Clinique · TD1 · La folie et la normalité" },
@@ -106,7 +107,7 @@ export const PLAN = [
     { s: "sta", text: "CM1 + refaire le TD1 sans regarder la correction", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), section(1447503, "TD 1")] },
   ] },
   { date: "2026-12-22", tasks: [
-    { s: "sta", text: "CM2 + TD2 (régression simple)", links: [doc("sta-cm2", "Fiche CM2"), section(1447507, "TD 2")] },
+    { s: "sta", text: "CM2 + TD2 (régression simple)", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), section(1447507, "TD 2")] },
     { s: "mep", text: "CM1 : introduction", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1")] },
   ] },
   { date: "2026-12-23", tasks: [

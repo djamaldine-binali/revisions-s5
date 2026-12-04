@@ -1,0 +1,76 @@
+const CACHE = "revisions-s5";
+const SHELL = [
+  "./",
+  "index.html",
+  "app.css",
+  "app.js",
+  "data.js",
+  "docs/pages.js",
+  "fonts/PatrickHand-Regular.woff2",
+  "manifest.webmanifest",
+  "icons/icon.svg",
+  "icons/icon-192.png",
+  "icons/apple-touch-icon.png",
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting()),
+  );
+});
+
+self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  // Sheet images carry their version in ?v=, so a cached copy is never stale.
+  if (url.pathname.endsWith(".jpg") && url.searchParams.has("v")) {
+    event.respondWith(caches.match(request).then((cached) => cached ?? fetch(request)));
+    return;
+  }
+  event.respondWith(networkFirst(event));
+});
+
+// Network first so a new plan shows up as soon as the tablet is online.
+async function networkFirst(event) {
+  const { request } = event;
+  try {
+    const response = await fetch(request, { cache: "no-cache" });
+    if (response.ok) {
+      const copy = response.clone();
+      event.waitUntil(caches.open(CACHE).then((cache) => cache.put(request, copy)));
+    }
+    return response;
+  } catch {
+    const cached = await caches.match(request, { ignoreSearch: request.mode === "navigate" });
+    return cached ?? Response.error();
+  }
+}
+
+self.addEventListener("message", (event) => {
+  if (event.data === "save-docs") event.waitUntil(saveDocs());
+});
+
+// Keeps every sheet on the tablet so it can be read offline, and drops old versions.
+async function saveDocs() {
+  const response = await fetch("docs/files.json", { cache: "no-cache" });
+  const wanted = new Set((await response.json()).map((file) => new URL(file, self.registration.scope).href));
+  const cache = await caches.open(CACHE);
+
+  for (const request of await cache.keys()) {
+    const url = new URL(request.url);
+    if (url.pathname.endsWith(".jpg") && !wanted.has(url.href)) await cache.delete(request);
+  }
+
+  const missing = [];
+  for (const url of wanted) {
+    if (!(await cache.match(url))) missing.push(url);
+  }
+  // A failed image is simply fetched again the next time the app opens.
+  await Promise.allSettled(missing.map((url) => cache.add(url)));
+}

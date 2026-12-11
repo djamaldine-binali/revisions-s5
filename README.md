@@ -14,7 +14,13 @@ Then open http://localhost:8765. ES modules and the service worker do not work f
 
 ## Update the plan
 
-Everything the planning shows lives in `data.js` (`PLAN`, one entry per day). Links are either `doc("id", "label")` for a sheet of `DOCS`, or an AMeTICE link built with `mod()` / `section()`.
+Everything the planning shows lives in `data.js` (`PLAN`, one entry per day). Links are `doc("id", "label")` for a sheet of `DOCS`, `quiz("id", "label")` for a quiz, or an AMeTICE link built with `mod()` / `section()` / `course()`.
+
+A task with a `learn` label is a first pass on new material: the app shows it again as a short recall 1, 3 and 7 days later (3 random questions of the task's quiz, or its sheet); a recall that falls on an exam or rest day moves to the next working day.
+
+## Quizzes
+
+`quizzes.js` holds one entry per part of a course, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions.
 
 ## Regenerate the sheet images
 

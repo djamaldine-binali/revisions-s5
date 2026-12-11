@@ -1,7 +1,8 @@
 import { SUBJECTS, DOCS, PLAN } from "./data.js";
+import { QUIZZES, FORMATS } from "./quizzes.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
 
-const VIEWS = ["aujourdhui", "planning", "programme", "doc"];
+const VIEWS = ["aujourdhui", "planning", "quiz", "programme", "doc"];
 const PAGE_WIDTH = 1600;
 
 function el(tag, attrs = {}, ...children) {
@@ -59,6 +60,7 @@ const planByDate = new Map(PLAN.map((day) => [day.date, day]));
 
 function linkNode(link) {
   if (link.doc) return el("a", { href: `#doc/${link.doc}` }, link.label);
+  if (link.quiz) return el("a", { href: `#quiz/${link.quiz}`, class: "quiz-link" }, link.label);
   return el("a", { href: link.url, target: "_blank", rel: "noopener", class: "out" }, link.label, el("span", { class: "visually-hidden" }, " (AMeTICE, nouvel onglet)"));
 }
 
@@ -74,12 +76,73 @@ function taskNode(task) {
   );
 }
 
-function dayContent(day) {
+// Spaced repetition: what was learnt comes back as a short recall 1, 3 and 7 days
+// later. A recall that falls on an exam or rest day moves to the next working day.
+const RECALL_OFFSETS = [1, 3, 7];
+const RECALL_LOOKBACK = 12;
+
+function recallDate(learnDate, offset) {
+  let key = addDays(learnDate, offset);
+  while (planByDate.get(key)?.kind) key = addDays(key, 1);
+  return key;
+}
+
+function recallWhen(days) {
+  if (days === 1) return "vu hier";
+  if (days === 7) return "vu il y a une semaine";
+  return `vu il y a ${days} jours`;
+}
+
+function recallsFor(day) {
+  if (day.kind) return [];
+  const recalls = [];
+  for (let back = 1; back <= RECALL_LOOKBACK; back++) {
+    const earlier = planByDate.get(addDays(day.date, -back));
+    for (const task of earlier?.tasks ?? []) {
+      if (!task.learn) continue;
+      if (RECALL_OFFSETS.some((offset) => recallDate(earlier.date, offset) === day.date)) {
+        recalls.push({ task, when: recallWhen(back) });
+      }
+    }
+  }
+  return recalls;
+}
+
+function recallLink(task) {
+  const quizLink = task.links?.find((link) => link.quiz);
+  if (quizLink) return el("a", { href: `#quiz/${quizLink.quiz}/3`, class: "quiz-link" }, "3 questions");
+  const first = task.links?.[0];
+  return first ? linkNode({ ...first, label: `de mémoire, puis ${first.label}` }) : null;
+}
+
+function recallNode(recalls) {
+  return el(
+    "div",
+    { class: "recall" },
+    el("h3", {}, "Rappel · 20 à 30 min"),
+    el("p", { class: "label muted" }, "Pour chaque ligne : 3 questions du quiz, ou redire de mémoire l'essentiel puis vérifier."),
+    el("ul", {}, recalls.map(({ task, when }) => el(
+      "li",
+      { class: task.s },
+      el("span", { class: "what" }, `${SUBJECTS[task.s]} · ${task.learn}`),
+      el("span", { class: "label muted" }, ` (${when})`),
+      el("span", { class: "links" }, recallLink(task)),
+    ))),
+  );
+}
+
+function dayContent(day, { compact = false } = {}) {
   const parts = [];
   if (day.classes) parts.push(el("p", { class: "classes" }, `Cours : ${day.classes}`));
   if (day.kind === "exam") parts.push(el("div", { class: "exam-card" }, el("div", { class: "title" }, day.title), day.note ? el("p", {}, day.note) : null));
   if (day.kind === "rest") parts.push(el("p", { class: "state" }, day.title));
   for (const task of day.tasks ?? []) parts.push(taskNode(task));
+  const recalls = recallsFor(day);
+  if (recalls.length && compact) {
+    parts.push(el("p", { class: "classes" }, `Rappel : ${recalls.map(({ task }) => `${SUBJECTS[task.s]} ${task.learn}`).join(", ")}`));
+  } else if (recalls.length) {
+    parts.push(recallNode(recalls));
+  }
   if (day.note && day.kind !== "exam") parts.push(el("p", { class: "classes" }, day.note));
   return parts;
 }
@@ -107,7 +170,7 @@ function renderToday() {
   if (today > last) {
     main.append(
       el("h1", {}, "Les derniers examens"),
-      el("p", { class: "state" }, "Le planning jour par jour est fini. Les dates des autres examens et leurs trois derniers jours de révision sont dans le planning."),
+      el("p", { class: "state" }, "Le planning jour par jour est fini. Pour chaque examen qui reste, ses trois derniers jours de révision sont en bas du planning."),
       el("div", { class: "links" }, el("a", { href: "#planning" }, "Voir le planning")),
     );
   } else {
@@ -120,7 +183,7 @@ function renderToday() {
     const tomorrowKey = addDays(focusKey, 1);
     const tomorrow = planByDate.get(tomorrowKey);
     if (tomorrow) {
-      main.append(el("div", { class: "next" }, el("h3", {}, `Ensuite, ${longDate(tomorrowKey)}`), ...dayContent(tomorrow)));
+      main.append(el("div", { class: "next" }, el("h3", {}, `Ensuite, ${longDate(tomorrowKey)}`), ...dayContent(tomorrow, { compact: true })));
     }
   }
 
@@ -133,7 +196,8 @@ function renderToday() {
     { class: "postit", "aria-label": "Repère du jour" },
     el("div", { class: "day" }, longDate(today)),
     examLine ? el("p", {}, examLine) : null,
-    el("p", { class: "label" }, "Les autres dates d'examen ne sont pas encore publiées."),
+    el("p", { class: "label" }, "Examens du 4 au 16 janvier. La date de chaque matière n'est pas encore publiée, sauf la MEP."),
+    el("p", { class: "label" }, "Chaque jour : 2 séances d'1h30 (pause de 10 min au milieu de chacune), puis le rappel."),
   );
 
   view.replaceChildren(el("div", { class: "today" }, main, postit));
@@ -166,7 +230,7 @@ function renderPlanning() {
       if (key === today) classes.push("is-today");
       if (key < today) classes.push("is-past");
       const date = el("h3", { class: "date" }, key === today ? `${shortDate(key)} · aujourd'hui` : shortDate(key));
-      cells.push(el("div", { class: classes.join(" "), id: `jour-${key}` }, date, ...dayContent(day)));
+      cells.push(el("div", { class: classes.join(" "), id: `jour-${key}` }, date, ...dayContent(day, { compact: true })));
     }
     weeks.push(el("section", { class: isPastWeek ? "week is-past" : "week" }, el("h2", {}, `Semaine du ${shortDate(monday)}`), el("div", { class: "days" }, cells)));
   }
@@ -204,12 +268,236 @@ function renderDoc(id) {
   );
 }
 
+const QUIZ_SUBJECTS = [...new Set(Object.values(QUIZZES).map((part) => part.subject))];
+
+const QUIZ_EXAMS = {
+  neu: "QCM : 5 propositions, de 1 à 4 justes, points négatifs",
+  sta: "QCM d'1 h : 4 propositions, une seule juste, pas de points négatifs",
+  mep: "Lundi 11/01 : 40 vrai/faux + 1 question rédigée",
+  ang: "QCM d'1 h sur un texte : compréhension, cours, grammaire et vocabulaire",
+};
+
+function quizParts(subject) {
+  return Object.entries(QUIZZES).filter(([, part]) => part.subject === subject);
+}
+
+// A part id gives that quiz; a subject id gives all its parts in one exam-like
+// quiz (the written question stays apart).
+function findQuiz(id) {
+  if (Object.hasOwn(QUIZZES, id)) return QUIZZES[id];
+  if (!QUIZ_SUBJECTS.includes(id)) return null;
+  const parts = quizParts(id).map(([, part]) => part).filter((part) => part.format !== "written");
+  return {
+    subject: id,
+    format: parts[0].format,
+    title: "Quiz complet",
+    scope: parts.map((part) => part.scope).join(", "),
+    text: parts.find((part) => part.text)?.text,
+    questions: parts.flatMap((part) => part.questions),
+  };
+}
+
+function pickQuestions(questions, count) {
+  if (!count || count >= questions.length) return questions;
+  const indexes = questions.map((_, i) => i);
+  for (let i = indexes.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
+  }
+  return indexes.slice(0, count).sort((a, b) => a - b).map((i) => questions[i]);
+}
+
+function renderQuizList() {
+  const view = document.getElementById("view-quiz");
+  view.className = "";
+  const zones = QUIZ_SUBJECTS.map((subject) => {
+    const parts = quizParts(subject);
+    const items = parts.map(([id, part]) => el(
+      "li",
+      {},
+      el("a", { href: `#quiz/${id}` }, part.title),
+      el("span", { class: "label muted" }, ` · ${part.scope} · ${part.questions.length} ${part.format === "written" ? "sujets" : "questions"}`),
+    ));
+    const total = parts.filter(([, part]) => part.format !== "written").reduce((sum, [, part]) => sum + part.questions.length, 0);
+    return el(
+      "div",
+      { class: `zone ${subject}` },
+      el("h2", {}, SUBJECTS[subject], el("span", { class: "src" }, QUIZ_EXAMS[subject])),
+      el("div", { class: "card" },
+        el("ul", { class: "quiz-list" }, items),
+        parts.length > 1 ? el("div", { class: "links" }, el("a", { href: `#quiz/${subject}`, class: "quiz-link" }, `Quiz complet · ${total} questions`)) : null,
+      ),
+    );
+  });
+  view.replaceChildren(
+    el("h1", { class: "page-title" }, "Quiz"),
+    el("p", { class: "lead" }, "Chaque quiz reprend le format de l'examen de la matière, barème compris. La correction, avec l'explication et la source, s'affiche quand tu valides : essaie d'abord sans tes notes."),
+    el("p", { class: "label muted" }, "Neuro : les numéros de diapo sont ceux des pages du PDF, comme dans l'annonce du programme. Sociale A, Clinique et PPO n'ont pas de quiz : leur examen n'est pas un QCM (ou pas encore annoncé)."),
+    ...zones,
+  );
+}
+
+function optionLetter(format, index) {
+  return FORMATS[format].letters?.[index] ?? "";
+}
+
+function questionNode(question, index, format) {
+  const name = `q${index}`;
+  const legend = el("legend", {}, el("span", { class: "num" }, `${index + 1}.`), " ", question.q);
+  if (format === "written") {
+    const expect = el("ul", { class: "expect", hidden: true, tabindex: "-1" }, question.expect.map((item) => el("li", {}, el("label", {}, el("input", { type: "checkbox" }), " ", item))));
+    const reveal = el("button", { type: "button", class: "reveal" }, "Voir ce qui est attendu");
+    reveal.addEventListener("click", () => {
+      expect.hidden = false;
+      reveal.remove();
+      expect.focus();
+    });
+    return el("fieldset", { class: "question" }, legend, el("textarea", { rows: 8, "aria-label": "Ta réponse (rien n'est enregistré)" }), reveal, expect, el("p", { class: "label muted src-line" }, `Source : ${question.src}`));
+  }
+  const choices = format === "truefalse" ? ["Vrai", "Faux"] : question.options;
+  const type = format === "multi" ? "checkbox" : "radio";
+  return el(
+    "fieldset",
+    { class: "question", "data-index": index },
+    legend,
+    el("div", { class: "options" }, choices.map((choice, i) => el(
+      "label",
+      { class: "option" },
+      el("input", { type, name, value: i }),
+      format === "truefalse" ? null : el("span", { class: "letter" }, optionLetter(format, i)),
+      el("span", {}, choice),
+    ))),
+  );
+}
+
+function correctIndexes(question, format) {
+  if (format === "multi") return question.answer;
+  if (format === "truefalse") return [question.answer ? 0 : 1];
+  return [question.answer];
+}
+
+// Neuro answer sheet: the correct options share +1, the wrong ones share −1.
+function questionScore(format, correct, checked) {
+  if (format !== "multi") return checked.length === 1 && correct.includes(checked[0]) ? 1 : 0;
+  const good = checked.filter((i) => correct.includes(i)).length;
+  const bad = checked.length - good;
+  return good / correct.length - bad / (5 - correct.length);
+}
+
+function formatPoints(value) {
+  return value.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+}
+
+function correctQuiz(form, questions, format) {
+  let total = 0;
+  let blank = 0;
+  form.querySelectorAll("fieldset.question").forEach((fieldset, index) => {
+    const question = questions[index];
+    const inputs = [...fieldset.querySelectorAll("input")];
+    const checked = inputs.filter((input) => input.checked).map((input) => Number(input.value));
+    const correct = correctIndexes(question, format);
+    const points = questionScore(format, correct, checked);
+    total += points;
+    if (!checked.length) blank++;
+    inputs.forEach((input, i) => {
+      input.disabled = true;
+      const label = input.closest("label");
+      if (correct.includes(i)) label.classList.add("right");
+      else if (input.checked) label.classList.add("wrong");
+    });
+    let verdict = "pas de réponse";
+    if (format === "multi") verdict = `${formatPoints(points)} point${Math.abs(points) > 1 ? "s" : ""}`;
+    else if (points) verdict = "juste";
+    else if (checked.length) verdict = "faux";
+    let answerText = correct.map((i) => optionLetter(format, i)).join(" ");
+    if (format === "truefalse") answerText = question.answer ? "vrai" : "faux";
+    fieldset.append(el(
+      "div",
+      { class: points === 1 ? "why ok" : "why" },
+      el("p", {}, el("b", {}, `${verdict} · réponse : ${answerText}`)),
+      el("p", {}, question.why),
+      el("p", { class: "label muted" }, `Source : ${question.src}`),
+    ));
+  });
+  const count = questions.length;
+  const onTwenty = (total / count) * 20;
+  const unit = format === "multi" ? "points" : "bonnes réponses";
+  return el(
+    "div",
+    { class: "score", tabindex: "-1" },
+    el("p", { class: "big-score" }, `${formatPoints(total)} / ${count} ${unit}, soit ${formatPoints(Math.round(onTwenty * 10) / 10)} / 20`),
+    el("p", { class: "label muted" }, `${blank} question${blank > 1 ? "s" : ""} sans réponse. La correction est sous chaque question.`),
+  );
+}
+
+function renderQuiz(id, count) {
+  const view = document.getElementById("view-quiz");
+  const quiz = findQuiz(id);
+  if (!quiz) {
+    view.className = "";
+    view.replaceChildren(el("p", { class: "state" }, "Ce quiz n'existe pas ou plus."), backButton());
+    return;
+  }
+  const questions = pickQuestions(quiz.questions, count);
+  const format = quiz.format;
+  const head = el(
+    "div",
+    { class: "quiz-head" },
+    el("div", { class: "viewer-head" }, backButton(), el("h1", {}, `${SUBJECTS[quiz.subject]} · ${quiz.title}`)),
+    el("p", {}, `${quiz.scope} · ${questions.length} question${questions.length > 1 ? "s" : ""}${questions.length < quiz.questions.length ? " tirées au sort" : ""}`),
+    el("p", { class: "label muted", lang: format === "english" ? "en" : undefined }, FORMATS[format].rule),
+  );
+  const text = quiz.text ? el(
+    "article",
+    { class: "exam-text", lang: "en" },
+    el("h2", {}, quiz.text.title),
+    quiz.text.paragraphs.map((paragraph) => el("p", {}, paragraph)),
+    el("p", { class: "label muted", lang: "fr" }, quiz.text.note),
+  ) : null;
+
+  let lastGroup = null;
+  const items = [];
+  questions.forEach((question, index) => {
+    if (question.group && question.group !== lastGroup) {
+      items.push(el("h2", { class: "group", lang: "en" }, question.group));
+      lastGroup = question.group;
+    }
+    items.push(questionNode(question, index, format));
+  });
+
+  if (format === "written") {
+    view.className = quiz.subject;
+    view.replaceChildren(head, el("div", { class: "quiz" }, items));
+    return;
+  }
+
+  const submit = el("button", { type: "submit", class: "submit", lang: "fr" }, "Valider mes réponses");
+  const form = el("form", { class: "quiz", lang: format === "english" ? "en" : undefined }, items, submit);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const score = correctQuiz(form, questions, format);
+    const again = el("button", { type: "button", class: "submit", lang: "fr" }, "Recommencer");
+    again.addEventListener("click", () => {
+      renderQuiz(id, count);
+      window.scrollTo(0, 0);
+      document.getElementById("main").focus({ preventScroll: true });
+    });
+    submit.replaceWith(again);
+    head.after(score);
+    score.focus({ preventScroll: true });
+    score.scrollIntoView({ block: "start" });
+  });
+  view.className = quiz.subject;
+  view.replaceChildren(head, text ?? "", form);
+}
+
 // Back goes through the history when the sheet was opened from the app, so the
 // browser's back gesture and this button stay in step.
 let openedFromApp = false;
 let currentView = null;
 let renderedDay = null;
 let planningScrollY = null;
+let onDetail = false;
 
 function backButton() {
   const button = el("button", { class: "back", type: "button" }, "← Retour");
@@ -220,7 +508,7 @@ function backButton() {
   return button;
 }
 
-function docIdFrom(param) {
+function decodeParam(param) {
   try {
     return decodeURIComponent(param ?? "");
   } catch {
@@ -229,12 +517,14 @@ function docIdFrom(param) {
 }
 
 function route() {
-  const [name, param] = (location.hash || "#aujourdhui").slice(1).split("/");
+  const [name, param, count] = (location.hash || "#aujourdhui").slice(1).split("/");
   const next = VIEWS.includes(name) ? name : "aujourdhui";
+  const detail = next === "doc" || (next === "quiz" && Boolean(param));
 
-  if (currentView === "planning" && next === "doc") planningScrollY = window.scrollY;
-  openedFromApp = next === "doc" && currentView !== null && currentView !== "doc";
-  const backFromDoc = currentView === "doc" && next === "planning" && planningScrollY !== null;
+  if (currentView === "planning" && detail) planningScrollY = window.scrollY;
+  openedFromApp = detail && currentView !== null && !onDetail;
+  const backFromDetail = onDetail && next === "planning" && planningScrollY !== null;
+  onDetail = detail;
   currentView = next;
   renderedDay = dayKey(new Date());
 
@@ -246,10 +536,14 @@ function route() {
 
   if (next === "aujourdhui") renderToday();
   if (next === "planning") renderPlanning();
-  if (next === "doc") renderDoc(docIdFrom(param));
+  if (next === "doc") renderDoc(decodeParam(param));
+  if (next === "quiz" && param) renderQuiz(decodeParam(param), Number(count) || 0);
+  else if (next === "quiz") renderQuizList();
 
-  if (backFromDoc) window.scrollTo(0, planningScrollY);
-  else if (next === "planning") document.getElementById(`jour-${renderedDay}`)?.scrollIntoView({ block: "center" });
+  if (backFromDetail) {
+    window.scrollTo(0, planningScrollY);
+    planningScrollY = null;
+  } else if (next === "planning") document.getElementById(`jour-${renderedDay}`)?.scrollIntoView({ block: "center" });
   else window.scrollTo(0, 0);
   document.getElementById("main").focus({ preventScroll: true });
 }

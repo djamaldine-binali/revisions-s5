@@ -22,6 +22,7 @@ SOURCES = {
     "sta-cm1": ("Statistiques/" + FICHES.format("Statistiques"), 1, 2),
     "sta-td1": ("Statistiques/" + FICHES.format("Statistiques"), 3, 4),
     "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 5, 8),
+    "sta-td2": ("Statistiques/" + FICHES.format("Statistiques"), 9, 10),
     "sta-dossier": ("Statistiques/Résumés/Fiche dossier - Statistiques.pdf", None, None),
     "cli-cm1": ("Clinique A/" + FICHES.format("Clinique A"), 1, 2),
     "cli-td1": ("Clinique A/" + FICHES.format("Clinique A"), 3, 4),

@@ -25,6 +25,7 @@
     <nav class="tabs" aria-label="Sections">
       <a href="#aujourdhui" data-tab="aujourdhui">Aujourd'hui</a>
       <a href="#planning" data-tab="planning">Planning</a>
+      <a href="#quiz" data-tab="quiz">Quiz</a>
       <a href="#programme" data-tab="programme">Ce qui tombe</a>
     </nav>
   </div>
@@ -36,47 +37,49 @@
 
   <section id="view-planning" hidden>
     <h1 class="page-title">Planning de révision</h1>
-    <p class="lead">Chaque matière est vue une première fois avant le 4 janvier, puis on s'entraîne au format de l'examen. Touche une séance pour ouvrir la fiche ou la page AMeTICE qui va avec. <span class="hl">Le planning sera remis dans l'ordre des examens dès que la convocation arrive.</span></p>
+    <p class="lead">Chaque jour, 2 séances d'1h30 de cours nouveau, et un rappel de 20 à 30 min de ce qui a été vu la veille, 3 jours avant et une semaine avant : on revoit souvent, sans tout relire. Toutes les matières sont vues une fois avant le 4 janvier, car les examens peuvent commencer ce jour-là ; ensuite, on s'entraîne au format de chaque examen. Touche une séance pour ouvrir la fiche, le quiz ou la page AMeTICE qui va avec. <span class="hl">Le planning sera remis dans l'ordre des examens dès que la convocation arrive.</span></p>
     <div id="weeks"></div>
 
-    <h2 class="section-title">Après le lundi 11 janvier</h2>
-    <p class="lead">Les dates des autres examens ne sont pas encore publiées. Devant chaque examen, garde ses trois derniers jours&nbsp;:</p>
+    <h2 class="section-title">Devant chaque examen</h2>
+    <p class="lead">Les examens ont lieu du 4 au 16 janvier, mais seule la date de la MEP est connue. Dès qu'une date tombe, garde ses trois derniers jours pour cette matière&nbsp;:</p>
     <div class="after">
-      <div class="task sta"><span class="subj label">Stats · QCM 1&nbsp;h</span><ul><li><b>J-3</b>&nbsp;: refaire un TD sans la correction.</li><li><b>J-2</b>&nbsp;: AMUQuiz + savoir lire une sortie JASP (R², F, β, p).</li><li><b>J-1</b>&nbsp;: tes fiches. Une seule bonne réponse, pas de points négatifs&nbsp;: réponds à tout.</li></ul></div>
+      <div class="task sta"><span class="subj label">Stats · QCM 1&nbsp;h</span><ul><li><b>J-3</b>&nbsp;: refaire un TD sans la correction.</li><li><b>J-2</b>&nbsp;: le <a href="#quiz/sta">quiz complet</a> en 1&nbsp;h + savoir lire une sortie JASP (R², F, β, p).</li><li><b>J-1</b>&nbsp;: tes fiches. Une seule bonne réponse, pas de points négatifs&nbsp;: réponds à tout.</li></ul></div>
       <div class="task cli"><span class="subj label">Clinique · dissertation 2&nbsp;h</span><ul><li><b>J-3</b>&nbsp;: un ancien sujet, plan détaillé en 30&nbsp;min.</li><li><b>J-2</b>&nbsp;: relire les lignes de correction&nbsp;: ce qui donne 10/20 et ce qui fait monter la note.</li><li><b>J-1</b>&nbsp;: CM1 à CM3, les auteurs et les dates clés.</li></ul></div>
-      <div class="task neu"><span class="subj label">Neuro · QCM</span><ul><li><b>J-3</b>&nbsp;: QCM d'entraînement.</li><li><b>J-2</b>&nbsp;: les diapos où tu t'es trompée.</li><li><b>J-1</b>&nbsp;: tes fiches + les expériences (animal, résultat). Points négatifs&nbsp;: dans le doute, ne coche pas.</li></ul></div>
-      <div class="task ppo"><span class="subj label">PPO · cas en 1h30</span><ul><li><b>J-3</b>&nbsp;: un cas rédigé en 1h30.</li><li><b>J-2</b>&nbsp;: les articles clés des codes de déontologie + les avis CNCDP.</li><li><b>J-1</b>&nbsp;: tes fiches CM1 à CM3 et les cours de décembre.</li></ul></div>
-      <div class="task soc"><span class="subj label">Sociale A</span><ul><li><b>J-3</b>&nbsp;: CM1 et CM2.</li><li><b>J-2</b>&nbsp;: CM3 (partie faite), TD1, CM de décembre.</li><li><b>J-1</b>&nbsp;: les définitions et les expériences de tes fiches.</li></ul></div>
-      <div class="task ang"><span class="subj label">Anglais · QCM 1&nbsp;h</span><ul><li><b>J-3</b>&nbsp;: CM1 à CM3 + pédagogie active.</li><li><b>J-2</b>&nbsp;: CM4, CM5 (voix passive).</li><li><b>J-1</b>&nbsp;: le mock exam et ses corrections.</li></ul></div>
+      <div class="task neu"><span class="subj label">Neuro · QCM</span><ul><li><b>J-3</b>&nbsp;: le <a href="#quiz/neu">quiz complet</a> + le QCM d'entraînement.</li><li><b>J-2</b>&nbsp;: les diapos où tu t'es trompée.</li><li><b>J-1</b>&nbsp;: tes fiches + les expériences (animal, résultat). Points négatifs&nbsp;: dans le doute, ne coche pas.</li></ul></div>
+      <div class="task ppo"><span class="subj label">PPO · cas en 1h30</span><ul><li><b>J-3</b>&nbsp;: un cas rédigé en 1h30.</li><li><b>J-2</b>&nbsp;: les articles clés des codes de déontologie + les avis CNCDP.</li><li><b>J-1</b>&nbsp;: tes fiches CM1 à CM3.</li></ul></div>
+      <div class="task soc"><span class="subj label">Sociale A</span><ul><li><b>J-3</b>&nbsp;: CM1 et CM2.</li><li><b>J-2</b>&nbsp;: CM3 (partie faite), TD1.</li><li><b>J-1</b>&nbsp;: les définitions et les expériences de tes fiches.</li></ul></div>
+      <div class="task ang"><span class="subj label">Anglais · QCM 1&nbsp;h</span><ul><li><b>J-3</b>&nbsp;: CM1 à CM5 + pédagogie active.</li><li><b>J-2</b>&nbsp;: l'<a href="#quiz/ang-blanc">examen blanc</a> de l'app + le lexique.</li><li><b>J-1</b>&nbsp;: le mock exam et ses corrections, la voix passive.</li></ul></div>
     </div>
   </section>
 
   <section id="view-programme" hidden>
     <h1 class="page-title">Ce qui tombe aux examens</h1>
-    <p class="lead">Avec les fermetures du campus, les profs ont réduit le programme. Le conseil de l'UFR du 19 novembre a fixé la règle&nbsp;: les cours <b>du 14/09 au 02/10</b> et <b>du 23/11 au 12/12</b>. Mais chaque responsable d'UE précise ce qui est évalué, et c'est son annonce qui compte.</p>
-    <p class="label muted"><span class="sure">sûr</span> = écrit par le ou la responsable de l'UE · <span class="flou">à vérifier</span> = pas encore précisé, ou ambigu · <span class="src">en prune</span> = qui l'a dit, et quand. Mis à jour le 4 décembre.</p>
+    <p class="lead">Avec les fermetures du campus, les profs ont réduit le programme. Le conseil de l'UFR du 19 novembre a fixé la règle, rappelée par mail le 4 décembre&nbsp;: les cours faits en présentiel <b>du 14/09 au 02/10</b>, et ceux faits en présentiel ou mis en ligne <b>du 23/11 au 11/12</b>, dernier jour du semestre. Chaque responsable d'UE précise ce qui est évalué, et c'est son annonce qui compte.</p>
+    <p class="label muted"><span class="sure">sûr</span> = écrit par le ou la responsable de l'UE · <span class="flou">à vérifier</span> = pas encore précisé, ou ambigu · <span class="src">en prune</span> = qui l'a dit, et quand. Mis à jour le 11 décembre (AMeTICE, messagerie, ADE, calendrier des épreuves).</p>
 
     <table class="recap">
       <thead><tr><th scope="col">Matière</th><th scope="col">Épreuve</th><th scope="col">Date</th><th scope="col">À réviser</th></tr></thead>
       <tbody>
         <tr class="ter"><td>TER Sociale B</td><td>Oral en groupe, sur Zoom</td><td><b>ven. 18/12</b></td><td>L'avancée du TER&nbsp;: bibliographie et ébauche de problématique <span class="sure">sûr</span></td></tr>
-        <tr class="sta"><td>Statistiques</td><td>Dossier (40&nbsp;%) puis QCM 1&nbsp;h (60&nbsp;%)</td><td><b>Dossier 14 → 20/12</b><br>QCM&nbsp;: pas encore publiée</td><td>CM&nbsp;1 à CM&nbsp;5 et leurs TD. <b>Pas</b> le CM&nbsp;6 <span class="sure">sûr</span></td></tr>
+        <tr class="sta"><td>Statistiques</td><td>Dossier (40&nbsp;%) puis QCM 1&nbsp;h (60&nbsp;%)</td><td><b>Dossier 14 → 20/12</b><br>QCM&nbsp;: entre le 4 et le 16/01</td><td>CM&nbsp;1 à CM&nbsp;5 et leurs TD. <b>Pas</b> le CM&nbsp;6 <span class="sure">sûr</span></td></tr>
         <tr class="mep"><td>MEP</td><td>40 vrai/faux + 1 question rédigée, 2&nbsp;h</td><td><b>lun. 11/01</b> 13h30-15h30</td><td>Tout le cours qui est sur AMeTICE <span class="sure">sûr</span></td></tr>
-        <tr class="cli"><td>Clinique A</td><td>Dissertation 2&nbsp;h (seule note)</td><td>pas encore publiée</td><td>Les CM des 3 premières semaines&nbsp;: CM&nbsp;1, 2, 3 <span class="sure">sûr</span></td></tr>
-        <tr class="neu"><td>Neurosciences 5</td><td>QCM</td><td>pas encore publiée</td><td>Diapos 1 à 41 + diapos 43 à 114 (les vidéos). <b>Pas</b> le cours de B. Truchet <span class="sure">sûr</span></td></tr>
-        <tr class="ppo"><td>Sociale PPO</td><td>Écrit 1h30, question longue sur un cas</td><td>pas encore publiée</td><td>CM et TD des 3 premières semaines + les cours de décembre <span class="flou">à vérifier pour décembre</span></td></tr>
-        <tr class="soc"><td>Sociale A</td><td>QCM ou questions ouvertes</td><td>pas encore publiée</td><td>CM&nbsp;1, 2, 3 (partie faite) + TD&nbsp;1, et sans doute les CM de décembre <span class="flou">à vérifier</span></td></tr>
-        <tr class="ang"><td>Anglais</td><td>QCM 1&nbsp;h sur un texte</td><td>janvier, jour pas encore publié</td><td>Tous les CM + les 4 heures de pédagogie active + le mock exam. <b>Pas</b> les TD&nbsp;1 à 4 <span class="sure">sûr</span></td></tr>
+        <tr class="cli"><td>Clinique A</td><td>Dissertation 2&nbsp;h (seule note)</td><td>entre le 4 et le 16/01</td><td>Les CM des 3 premières semaines&nbsp;: CM&nbsp;1, 2, 3 <span class="sure">sûr</span>, et le TD&nbsp;1 pour illustrer</td></tr>
+        <tr class="neu"><td>Neurosciences 5</td><td>QCM</td><td>entre le 4 et le 16/01</td><td>Diapos 1 à 41 + diapos 43 à 114 (les vidéos). <b>Pas</b> le cours de B. Truchet <span class="sure">sûr</span></td></tr>
+        <tr class="ppo"><td>Sociale PPO</td><td>Écrit 1h30, question longue sur un cas</td><td>entre le 4 et le 16/01</td><td>CM et TD des 3 premières semaines <span class="sure">sûr</span> + les cours de décembre <span class="flou">à vérifier</span></td></tr>
+        <tr class="soc"><td>Sociale A</td><td>QCM ou questions ouvertes</td><td>entre le 4 et le 16/01</td><td>CM&nbsp;1, 2, 3 (partie faite) + TD&nbsp;1, peut-être le CM du 4/12 <span class="flou">à vérifier</span></td></tr>
+        <tr class="ang"><td>Anglais</td><td>QCM 1&nbsp;h sur un texte</td><td>entre le 4 et le 16/01</td><td>Tous les CM + les 4 heures de pédagogie active + le mock exam. <b>Pas</b> les TD&nbsp;1 à 4 <span class="sure">sûr</span></td></tr>
       </tbody>
     </table>
 
     <div class="todo">
       <h2>À faire dès maintenant</h2>
+      <p>Répondre au sondage de F. Chaillan pour la dernière séance de révision de neuro sur Zoom&nbsp;: il ferme le 12/12 (lien en haut de la page du cours).</p>
       <p>Inscrire le groupe au créneau de l'oral du TER, si ce n'est pas fait.</p>
+      <p>Déposer le dossier de stats entre le 14/12 à 10h et le 20/12 à 23h59. Pour une question sur le cours, poster sur le forum avant le 20/12.</p>
       <p>Demander à F. Girandola le programme de Sociale A (CM d'Apostolidis du 20/11&nbsp;? où s'arrête le CM3&nbsp;? format&nbsp;?).</p>
       <p>Demander à V. Fointiat si les cours de PPO faits sur Zoom comptent.</p>
     </div>
-    <p class="label muted dates-note">Dates&nbsp;: le calendrier des épreuves de l'ENT et ADE sont encore vides pour janvier (vérifié le 4/12). Les années précédentes, la convocation est arrivée par mail mi-décembre.</p>
+    <p class="label muted dates-note">Dates&nbsp;: le site de l'ALLSH annonce les examens du 1<sup>er</sup> semestre <b>du 4 au 16 janvier 2027</b>, calendrier détaillé «&nbsp;en attente de publication&nbsp;». Le calendrier des épreuves de l'ENT et ADE sont encore vides, et ADE n'a plus aucun cours après le 11/12 (vérifié le 11/12). L'an dernier, la convocation est arrivée par mail le 11 décembre.</p>
 
     <div class="zone ter">
       <h2>TER Sociale B · oral <span class="src">HPS5U43 · vendredi 18 décembre</span></h2>
@@ -87,7 +90,7 @@
           <li>Ce qu'on attend&nbsp;: la bibliographie et une ébauche de problématique.</li>
           <li>Barème&nbsp;: introduction /4, revue de la littérature /9, méthode /2, références APA /2, qualités orales et support /3.</li></ul></div>
         <div class="card"><h3 class="out">À ne pas oublier</h3><ul>
-          <li>Répétition avec l'encadrante&nbsp;: <b>jeudi 10/12 à 8h30</b>.</li>
+          <li>B. Zouhri (8/12)&nbsp;: seules AMeTICE et la messagerie de l'université font foi, pas les groupes WhatsApp.</li>
           <li>Le groupe doit être inscrit sur le tableau des créneaux du 18/12 (lien sur AMeTICE). <span class="flou">à vérifier</span></li>
           <li>Tester Zoom avant&nbsp;: micro, caméra, partage d'écran.</li></ul></div>
       </div>
@@ -103,7 +106,10 @@
         <div class="card"><h3 class="out">Pas au programme</h3><ul>
           <li>Le <b>CM&nbsp;6</b> (analyses de médiation), et donc le TD&nbsp;6. <span class="sure">sûr</span></li></ul>
           <h3 class="in">Le dossier (40&nbsp;%)</h3><ul>
-          <li>Dépôt sur AMeTICE du <b>14/12 à 10h au 20/12 à 23h59</b>&nbsp;: rapport .pdf + fichier .jasp annoté. S'il en manque un, la note est 0.</li></ul></div>
+          <li>Dépôt sur AMeTICE du <b>14/12 à 10h au 20/12 à 23h59</b>&nbsp;: rapport .pdf + fichier .jasp annoté. S'il en manque un, la note est 0.</li></ul>
+          <h3 class="in">Nouveau depuis le 4/12</h3><ul>
+          <li>Un <b>AMUQuiz</b> de révision est en ligne. Il contient des questions sur le CM&nbsp;6&nbsp;: à ignorer. <span class="src">J. Béna, 4/12</span></li>
+          <li>La correction du TD&nbsp;4 est en ligne (2 PDF, 10/12).</li></ul></div>
       </div>
     </div>
 
@@ -116,7 +122,8 @@
         <div class="card"><h3 class="in">L'épreuve</h3><ul>
           <li><b>Lundi 11 janvier 2027, 13h30-15h30.</b> Salle sur le calendrier officiel.</li>
           <li><b>40 affirmations vrai/faux</b>, comme dans les AMUquiz.</li>
-          <li><b>1 question de cours rédigée</b> sur les étalonnages, la fidélité ou la validité&nbsp;: définir, décrire les procédures, donner des exemples. <span class="warn">⚠ une liste de mots-clés ne suffit pas.</span></li></ul></div>
+          <li><b>1 question de cours rédigée</b> sur les étalonnages, la fidélité ou la validité&nbsp;: définir, décrire les procédures, donner des exemples. <span class="warn">⚠ une liste de mots-clés ne suffit pas.</span></li>
+          <li>Un <b>examen blanc</b> (20 vrai/faux + une question sur la validité, 1&nbsp;h) a été posté le 7/12 avec le TD de révision. <span class="src">B. Dauvier, 7/12</span></li></ul></div>
       </div>
     </div>
 
@@ -129,7 +136,7 @@
           <li>Références majeures du CM&nbsp;1&nbsp;: Kapsambelis (2012), Bercherie (2004), Canguilhem.</li></ul></div>
         <div class="card"><h3 class="out">Pas obligatoire</h3><ul>
           <li>Tout ce qui a été vu ensuite (Freud, Lacan, paranoïa, TD&nbsp;2 à 6…)&nbsp;: possible <b>en conclusion</b> pour ouvrir, pas demandé.</li>
-          <li>Le TD&nbsp;1 (folie et normalité, lettre de Schreber) fait écho au CM&nbsp;1&nbsp;: utile pour illustrer. <span class="flou">à vérifier s'il est évalué</span></li></ul></div>
+          <li>Le TD&nbsp;1 (folie et normalité, lettre de Schreber) fait écho au CM&nbsp;1. La chargée de TD a fait le TD de révision du 10/12 sur «&nbsp;les trois premiers CM et le TD&nbsp;1&nbsp;». <span class="src">F. Gourdin, 8/12</span></li></ul></div>
       </div>
     </div>
 
@@ -139,7 +146,8 @@
         <div class="card"><h3 class="in">Au programme</h3><ul>
           <li>Le «&nbsp;Diaporama Cours complet&nbsp;» (version du 07/10)&nbsp;: <b>diapos 1 à 41</b> (on compte les pages du PDF&nbsp;: la 41<sup>e</sup>, le geai, porte le numéro 46) et <b>diapos 43 à 114</b>, qui sont les 4 vidéos.</li></ul></div>
         <div class="card"><h3 class="out">Pas au programme</h3><ul>
-          <li>Le cours de <b>B. Truchet</b>. <span class="sure">sûr</span></li></ul>
+          <li>Le cours de <b>B. Truchet</b>. <span class="sure">sûr</span></li>
+          <li>Pas de CM le 16/12. Une dernière séance de questions sur Zoom est en préparation (sondage jusqu'au 12/12).</li></ul>
           <h3 class="in">L'épreuve</h3><ul>
           <li>QCM à 5 propositions, de 1 à 4 justes, <span class="warn">⚠ points négatifs</span>&nbsp;: ne pas répondre au hasard.</li></ul></div>
       </div>
@@ -150,7 +158,8 @@
       <div class="two">
         <div class="card"><h3 class="in">Au programme</h3><ul>
           <li>Les <b>trois premières semaines</b>&nbsp;: CM&nbsp;1 + TD&nbsp;1 (le stage, ses objectifs), CM&nbsp;2 + TD&nbsp;2 (préparer et observer son stage), CM&nbsp;3 + TD&nbsp;3 (code de déontologie, avis de la CNCDP).</li>
-          <li><b>+ les cours d'ici la fin du semestre</b>&nbsp;: 2/12 et 3/12 (Zoom), 9/12, 11/12, 16/12. <span class="flou">à vérifier</span>&nbsp;: le 25/11, la prof parlait des contenus vus «&nbsp;en présentiel&nbsp;».</li></ul></div>
+          <li><b>+ les cours de décembre</b>&nbsp;: 2/12 et 3/12 sur Zoom. Aucun support n'est sur AMeTICE. <span class="flou">à vérifier</span>&nbsp;: la règle de l'UFR ne compte que le présentiel ou ce qui est mis en ligne.</li>
+          <li>Le cours du 9/12 portait sur le stage du S6, pas sur l'examen.</li></ul></div>
         <div class="card"><h3 class="out">Pas au programme</h3><ul>
           <li>Les <b>méthodes qualitatives</b> (CM des 7, 14 et 21/10 et leurs TD). <span class="sure">sûr</span></li>
           <li>Le CM «&nbsp;Observation&nbsp;» du 4/11, annulé.</li></ul>
@@ -163,12 +172,13 @@
       <h2>Sociale A · communication <span class="src">HPS5U39 · F. Girandola</span></h2>
       <div class="two">
         <div class="card"><h3 class="in">Ce qu'on sait</h3><ul>
-          <li>Pas encore d'annonce sur le programme. Avec la règle de l'UFR&nbsp;: CM&nbsp;1, CM&nbsp;2, CM&nbsp;3 (<b>seulement la partie faite</b>, la suite n'est pas évaluée), TD&nbsp;1, et les CM du 4/12 et du 11/12.</li>
+          <li>Toujours pas d'annonce sur le programme (vérifié le 11/12). Avec la règle de l'UFR&nbsp;: CM&nbsp;1, CM&nbsp;2, CM&nbsp;3 (<b>seulement la partie faite</b>), TD&nbsp;1, et peut-être le CM du 4/12, fait sur Zoom par V. Fointiat, sans support en ligne.</li>
+          <li>Le CM du 11/12 a été <b>annulé</b>. <span class="src">F. Girandola, 10/12</span></li>
           <li>Au CM&nbsp;1, d'après les notes d'une camarade&nbsp;: QCM ou questions ouvertes, pas de points négatifs.</li></ul></div>
         <div class="card"><h3 class="out">Pas au programme</h3><ul>
           <li>Le <b>TD&nbsp;2</b> et le <b>TD&nbsp;3</b>. <span class="sure">sûr</span> <span class="src">F. Girandola, 21/10</span></li></ul>
           <h3 class="out">À demander</h3><ul>
-          <li>Le CM de T. Apostolidis du 20/11 (approche non-directive)&nbsp;: compte-t-il&nbsp;? <span class="flou">à vérifier</span></li>
+          <li>Le CM de T. Apostolidis du 20/11 (approche non-directive)&nbsp;: d'après la règle de l'UFR, il est hors période (entre le 2/10 et le 23/11). <span class="flou">à vérifier</span></li>
           <li>Où s'est arrêté le CM&nbsp;3, et quel format d'examen.</li></ul></div>
       </div>
     </div>
@@ -185,6 +195,8 @@
       </div>
     </div>
   </section>
+
+  <section id="view-quiz" hidden></section>
 
   <section id="view-doc" hidden></section>
 

@@ -2,25 +2,126 @@ import { SUBJECTS, DOCS, PLAN } from "./data.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
 import { ME, OPENING, CLOSING, PARTS } from "./trame.js";
+import { PROGRAMME, KEY_DATES, TODO, RULE, UPDATED, DATES_NOTE } from "./programme.js";
 
-const VIEWS = ["aujourdhui", "planning", "quiz", "programme", "doc", "trame"];
+const SVG = "http://www.w3.org/2000/svg";
 const PAGE_WIDTH = 1600;
+const WORDS_PER_MINUTE = 130;
+const EXAMS_START = "2027-01-04";
+
+const ICONS = {
+  aujourdhui: "M12 3v2M12 19v2M5 12H3M21 12h-2M7 7 5.6 5.6M18.4 18.4 17 17M7 17l-1.4 1.4M18.4 5.6 17 7M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+  planning: "M4 6h16v14H4zM4 10h16M9 3v4M15 3v4",
+  quiz: "M9 11l3 3 8-8M20 12v7H4V5h11",
+  programme: "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3",
+  doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
+  link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
+  trame: "M4 5h16M4 10h16M4 15h10M4 20h7",
+  moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
+  sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  clock: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2",
+  list: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01",
+  flag: "M5 21V4h12l-2 4 2 4H5",
+  back: "m15 5-7 7 7 7",
+  close: "M6 6l12 12M18 6 6 18",
+  chevron: "m9 5 7 7-7 7",
+  check: "m5 12.5 4.5 4.5L19 7.5",
+  ext: "M7 17 17 7M9 7h8v8",
+};
+
+const TABS = [
+  { id: "aujourdhui", label: "Aujourd'hui" },
+  { id: "planning", label: "Planning" },
+  { id: "quiz", label: "Quiz" },
+  { id: "programme", label: "Ce qui tombe" },
+];
+
+const SEEDS = { ter: 11, sta: 23, mep: 37, cli: 41, neu: 53, ppo: 67, soc: 71, ang: 89 };
+
+const QUIZ_EXAMS = {
+  neu: "QCM : 5 propositions, de 1 à 4 justes, points négatifs",
+  sta: "QCM d'1 h : 4 propositions, une seule juste, pas de points négatifs",
+  mep: "Lundi 11/01 : 40 vrai/faux + 1 question rédigée",
+  ang: "QCM d'1 h sur un texte : compréhension, cours, grammaire et vocabulaire",
+};
+
+// ---------- DOM helpers
 
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
-    if (value === undefined || value === false) continue;
+    if (value === undefined || value === null || value === false) continue;
     if (key === "class") node.className = value;
-    else node.setAttribute(key, value);
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
+    else node.setAttribute(key, value === true ? "" : value);
   }
-  for (const child of children.flat()) {
-    if (child === null || child === undefined) continue;
+  for (const child of children.flat(Infinity)) {
+    if (child === null || child === undefined || child === false) continue;
     node.append(child instanceof Node ? child : document.createTextNode(child));
   }
   return node;
 }
 
-// Dates are handled as "YYYY-MM-DD" keys in local time, never in milliseconds.
+function svgEl(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  node.append(...children);
+  return node;
+}
+
+function icon(name, className = "icon") {
+  return svgEl("svg", { class: className, viewBox: "0 0 24 24", "aria-hidden": "true" }, svgEl("path", { d: ICONS[name] }));
+}
+
+// Each subject has its own ink blot, a mirrored random shape like a Rorschach card.
+const blotCache = new Map();
+
+function blotCircles(seed) {
+  if (blotCache.has(seed)) return blotCache.get(seed);
+  let a = seed;
+  const rand = () => {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const circles = [];
+  const mirror = (x, y, r) => circles.push([50 + x, y, r], [50 - x, y, r]);
+  const top = 16 + rand() * 10;
+  const bottom = 70 + rand() * 10;
+  for (let y = top; y <= bottom; y += 6) mirror(0, y, 5 + rand() * 4);
+  const lobes = 3 + Math.floor(rand() * 2);
+  for (let l = 0; l < lobes; l++) {
+    let x = 2;
+    let y = top + rand() * (bottom - top);
+    let r = 8 + rand() * 4;
+    const angle = -0.9 + rand() * 1.8;
+    const steps = 4 + Math.floor(rand() * 4);
+    for (let i = 0; i < steps; i++) {
+      if (x + r > 48 || y - r < 9 || y + r > 91) break;
+      mirror(x, y, r);
+      x += Math.cos(angle + (rand() - 0.5) * 0.8) * r * 0.9;
+      y += Math.sin(angle + (rand() - 0.5) * 0.8) * r * 0.9;
+      r *= 0.78 + rand() * 0.12;
+    }
+    if (rand() < 0.7 && y > 12 && y < 88) mirror(Math.min(x + 3, 45), y, 1.6 + rand() * 1.6);
+  }
+  for (let i = 0; i < 3; i++) mirror(20 + rand() * 24, 14 + rand() * 72, 1.4 + rand() * 1.8);
+  blotCache.set(seed, circles);
+  return circles;
+}
+
+function blot(subject, size, inked = true) {
+  const circles = blotCircles(SEEDS[subject]).map(([cx, cy, r]) => svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: r.toFixed(1) }));
+  return svgEl(
+    "svg",
+    { class: inked ? "blot ink" : "blot", width: size, height: Math.round(size * 0.88), viewBox: "0 6 100 88", "aria-hidden": "true" },
+    svgEl("g", { filter: "url(#goo)" }, ...circles),
+  );
+}
+
+// ---------- Dates, as "YYYY-MM-DD" keys in local time
+
 function dayKey(date) {
   const pad = (n) => String(n).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
@@ -37,49 +138,99 @@ function addDays(key, days) {
   return dayKey(date);
 }
 
+function daysBetween(from, to) {
+  let count = 0;
+  for (let key = from; key < to; key = addDays(key, 1)) count++;
+  return count;
+}
+
+function capitalize(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function longDate(key) {
-  return fromKey(key).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  return capitalize(fromKey(key).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }));
 }
 
 function shortDate(key) {
   const date = fromKey(key);
-  const weekday = date.toLocaleDateString("fr-FR", { weekday: "short" });
-  return `${weekday} ${date.getDate()}/${date.getMonth() + 1}`;
+  return `${date.toLocaleDateString("fr-FR", { weekday: "short" })} ${date.getDate()}`;
 }
 
-function inDays(count) {
-  return count === 1 ? "demain" : `dans ${count} jours`;
+function dayMonth(key) {
+  return fromKey(key).toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
 }
 
-function daysBetween(fromKeyValue, toKeyValue) {
-  let count = 0;
-  for (let key = fromKeyValue; key < toKeyValue; key = addDays(key, 1)) count++;
-  return count;
+function mondayOf(key) {
+  return addDays(key, -((fromKey(key).getDay() + 6) % 7));
 }
 
+function plural(count, one, many) {
+  return `${count} ${count > 1 ? many : one}`;
+}
+
+const today = () => dayKey(new Date());
 const planByDate = new Map(PLAN.map((day) => [day.date, day]));
 
-function linkNode(link) {
-  if (link.page) return el("a", { href: `#${link.page}` }, link.label);
-  if (link.doc) return el("a", { href: `#doc/${link.doc}` }, link.label);
-  if (link.quiz) return el("a", { href: `#quiz/${link.quiz}`, class: "quiz-link" }, link.label);
-  return el("a", { href: link.url, target: "_blank", rel: "noopener", class: "out" }, link.label, el("span", { class: "visually-hidden" }, " (AMeTICE, nouvel onglet)"));
+// ---------- What the tablet remembers
+
+function load(key, fallback) {
+  try {
+    const raw = localStorage.getItem(`revisions.${key}`);
+    return raw === null ? fallback : JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
 }
 
-function taskNode(task) {
-  const label = SUBJECTS[task.s] + (task.tag ? ` · ${task.tag}` : "");
-  const text = task.strong ? el("b", {}, task.text) : task.text;
-  return el(
-    "div",
-    { class: `task ${task.s}` },
-    el("span", { class: "subj label" }, label),
-    el("span", { class: "what" }, text),
-    task.links?.length ? el("div", { class: "links" }, task.links.map(linkNode)) : null,
-  );
+function save(key, value) {
+  try {
+    localStorage.setItem(`revisions.${key}`, JSON.stringify(value));
+  } catch {
+    // private browsing: the app still works, it just forgets on reload
+  }
 }
 
-// Spaced repetition: what was learnt comes back as a short recall 1, 3 and 7 days
-// later. A recall that falls on an exam or rest day moves to the next working day.
+const done = new Set(load("done", []));
+const todoDone = new Set(load("todo", []));
+let night = load("night", matchMedia("(prefers-color-scheme: dark)").matches);
+let focusKey = null;
+
+function toggleDone(key) {
+  const wasDone = done.has(key);
+  if (wasDone) done.delete(key);
+  else done.add(key);
+  save("done", [...done]);
+  focusKey = wasDone ? key : null;
+  if (!wasDone) say("Séance notée. Sa tache est encrée.");
+  route();
+}
+
+function toggleTodo(id) {
+  if (todoDone.has(id)) todoDone.delete(id);
+  else todoDone.add(id);
+  save("todo", [...todoDone]);
+  route();
+}
+
+function applyNight() {
+  document.documentElement.classList.toggle("night", night);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", night ? "#1b1b21" : "#ffffff");
+}
+
+let toastTimer;
+function say(text) {
+  const toast = document.querySelector(".toast");
+  toast.textContent = text;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 2800);
+}
+
+// ---------- The plan: sessions and spaced recalls
+
+// What was learnt comes back as a short recall 1, 3 and 7 days later. A recall
+// that falls on an exam or rest day moves to the next working day.
 const RECALL_OFFSETS = [1, 3, 7];
 const RECALL_LOOKBACK = 12;
 
@@ -101,336 +252,648 @@ function recallsFor(day) {
   for (let back = 1; back <= RECALL_LOOKBACK; back++) {
     const earlier = planByDate.get(addDays(day.date, -back));
     for (const task of earlier?.tasks ?? []) {
-      if (!task.learn) continue;
-      if (RECALL_OFFSETS.some((offset) => recallDate(earlier.date, offset) === day.date)) {
-        recalls.push({ task, when: recallWhen(back) });
+      if (task.learn && RECALL_OFFSETS.some((offset) => recallDate(earlier.date, offset) === day.date)) {
+        recalls.push({ task, when: recallWhen(back), learnDate: earlier.date });
       }
     }
   }
   return recalls;
 }
 
-function recallLink(task) {
-  const quizLink = task.links?.find((link) => link.quiz);
-  if (quizLink) return el("a", { href: `#quiz/${quizLink.quiz}/3`, class: "quiz-link" }, "3 questions");
-  const first = task.links?.[0];
-  return first ? linkNode({ ...first, label: `de mémoire, puis ${first.label}` }) : null;
+// Every session and recall of a day. The key that remembers it as done is built
+// from its content, so reordering the plan never moves a tick to another session.
+function entriesFor(day) {
+  if (!day || day.kind) return [];
+  const tasks = (day.tasks ?? []).map((task, index) => ({ key: `${day.date}:${task.s}:${task.learn ?? task.text}`, date: day.date, recall: false, task, index, total: day.tasks.length }));
+  const recalls = recallsFor(day).map(({ task, when, learnDate }) => ({ key: `${day.date}:rappel:${learnDate}:${task.s}:${task.learn}`, date: day.date, recall: true, task, when }));
+  return [...tasks, ...recalls];
 }
 
-function recallNode(recalls) {
+function entryLabel(entry) {
+  if (entry.recall) return `Rappel · ${SUBJECTS[entry.task.s]} · ${entry.when}`;
+  return `Séance ${entry.index + 1} · ${SUBJECTS[entry.task.s]}${entry.task.tag ? ` · ${entry.task.tag}` : ""}`;
+}
+
+function entryText(entry) {
+  return entry.recall ? `Redire de mémoire : ${entry.task.learn}` : entry.task.text;
+}
+
+function entryDuration(entry) {
+  if (entry.recall) return "20-30 min";
+  return entry.task.learn ? "1 h 30" : "";
+}
+
+function quizLinkOf(task) {
+  return task.links?.find((link) => link.quiz);
+}
+
+function linkHref(link, task) {
+  if (link.page) return `#${link.page}`;
+  if (link.quiz) return `#quiz/${link.quiz}`;
+  if (link.doc) {
+    const quiz = task && quizLinkOf(task);
+    return quiz ? `#doc/${link.doc}/${quiz.quiz}` : `#doc/${link.doc}`;
+  }
+  return link.url;
+}
+
+const ARTICLES = { Fiche: "la", Diaporama: "le", Trame: "la", CM: "le", TD: "le", Vidéo: "la", Biblio: "la", Consigne: "la", Examen: "l'", QCM: "le", Page: "la" };
+
+function openLabel(link) {
+  if (link.quiz) return "Faire le quiz";
+  const article = ARTICLES[link.label.split(" ")[0]];
+  if (!article) return `Ouvrir ${link.label}`;
+  const label = link.label.charAt(0).toLowerCase() + link.label.slice(1);
+  return `Ouvrir ${article}${article.endsWith("'") ? "" : " "}${label}`;
+}
+
+function linkInfo(link) {
+  if (link.doc) return `${DOC_PAGES[link.doc]?.count ?? "?"} pages`;
+  if (link.quiz) return QUIZZES[link.quiz] ? `${QUIZZES[link.quiz].questions.length} questions` : "quiz complet";
+  if (link.page) return "Dans l'app";
+  return "AMeTICE";
+}
+
+function linkIcon(link) {
+  if (link.doc) return "doc";
+  if (link.quiz) return "quiz";
+  if (link.page) return "trame";
+  return "link";
+}
+
+function actionLink(link, task, className, label) {
+  const external = Boolean(link.url);
+  return el(
+    "a",
+    { class: className || undefined, href: linkHref(link, task), target: external ? "_blank" : undefined, rel: external ? "noopener" : undefined },
+    label,
+    external ? el("span", { class: "visually-hidden" }, " (AMeTICE, nouvel onglet)") : null,
+  );
+}
+
+function nextExam(from) {
+  return PLAN.find((day) => day.kind === "exam" && day.date >= from);
+}
+
+// ---------- Shared pieces
+
+function card(head, ...body) {
+  return el("section", { class: "card" }, head, ...body);
+}
+
+function cardHead(title, { iconName, meta, big = false } = {}) {
+  return el("div", { class: big ? "card-h big" : "card-h" }, iconName ? icon(iconName) : null, el("h2", {}, title), meta ? el("span", { class: "meta" }, meta) : null);
+}
+
+function kvRow(k, v, plain = false) {
+  return el("div", { class: "kv" }, el("span", { class: "k" }, k), el("span", { class: plain ? "v plain" : "v" }, v));
+}
+
+function tick() {
+  return svgEl("svg", { class: "tick", viewBox: "0 0 24 24", role: "img", "aria-label": "faite" }, svgEl("path", { d: ICONS.check }));
+}
+
+function pageHead(over, title, aside) {
+  return el("div", { class: "ph" }, el("div", {}, el("div", { class: "over" }, over), el("h1", { class: "h1" }, title)), aside ?? null);
+}
+
+function phoneTop() {
   return el(
     "div",
-    { class: "recall" },
-    el("h3", {}, "Rappel · 20 à 30 min"),
-    el("p", { class: "label muted" }, "Pour chaque ligne : 3 questions du quiz, ou redire de mémoire l'essentiel puis vérifier."),
-    el("ul", {}, recalls.map(({ task, when }) => el(
-      "li",
-      { class: task.s },
-      el("span", { class: "what" }, `${SUBJECTS[task.s]} · ${task.learn}`),
-      el("span", { class: "label muted" }, ` (${when})`),
-      el("span", { class: "links" }, recallLink(task)),
-    ))),
+    { class: "phone-top" },
+    el("a", { class: "brand", href: "#aujourdhui" }, "Révisions"),
+    el("button", { type: "button", class: "icon-btn", "aria-label": night ? "Mode jour" : "Mode nuit", "data-focus": "night-phone", onclick: toggleNight }, icon(night ? "sun" : "moon")),
   );
 }
 
-function dayContent(day, { compact = false } = {}) {
-  const parts = [];
-  if (day.classes) parts.push(el("p", { class: "classes" }, `Cours : ${day.classes}`));
-  if (day.kind === "exam") parts.push(el("div", { class: "exam-card" }, el("div", { class: "title" }, day.title), day.note ? el("p", {}, day.note) : null));
-  if (day.kind === "rest") parts.push(el("p", { class: "state" }, day.title));
-  for (const task of day.tasks ?? []) parts.push(taskNode(task));
-  const recalls = recallsFor(day);
-  if (recalls.length && compact) {
-    parts.push(el("p", { class: "classes" }, `Rappel : ${recalls.map(({ task }) => `${SUBJECTS[task.s]} ${task.learn}`).join(", ")}`));
-  } else if (recalls.length) {
-    parts.push(recallNode(recalls));
-  }
-  if (day.note && day.kind !== "exam") parts.push(el("p", { class: "classes" }, day.note));
-  return parts;
+function checkbox(checked) {
+  return el("span", { class: "check" }, checked ? svgEl("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" }, svgEl("path", { d: ICONS.check })) : null);
 }
 
-function nextExam(today) {
-  return PLAN.find((day) => day.kind === "exam" && day.date >= today);
+function todoCard(title) {
+  const items = TODO.filter((item) => !item.until || item.until >= today());
+  const count = items.filter((item) => todoDone.has(item.id)).length;
+  return card(
+    cardHead(title, { iconName: "flag", meta: `${count} sur ${items.length}` }),
+    items.map((item) => el(
+      "button",
+      { type: "button", class: todoDone.has(item.id) ? "li top done" : "li top", "aria-pressed": String(todoDone.has(item.id)), "data-focus": `todo-${item.id}`, onclick: () => toggleTodo(item.id) },
+      checkbox(todoDone.has(item.id)),
+      el("span", { class: "txt" }, el("span", { class: "t2" }, item.text)),
+    )),
+  );
 }
 
-function renderToday() {
-  const view = document.getElementById("view-aujourdhui");
-  const today = dayKey(new Date());
+function topbar(backHref, title, sub, closeLabel = "Retour") {
+  const back = el("a", { class: "back", href: backHref }, icon(closeLabel === "Quitter" ? "close" : "back"), closeLabel);
+  back.addEventListener("click", (event) => {
+    if (cameFromApp) {
+      event.preventDefault();
+      history.back();
+    }
+  });
+  return el("div", { class: "topbar" }, back, el("div", { class: "mid" }, el("div", { class: "t" }, title), sub ? el("div", { class: "s" }, sub) : null), el("div", { class: "spacer" }));
+}
+
+function dayCell(key, { selected = false, showWeekday = false } = {}) {
+  const day = planByDate.get(key);
+  const tasks = entriesFor(day).filter((entry) => !entry.recall);
+  const classes = ["day-cell"];
+  if (day && !day.kind) classes.push("has");
+  if (day?.kind === "exam") classes.push("exam");
+  if (key === today()) classes.push("today");
+  if (selected) classes.push("selected");
+  const date = fromKey(key);
+  const allDone = tasks.length > 0 && tasks.every((entry) => done.has(entry.key));
+  let aria = longDate(key);
+  if (day?.kind) aria += `, ${day.title}`;
+  else if (tasks.length) aria += `, ${plural(tasks.length, "séance", "séances")}${allDone ? ", faites" : ""}`;
+  const content = [
+    showWeekday ? el("span", { class: "wd" }, ["L", "M", "M", "J", "V", "S", "D"][(date.getDay() + 6) % 7]) : null,
+    el("span", { class: "n" }, String(date.getDate())),
+    el("span", { class: "dots" },
+      tasks.slice(0, 3).map((entry) => blot(entry.task.s, 16, done.has(entry.key))),
+      day?.kind ? el("span", { class: "tagline" }, day.kind === "exam" ? "Examen" : "Repos") : null,
+    ),
+  ];
+  if (!day) return el("button", { type: "button", class: classes.join(" "), disabled: true, "aria-label": aria }, content);
+  return el("a", { class: classes.join(" "), href: `#planning/${key}`, "aria-label": aria, "aria-current": selected ? "true" : undefined }, content);
+}
+
+// ---------- Aujourd'hui
+
+function renderToday(main) {
+  const now = today();
   const first = PLAN[0].date;
   const last = PLAN[PLAN.length - 1].date;
+  const shownKey = now < first ? first : now;
+  const day = planByDate.get(shownKey);
+  const entries = entriesFor(day);
+  const undone = entries.filter((entry) => !done.has(entry.key));
+  const current = entries.find((entry) => entry.key === focusKey) ?? undone[0] ?? null;
+  const doneCount = entries.length - undone.length;
+  const inProgress = current && !done.has(current.key) ? 1 : 0;
+  const legend = [];
+  if (doneCount) legend.push(plural(doneCount, "faite", "faites"));
+  if (inProgress) legend.push("1 en cours");
+  if (undone.length - inProgress) legend.push(`${undone.length - inProgress} à venir`);
 
-  let focusKey = today;
-  let heading = "Aujourd'hui";
-  let state = null;
-  if (today < first) {
-    focusKey = first;
-    heading = `Pour commencer, ${longDate(first)}`;
-    state = `Le planning commence ${inDays(daysBetween(today, first))}.`;
-  }
+  let revisionDays = 0;
+  for (let key = now; key < EXAMS_START; key = addDays(key, 1)) if (planByDate.get(key) && !planByDate.get(key).kind) revisionDays++;
+  const exam = nextExam(now);
 
-  const main = el("div", { class: "big" });
-  if (today > last) {
-    main.append(
-      el("h1", {}, "Les derniers examens"),
-      el("p", { class: "state" }, "Le planning jour par jour est fini. Pour chaque examen qui reste, ses trois derniers jours de révision sont en bas du planning."),
-      el("div", { class: "links" }, el("a", { href: "#planning" }, "Voir le planning")),
-    );
+  const stats = el("div", { class: "stats" },
+    el("div", { class: "stat" },
+      el("span", { class: "k" }, now < first ? `Pour commencer, ${shortDate(first)}` : "Aujourd'hui"),
+      entries.length ? el("span", { class: "blots" }, entries.map((entry) => blot(entry.task.s, 30, done.has(entry.key)))) : null,
+      el("span", { class: "sub" }, legend.join(" · ") || (day?.kind ? day.title : "Rien de prévu")),
+    ),
+    el("div", { class: "stat" },
+      el("span", { class: "k" }, "Avant les examens"),
+      el("span", { class: "big" }, plural(revisionDays, "jour", "jours")),
+      el("span", { class: "sub" }, "de révision avant le 4 janvier"),
+    ),
+    exam ? el("a", { class: "stat", href: `#planning/${exam.date}` },
+      el("span", { class: "k" }, "Prochain examen"),
+      el("span", { class: "big" }, exam.date === now ? "Aujourd'hui" : `J-${daysBetween(now, exam.date)}`),
+      el("span", { class: "sub" }, `${exam.title} · ${shortDate(exam.date)}`),
+    ) : el("div", { class: "stat" }, el("span", { class: "k" }, "Examens"), el("span", { class: "sub" }, "Jusqu'au 16 janvier")),
+  );
+
+  const left = el("div", { class: "stack" });
+  if (now > last) {
+    left.append(card(cardHead("Planning fini"), el("p", { class: "note" }, "Le planning jour par jour est fini. Pour chaque examen qui reste, regarde « Devant l'examen » dans Ce qui tombe."), el("div", { class: "actions" }, el("a", { class: "btn", href: "#programme" }, "Voir Ce qui tombe"))));
+  } else if (day?.kind) {
+    left.append(card(cardHead(day.kind === "exam" ? "Examen" : "Repos", { iconName: "clock" }),
+      el("div", { class: "now-body" }, el("p", { class: "now-title" }, day.title), day.note ? el("p", { class: "now-desc" }, day.note) : null)));
+  } else if (current) {
+    left.append(nowCard(current, undone));
   } else {
-    const day = planByDate.get(focusKey);
-    main.append(el("h1", {}, heading));
-    if (state) main.append(el("p", { class: "state" }, state));
-    if (day) main.append(...dayContent(day));
-    else main.append(el("p", { class: "state" }, "Rien de prévu aujourd'hui."));
-
-    const tomorrowKey = addDays(focusKey, 1);
-    const tomorrow = planByDate.get(tomorrowKey);
-    if (tomorrow) {
-      main.append(el("div", { class: "next" }, el("h3", {}, `Ensuite, ${longDate(tomorrowKey)}`), ...dayContent(tomorrow, { compact: true })));
-    }
+    left.append(card(cardHead("Ta journée", { meta: "Tout est fait" }),
+      el("div", { class: "now-body" }, el("p", { class: "now-title" }, "Tout est fait pour aujourd'hui."))));
   }
+  const monday = mondayOf(shownKey);
+  const week = [];
+  for (let i = 0; i < 7; i++) week.push(dayCell(addDays(monday, i), { showWeekday: true }));
+  left.append(card(
+    cardHead(`Semaine du ${dayMonth(monday)} au ${dayMonth(addDays(monday, 6))}`, { iconName: "planning" }),
+    el("div", { class: "week" }, week),
+  ));
 
-  const exam = nextExam(today);
-  let examLine = null;
-  if (exam?.date === today) examLine = `${exam.title} aujourd'hui.`;
-  else if (exam) examLine = `${exam.title} ${inDays(daysBetween(today, exam.date))} (${shortDate(exam.date)}).`;
-  const postit = el(
-    "aside",
-    { class: "postit", "aria-label": "Repère du jour" },
-    el("div", { class: "day" }, longDate(today)),
-    examLine ? el("p", {}, examLine) : null,
-    el("p", { class: "label" }, "Examens du 4 au 16 janvier. La date de chaque matière n'est pas encore publiée, sauf la MEP."),
-    el("p", { class: "label" }, "Chaque jour : 2 séances d'1h30 (pause de 10 min au milieu de chacune), puis le rappel."),
-  );
+  const right = el("div", { class: "stack" });
+  if (entries.length) {
+    right.append(card(
+      cardHead("Programme du jour", { iconName: "list", meta: `${doneCount} sur ${entries.length}` }),
+      entries.map((entry) => {
+        const isDone = done.has(entry.key);
+        const classes = ["li"];
+        if (entry === current) classes.push("current");
+        if (isDone) classes.push("done");
+        return el(
+          "button",
+          { type: "button", class: classes.join(" "), "aria-current": entry === current ? "true" : undefined, "data-focus": `entry-${entry.key}`, onclick: () => { focusKey = entry.key; route(); window.scrollTo(0, 0); } },
+          blot(entry.task.s, 30, isDone),
+          el("span", { class: "txt" }, el("span", { class: "t1" }, entryLabel(entry)), el("span", { class: "t2 one" }, entryText(entry))),
+          isDone ? tick() : el("span", { class: "end" }, entryDuration(entry)),
+        );
+      }),
+      day.note ? el("p", { class: "note" }, day.note) : null,
+    ));
+  }
+  const tomorrowKey = addDays(shownKey, 1);
+  const tomorrow = planByDate.get(tomorrowKey);
+  if (tomorrow) {
+    const tEntries = entriesFor(tomorrow);
+    const tTasks = tEntries.filter((entry) => !entry.recall);
+    const recalls = tEntries.length - tTasks.length;
+    let sub = `${plural(tTasks.length, "séance", "séances")}`;
+    if (recalls === 1) sub += " + un rappel";
+    else if (recalls > 1) sub += ` + le rappel de ${recalls} cours`;
+    if (tomorrow.kind) sub = tomorrow.kind === "exam" ? "Examen" : "Repos";
+    right.append(card(
+      cardHead("Demain", { iconName: "planning", meta: shortDate(tomorrowKey) }),
+      el("a", { class: "li", href: `#planning/${tomorrowKey}` },
+        el("span", { class: "dots" }, tTasks.map((entry) => blot(entry.task.s, 26, false))),
+        el("span", { class: "txt" },
+          el("span", { class: "t2", style: "font-weight: 600" }, tomorrow.kind ? tomorrow.title : tTasks.map((entry) => SUBJECTS[entry.task.s]).join(", ")),
+          el("span", { class: "t1" }, sub),
+        ),
+        icon("chevron", "chev"),
+      ),
+    ));
+  }
+  right.append(todoCard("À ne pas oublier"));
 
-  view.replaceChildren(el("div", { class: "today" }, main, postit));
+  main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
+    pageHead(longDate(now), "Ta journée"),
+    stats,
+    el("div", { class: "cols" }, left, right),
+  ));
 }
 
-function mondayOf(key) {
-  const weekday = (fromKey(key).getDay() + 6) % 7;
-  return addDays(key, -weekday);
-}
-
-function renderPlanning() {
-  const container = document.getElementById("weeks");
-  const today = dayKey(new Date());
-  const first = mondayOf(PLAN[0].date);
-  const last = PLAN[PLAN.length - 1].date;
-  const weeks = [];
-
-  for (let monday = first; monday <= last; monday = addDays(monday, 7)) {
-    const isPastWeek = addDays(monday, 6) < today;
-    const cells = [];
-    for (let i = 0; i < 7; i++) {
-      const key = addDays(monday, i);
-      const day = planByDate.get(key);
-      if (!day) {
-        cells.push(el("div", { class: "cell empty", "aria-hidden": "true" }));
-        continue;
-      }
-      const classes = ["cell"];
-      if (day.kind) classes.push(day.kind);
-      if (key === today) classes.push("is-today");
-      if (key < today) classes.push("is-past");
-      const date = el("h3", { class: "date" }, key === today ? `${shortDate(key)} · aujourd'hui` : shortDate(key));
-      cells.push(el("div", { class: classes.join(" "), id: `jour-${key}` }, date, ...dayContent(day, { compact: true })));
-    }
-    weeks.push(el("section", { class: isPastWeek ? "week is-past" : "week" }, el("h2", {}, `Semaine du ${shortDate(monday)}`), el("div", { class: "days" }, cells)));
+function nowCard(entry, undone) {
+  const task = entry.task;
+  const isDone = done.has(entry.key);
+  const quizLink = quizLinkOf(task);
+  const subject = PROGRAMME.find((item) => item.s === task.s);
+  const rows = [];
+  if (entry.recall) {
+    rows.push(kvRow("Type", `Rappel, ${entry.when}`), kvRow("Durée", "20 à 30 min"));
+    rows.push(kvRow("Comment", quizLink ? "De mémoire, à voix haute, puis 3 questions du quiz" : "De mémoire, à voix haute, puis vérifie avec la fiche"));
+  } else if (task.learn) {
+    rows.push(kvRow("Type", "Cours nouveau"), kvRow("Durée", "1 h 30, pause de 10 min au milieu"));
+    rows.push(kvRow("Rappels prévus", RECALL_OFFSETS.map((offset) => shortDate(recallDate(entry.date, offset))).join(", ")));
+  } else {
+    rows.push(kvRow("Type", capitalize(task.tag ?? "séance")));
+    if (subject) rows.push(kvRow("Examen", subject.exam));
   }
-  container.replaceChildren(...weeks);
-}
 
-function renderDoc(id) {
-  const view = document.getElementById("view-doc");
-  if (!Object.hasOwn(DOCS, id) || !Object.hasOwn(DOC_PAGES, id)) {
-    view.className = "";
-    view.replaceChildren(el("p", { class: "state" }, "Ce document n'existe pas ou plus."), backButton());
-    return;
-  }
-  const info = DOCS[id];
-  const pages = DOC_PAGES[id];
-  const height = Math.round(PAGE_WIDTH * pages.ratio);
-  const images = [];
-  for (let n = 1; n <= pages.count; n++) {
-    images.push(el("img", {
-      src: `docs/${id}/${n}.jpg?v=${DOC_VERSION}`,
-      width: PAGE_WIDTH,
-      height,
-      loading: n === 1 ? "eager" : "lazy",
-      alt: `${info.title}, page ${n} sur ${pages.count}`,
-    }));
-  }
-  view.className = info.subject;
-  view.replaceChildren(
-    el("div", { class: "viewer-head" },
-      backButton(),
-      el("h1", {}, info.title),
+  let primary = null;
+  if (entry.recall && quizLink) primary = el("a", { class: "btn", href: `#quiz/${quizLink.quiz}/3/${encodeURIComponent(entry.key)}` }, "Faire les 3 questions");
+  else if (task.links?.length) primary = actionLink(task.links[0], task, "btn", openLabel(task.links[0]));
+  const finish = el("button", { type: "button", class: "btn2", "data-focus": "finish", onclick: () => toggleDone(entry.key) }, isDone ? "Pas encore fini" : "J'ai fini");
+
+  let label = "Tu as choisi";
+  if (isDone) label = "Séance déjà faite";
+  else if (entry === undone[0]) label = "Maintenant";
+
+  return card(
+    cardHead(label, { iconName: "clock", meta: entry.recall ? "Rappel" : `Séance ${entry.index + 1} sur ${entry.total}` }),
+    el("div", { class: "now-body" },
+      el("div", { class: "now-head" }, blot(task.s, 48), el("div", {}, el("div", { class: "subj" }, SUBJECTS[task.s]), subject ? el("div", { class: "full" }, subject.full) : null)),
+      el("p", { class: "now-title" }, entryText(entry)),
     ),
-    el("p", { class: "label muted hint" }, "Écarte deux doigts pour zoomer."),
-    el("div", { class: "pages" }, images),
+    el("div", { style: "border-top: 1px solid var(--line)" }, rows),
+    !entry.recall && task.links?.length ? [
+      el("div", { class: "tiles-h" }, "Supports"),
+      el("div", { class: "tiles" }, task.links.map((link) => {
+        const external = Boolean(link.url);
+        return el(
+          "a",
+          { class: "tile", href: linkHref(link, task), target: external ? "_blank" : undefined, rel: external ? "noopener" : undefined },
+          el("span", { class: "top" }, icon(linkIcon(link)), external ? icon("ext", "icon ext") : null),
+          el("span", {}, el("span", { class: "l" }, link.quiz ? "Quiz" : link.label), el("span", { class: "i" }, linkInfo(link)), external ? el("span", { class: "visually-hidden" }, " (nouvel onglet)") : null),
+        );
+      })),
+    ] : null,
+    el("div", { class: "actions" }, primary, finish),
   );
 }
 
+// ---------- Planning
 
-const WORDS_PER_MINUTE = 130;
-let trameMineOnly = false;
-let trameQuiz = false;
+let planningDay = null;
 
-function slideImages(numbers) {
-  const ratio = DOC_PAGES["ter-diapo"].ratio;
-  return el("div", { class: "slides" }, numbers.map((n) => el("img", {
-    src: `docs/ter-diapo/${n}.jpg?v=${DOC_VERSION}`,
-    width: PAGE_WIDTH,
-    height: Math.round(PAGE_WIDTH * ratio),
-    loading: "lazy",
-    alt: `Diapo ${n}`,
-  })));
-}
-
-function trameLine(line) {
-  const mine = line.who === ME;
-  if (!mine && trameMineOnly) return null;
-  const speaker = el("span", { class: "label speaker" }, mine ? "Toi" : `Personne ${line.who}`);
-  const check = line.check ? el("p", { class: "label check" }, el("span", { class: "flou" }, "à vérifier"), ` ${line.check}`) : null;
-  if (mine && trameQuiz) {
-    const text = el("p", { hidden: true }, line.text);
-    const reveal = el("button", { type: "button", class: "reveal" }, "Voir ma phrase");
-    reveal.addEventListener("click", () => {
-      text.hidden = false;
-      reveal.remove();
-    });
-    return el("div", { class: "line me" }, speaker, reveal, text, check);
+function renderPlanning(main, param) {
+  const now = today();
+  if (param && planByDate.has(param)) planningDay = param;
+  if (!planningDay || !planByDate.has(planningDay)) {
+    if (planByDate.has(now)) planningDay = now;
+    else planningDay = PLAN.find((day) => day.date >= now)?.date ?? PLAN[PLAN.length - 1].date;
   }
-  return el("div", { class: mine ? "line me" : "line" }, speaker, el("p", {}, line.text), check);
+  const month = planningDay.slice(0, 7);
+  const months = [...new Set(PLAN.map((day) => day.date.slice(0, 7)))];
+  const [year, monthNumber] = month.split("-").map(Number);
+  const daysInMonth = new Date(year, monthNumber, 0).getDate();
+  const lead = (fromKey(`${month}-01`).getDay() + 6) % 7;
+
+  const cells = [];
+  let monthTasks = 0;
+  let monthDone = 0;
+  for (let i = 0; i < lead; i++) cells.push(el("span", { class: "day-cell pad", "aria-hidden": "true" }));
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = `${month}-${String(d).padStart(2, "0")}`;
+    for (const entry of entriesFor(planByDate.get(key)).filter((item) => !item.recall)) {
+      monthTasks++;
+      if (done.has(entry.key)) monthDone++;
+    }
+    cells.push(dayCell(key, { selected: key === planningDay }));
+  }
+
+  const monthName = (key) => capitalize(fromKey(`${key}-01`).toLocaleDateString("fr-FR", { month: "long" }));
+  const seg = el("div", { class: "seg", role: "group", "aria-label": "Mois" }, months.map((key) => el(
+    "button",
+    { type: "button", "aria-pressed": String(key === month), "data-focus": `month-${key}`, onclick: () => {
+      const target = key === now.slice(0, 7) && planByDate.has(now) ? now : PLAN.find((day) => day.date.startsWith(key) && !day.kind).date;
+      location.hash = `#planning/${target}`;
+    } },
+    monthName(key),
+  )));
+
+  const calendar = card(
+    cardHead(`${monthName(month)} ${year}`, { meta: `${monthDone} sur ${monthTasks} séances faites` }),
+    el("div", { class: "cal" },
+      el("div", { class: "cal-grid" }, ["L", "M", "M", "J", "V", "S", "D"].map((letter) => el("span", { class: "wdh", "aria-hidden": "true" }, letter)), cells),
+      el("div", { class: "legend" },
+        el("span", {}, blot("mep", 14, true), "séance faite"),
+        el("span", {}, blot("mep", 14, false), "à faire"),
+        el("span", {}, el("span", { class: "box" }), "examen"),
+      ),
+    ),
+  );
+
+  main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
+    pageHead(`Du ${dayMonth(PLAN[0].date)} au ${dayMonth(PLAN[PLAN.length - 1].date)}`, "Planning", seg),
+    el("div", { class: "cols" }, calendar, dayDetail(planningDay)),
+    el("p", { class: "src" }, "Chaque jour : 2 séances d'1h30 de cours nouveau, puis un rappel de 20 à 30 min de ce qui a été vu la veille, 3 jours avant et une semaine avant. ", DATES_NOTE),
+  ));
 }
 
-function renderTrame() {
-  const view = document.getElementById("view-trame");
-  const myWords = PARTS.flatMap((part) => part.lines).filter((line) => line.who === ME).reduce((sum, line) => sum + line.text.split(/\s+/).length, 0);
-  const toggle = (label, pressed, onClick) => {
-    const button = el("button", { type: "button", class: "toggle", "aria-pressed": String(pressed) }, label);
-    button.addEventListener("click", onClick);
-    return button;
-  };
-  view.className = "ter";
-  view.replaceChildren(
-    el("div", { class: "viewer-head" }, backButton(), el("h1", {}, "TER · La trame de l'oral")),
-    el("p", { class: "lead" }, `Ta partie est en bleu : ${myWords} mots, soit environ ${Math.round(myWords / WORDS_PER_MINUTE)} min sur les 10. Version 9 de la trame (sans ordre fixe), avec le diaporama du 10/12.`),
-    el("div", { class: "toggles" },
-      toggle("Seulement ma partie", trameMineOnly, () => { trameMineOnly = !trameMineOnly; renderTrame(); }),
-      toggle("M'interroger", trameQuiz, () => { trameQuiz = !trameQuiz; renderTrame(); }),
-    ),
-    el("section", { class: "part" }, el("h2", {}, "Ouverture"), slideImages(OPENING.slides), el("p", { class: "label muted" }, OPENING.note)),
-    ...PARTS.map((part, index) => el(
-      "section",
-      { class: "part" },
-      el("h2", {}, `${index + 1}. ${part.title}`, el("span", { class: "src" }, part.duration)),
-      slideImages(part.slides),
-      part.lines.map(trameLine),
-    )),
-    el("section", { class: "part" }, el("h2", {}, "Questions du jury"), slideImages(CLOSING.slides), el("p", { class: "label muted" }, CLOSING.note)),
+function dayDetail(key) {
+  const day = planByDate.get(key);
+  const now = today();
+  const entries = entriesFor(day);
+  const doneN = entries.filter((entry) => done.has(entry.key)).length;
+  let meta = "";
+  if (day.kind) meta = day.kind === "exam" ? "Examen" : "Repos";
+  else if (key === now) meta = "Aujourd'hui";
+  else if (key === addDays(now, 1)) meta = "Demain";
+  else if (entries.length && doneN === entries.length) meta = "Tout est fait";
+  else if (key < now) meta = `${doneN} sur ${entries.length} faites`;
+
+  const rows = [];
+  if (day.kind) {
+    rows.push(kvRow(day.kind === "exam" ? "Examen" : "Jour", day.title));
+    if (day.note) rows.push(kvRow("À savoir", day.note));
+    if (day.kind === "exam" && key > now) rows.push(kvRow("Dans", plural(daysBetween(now, key), "jour", "jours")));
+  } else {
+    const tasks = entries.filter((entry) => !entry.recall);
+    const recalls = entries.length - tasks.length;
+    let recallText = "Aucun";
+    if (recalls === 1) recallText = "1 cours, 20 à 30 min";
+    else if (recalls > 1) recallText = `Le rappel de ${recalls} cours, 20 à 30 min`;
+    rows.push(kvRow("Séances", tasks.map((entry) => SUBJECTS[entry.task.s]).join(", ")), kvRow("Rappel", recallText));
+    if (day.note) rows.push(kvRow("À savoir", day.note));
+  }
+  return card(
+    cardHead(longDate(key), { meta }),
+    rows,
+    entries.length ? el("div", { style: "border-top: 1px solid var(--line)" }, entries.map((entry) => el(
+      "div",
+      { class: "li top" },
+      blot(entry.task.s, 28, done.has(entry.key)),
+      el("span", { class: "txt" },
+        el("span", { class: "t1" }, entryLabel(entry)),
+        el("span", { class: "t2" }, entryText(entry)),
+        !entry.recall && entry.task.links?.length ? el("span", { class: "t1", style: "margin-top: 4px" }, entry.task.links.map((link, i) => [i ? " · " : "", actionLink(link, entry.task, "", link.label)])) : null,
+      ),
+      done.has(entry.key) ? tick() : null,
+    ))) : null,
+    key === now ? el("div", { class: "actions" }, el("a", { class: "btn", href: "#aujourdhui", style: "flex: 1" }, "Ouvrir aujourd'hui")) : null,
   );
 }
+
+// ---------- Quiz list
 
 const QUIZ_SUBJECTS = [...new Set(Object.values(QUIZZES).map((part) => part.subject))];
-
-const QUIZ_EXAMS = {
-  neu: "QCM : 5 propositions, de 1 à 4 justes, points négatifs",
-  sta: "QCM d'1 h : 4 propositions, une seule juste, pas de points négatifs",
-  mep: "Lundi 11/01 : 40 vrai/faux + 1 question rédigée",
-  ang: "QCM d'1 h sur un texte : compréhension, cours, grammaire et vocabulaire",
-};
 
 function quizParts(subject) {
   return Object.entries(QUIZZES).filter(([, part]) => part.subject === subject);
 }
 
-// A part id gives that quiz; a subject id gives all its parts in one exam-like
-// quiz (the written question stays apart).
+// How many questions one attempt draws from a course's bank, so two attempts
+// are never quite the same quiz.
+const DRAW = { multi: 10, single: 10, truefalse: 15, english: 30, written: 1 };
+const EXAM_DRAW = { neu: 30, sta: 30, mep: 40, ang: 30 };
+
+function drawCount(part) {
+  return Math.min(part.questions.length, DRAW[part.format]);
+}
+
+function renderQuizList(main) {
+  const cards = QUIZ_SUBJECTS.map((subject) => {
+    const parts = quizParts(subject);
+    const scored = parts.filter(([, part]) => part.format !== "written");
+    const total = scored.reduce((sum, [, part]) => sum + part.questions.length, 0);
+    return card(
+      el("div", { class: "card-h big" }, blot(subject, 24), el("h2", {}, SUBJECTS[subject]), el("span", { class: "meta" }, `${total} questions`)),
+      el("div", { class: "kv", style: "border-bottom: 1px solid var(--line)" }, el("span", { class: "k" }, "Examen"), el("span", { class: "v" }, QUIZ_EXAMS[subject])),
+      parts.map(([id, part]) => el(
+        "a",
+        { class: "li", href: `#quiz/${id}` },
+        el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, part.title), el("span", { class: "t1" }, part.scope)),
+        el("span", { class: "end" }, part.format === "written" ? plural(part.questions.length, "sujet", "sujets") : `${drawCount(part)} sur ${part.questions.length}`),
+        icon("chevron", "chev"),
+      )),
+      scored.length > 1 ? el("a", { class: "li", href: `#quiz/${subject}` },
+        el("span", { class: "txt" }, el("span", { class: "t2", style: "font-weight: 600; color: var(--acc)" }, "Quiz complet"), el("span", { class: "t1" }, "Toutes les parties, au format de l'examen")),
+        el("span", { class: "end" }, `${Math.min(total, EXAM_DRAW[subject] ?? total)} questions`),
+        icon("chevron", "chev"),
+      ) : null,
+    );
+  });
+  main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
+    pageHead("Au format de l'examen de chaque matière", "Quiz"),
+    el("p", { class: "src" }, "Les questions sont tirées au hasard dans la réserve de chaque cours, et les réponses changent de place à chaque fois. Sociale A, Clinique et PPO n'ont pas de quiz : leur examen n'est pas un QCM, ou pas encore annoncé."),
+    el("div", { class: "cols quiz-cols" }, cards),
+  ));
+}
+
+// ---------- Ce qui tombe
+
+let subjectSection = 0;
+let shownSubject = null;
+
+function renderProgramme(main, param) {
+  if (param) {
+    renderSubject(main, param);
+    return;
+  }
+  const unsure = PROGRAMME.filter((item) => item.unsure).length;
+  const dateShort = (item) => item.dateShort.replace("-", "‑");
+  const table = card(
+    cardHead("Par matière", { meta: `${unsure} à vérifier` }),
+    el("div", { class: "prog-row prog-head", "aria-hidden": "true" }, el("span", {}, "Matière"), el("span", {}, "Épreuve"), el("span", {}, "Date"), el("span", {})),
+    PROGRAMME.map((item) => el(
+      "a",
+      { class: "li prog-row", href: `#programme/${item.s}` },
+      el("span", { class: "name" }, blot(item.s, 28), el("span", {}, item.name, el("span", { class: "sub" }, `${item.exam} · ${dateShort(item)}`))),
+      el("span", { class: "x" }, item.exam),
+      el("span", { class: "d" }, dateShort(item)),
+      el("span", { class: "end" }, item.unsure ? el("span", { class: "tag" }, "à vérifier") : null, icon("chevron", "chev")),
+    )),
+  );
+  const dates = card(
+    cardHead("Dates clés", { iconName: "planning" }),
+    KEY_DATES.map(({ k, v }) => kvRow(k, v)),
+    el("p", { class: "note" }, DATES_NOTE),
+  );
+  main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
+    pageHead(`Le programme réduit · mis à jour le ${UPDATED}`, "Ce qui tombe"),
+    el("p", { class: "src" }, RULE),
+    el("div", { class: "cols" }, table, el("div", { class: "stack" }, dates, todoCard("À faire dès maintenant"))),
+  ));
+}
+
+function renderSubject(main, s) {
+  const item = PROGRAMME.find((entry) => entry.s === s);
+  if (!item) {
+    main.replaceChildren(topbar("#programme", "Ce qui tombe"), el("div", { class: "wrap" }, el("p", {}, "Cette matière n'existe pas.")));
+    return;
+  }
+  if (shownSubject !== s) subjectSection = 0;
+  shownSubject = s;
+  const section = item.sections[Math.min(subjectSection, item.sections.length - 1)];
+  const seg = el("div", { class: "seg", role: "group", "aria-label": "Parties" }, item.sections.map((entry, index) => el(
+    "button",
+    { type: "button", "aria-pressed": String(entry === section), "data-focus": `section-${index}`, onclick: () => { subjectSection = index; route(); } },
+    entry.title,
+  )));
+  const lines = card(
+    cardHead(section.title, { meta: plural(section.lines.length, "point", "points") }),
+    section.lines.map((entry) => el(
+      "div",
+      { class: "li top" },
+      el("span", { class: "bullet" }),
+      el("span", { class: "txt", style: "line-height: 1.45" }, entry.t, " ",
+        entry.unsure ? el("span", { class: "tag" }, "à vérifier") : null,
+        entry.sure ? el("span", { class: "sure" }, "sûr") : null,
+        entry.src ? el("span", { class: "src" }, ` ${entry.src}`) : null),
+    )),
+    section.links ? el("div", { class: "tiles", style: "border-top: 1px solid var(--line)" }, section.links.map((link) => el(
+      "a",
+      { class: "tile", href: linkHref(link) },
+      el("span", { class: "top" }, icon(linkIcon(link))),
+      el("span", {}, el("span", { class: "l" }, link.label), el("span", { class: "i" }, linkInfo(link))),
+    ))) : null,
+  );
+  const brief = card(
+    cardHead("En bref"),
+    kvRow("Épreuve", item.exam),
+    kvRow("Date", item.date),
+    kvRow("Statut", item.unsure ? el("span", { class: "tag" }, "à vérifier") : "sûr"),
+    item.code ? kvRow("Code de l'UE", item.code, true) : null,
+    kvRow("Source", item.src, true),
+    QUIZ_SUBJECTS.includes(s) ? el("div", { class: "actions" }, el("a", { class: "btn", href: `#quiz/${s}`, style: "flex: 1" }, "S'entraîner avec le quiz")) : null,
+  );
+  main.replaceChildren(
+    topbar("#programme", "Ce qui tombe"),
+    el("div", { class: "wrap" },
+      el("div", { class: "now-head" }, blot(s, 60), el("div", {}, el("div", { class: "over" }, item.name), el("h1", { class: "h1" }, item.full))),
+      el("div", { class: "cols" }, el("div", { class: "stack" }, seg, lines), el("div", { class: "stack" }, brief)),
+    ),
+  );
+}
+
+// ---------- Sheet viewer, one page at a time
+
+let docState = { id: null, page: 0 };
+
+function segments(count, stateOf) {
+  if (count > 30) {
+    let filled = 0;
+    for (let i = 0; i < count; i++) if (stateOf(i)) filled = i + 1;
+    return el("div", { class: "segs", "aria-hidden": "true" }, el("span", { style: `background: linear-gradient(90deg, var(--ink) ${Math.round((100 * filled) / count)}%, var(--line) 0)` }));
+  }
+  const spans = [];
+  for (let i = 0; i < count; i++) spans.push(el("span", { class: stateOf(i) || undefined }));
+  return el("div", { class: "segs", "aria-hidden": "true" }, spans);
+}
+
+function renderDoc(main, id, quizId) {
+  if (!Object.hasOwn(DOCS, id) || !Object.hasOwn(DOC_PAGES, id)) {
+    main.replaceChildren(topbar("#aujourdhui", "Fiche"), el("div", { class: "wrap" }, el("p", {}, "Ce document n'existe pas ou plus.")));
+    return;
+  }
+  if (docState.id !== id) docState = { id, page: 0 };
+  const info = DOCS[id];
+  const pages = DOC_PAGES[id];
+  const page = docState.page;
+  const last = page >= pages.count - 1;
+  const go = (delta) => {
+    docState.page = Math.min(pages.count - 1, Math.max(0, page + delta));
+    route();
+    window.scrollTo(0, 0);
+  };
+  let end;
+  if (!last) end = el("button", { type: "button", class: "btn square", "aria-label": "Page suivante", "data-focus": "doc-next", onclick: () => go(1) }, icon("chevron"));
+  else if (quizId && QUIZZES[quizId]) end = el("a", { class: "btn", "data-focus": "doc-next", href: `#quiz/${quizId}` }, "Faire le quiz");
+  else end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => (cameFromApp ? history.back() : location.replace("#aujourdhui")) }, "J'ai fini");
+
+  main.replaceChildren(
+    topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer`),
+    el("div", { class: "pages" }, el("img", {
+      src: `docs/${id}/${page + 1}.jpg?v=${DOC_VERSION}`,
+      width: PAGE_WIDTH,
+      height: Math.round(PAGE_WIDTH * pages.ratio),
+      alt: `${info.title}, page ${page + 1} sur ${pages.count}`,
+    })),
+    el("div", { class: "bar" }, el("div", { class: "bar-in" },
+      el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", "data-focus": "doc-prev", disabled: page === 0, onclick: () => go(-1) }, icon("back")),
+      el("div", { class: "mid" },
+        el("div", { class: "info", style: "text-align: center" }, el("div", { class: "a" }, `Page ${page + 1} sur ${pages.count}`)),
+        segments(pages.count, (i) => (i < page ? "done" : i === page ? "now" : "")),
+      ),
+      end,
+    )),
+  );
+}
+
+// ---------- Quiz runner, one question per screen
+
 function findQuiz(id) {
-  if (Object.hasOwn(QUIZZES, id)) return QUIZZES[id];
+  if (Object.hasOwn(QUIZZES, id)) return { ...QUIZZES[id], draw: drawCount(QUIZZES[id]) };
   if (!QUIZ_SUBJECTS.includes(id)) return null;
   const parts = quizParts(id).map(([, part]) => part).filter((part) => part.format !== "written");
+  const questions = parts.flatMap((part) => part.questions);
   return {
     subject: id,
     format: parts[0].format,
     title: "Quiz complet",
     scope: parts.map((part) => part.scope).join(", "),
     text: parts.find((part) => part.text)?.text,
-    questions: parts.flatMap((part) => part.questions),
+    questions,
+    draw: Math.min(questions.length, EXAM_DRAW[id] ?? questions.length),
   };
 }
 
-function pickQuestions(questions, count) {
-  if (!count || count >= questions.length) return questions;
-  const indexes = questions.map((_, i) => i);
-  for (let i = indexes.length - 1; i > 0; i--) {
+function shuffled(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [indexes[i], indexes[j]] = [indexes[j], indexes[i]];
+    [copy[i], copy[j]] = [copy[j], copy[i]];
   }
-  return indexes.slice(0, count).sort((a, b) => a - b).map((i) => questions[i]);
-}
-
-function renderQuizList() {
-  const view = document.getElementById("view-quiz");
-  view.className = "";
-  const zones = QUIZ_SUBJECTS.map((subject) => {
-    const parts = quizParts(subject);
-    const items = parts.map(([id, part]) => el(
-      "li",
-      {},
-      el("a", { href: `#quiz/${id}` }, part.title),
-      el("span", { class: "label muted" }, ` · ${part.scope} · ${part.questions.length} ${part.format === "written" ? "sujets" : "questions"}`),
-    ));
-    const total = parts.filter(([, part]) => part.format !== "written").reduce((sum, [, part]) => sum + part.questions.length, 0);
-    return el(
-      "div",
-      { class: `zone ${subject}` },
-      el("h2", {}, SUBJECTS[subject], el("span", { class: "src" }, QUIZ_EXAMS[subject])),
-      el("div", { class: "card" },
-        el("ul", { class: "quiz-list" }, items),
-        parts.length > 1 ? el("div", { class: "links" }, el("a", { href: `#quiz/${subject}`, class: "quiz-link" }, `Quiz complet · ${total} questions`)) : null,
-      ),
-    );
-  });
-  view.replaceChildren(
-    el("h1", { class: "page-title" }, "Quiz"),
-    el("p", { class: "lead" }, "Chaque quiz reprend le format de l'examen de la matière, barème compris. La correction, avec l'explication et la source, s'affiche quand tu valides : essaie d'abord sans tes notes."),
-    el("p", { class: "label muted" }, "Neuro : les numéros de diapo sont ceux des pages du PDF, comme dans l'annonce du programme. Sociale A, Clinique et PPO n'ont pas de quiz : leur examen n'est pas un QCM (ou pas encore annoncé)."),
-    ...zones,
-  );
-}
-
-function optionLetter(format, index) {
-  return FORMATS[format].letters?.[index] ?? "";
-}
-
-function questionNode(question, index, format) {
-  const name = `q${index}`;
-  const legend = el("legend", {}, el("span", { class: "num" }, `${index + 1}.`), " ", question.q);
-  if (format === "written") {
-    const expect = el("ul", { class: "expect", hidden: true, tabindex: "-1" }, question.expect.map((item) => el("li", {}, el("label", {}, el("input", { type: "checkbox" }), " ", item))));
-    const reveal = el("button", { type: "button", class: "reveal" }, "Voir ce qui est attendu");
-    reveal.addEventListener("click", () => {
-      expect.hidden = false;
-      reveal.remove();
-      expect.focus();
-    });
-    return el("fieldset", { class: "question" }, legend, el("textarea", { rows: 8, "aria-label": "Ta réponse (rien n'est enregistré)" }), reveal, expect, el("p", { class: "label muted src-line" }, `Source : ${question.src}`));
-  }
-  const choices = format === "truefalse" ? ["Vrai", "Faux"] : question.options;
-  const type = format === "multi" ? "checkbox" : "radio";
-  return el(
-    "fieldset",
-    { class: "question", "data-index": index },
-    legend,
-    el("div", { class: "options" }, choices.map((choice, i) => el(
-      "label",
-      { class: "option" },
-      el("input", { type, name, value: i }),
-      format === "truefalse" ? null : el("span", { class: "letter" }, optionLetter(format, i)),
-      el("span", {}, choice),
-    ))),
-  );
+  return copy;
 }
 
 function correctIndexes(question, format) {
@@ -451,124 +914,295 @@ function formatPoints(value) {
   return value.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
 }
 
-function correctQuiz(form, questions, format) {
-  let total = 0;
-  let blank = 0;
-  form.querySelectorAll("fieldset.question").forEach((fieldset, index) => {
-    const question = questions[index];
-    const inputs = [...fieldset.querySelectorAll("input")];
-    const checked = inputs.filter((input) => input.checked).map((input) => Number(input.value));
-    const correct = correctIndexes(question, format);
-    const points = questionScore(format, correct, checked);
-    total += points;
-    if (!checked.length) blank++;
-    inputs.forEach((input, i) => {
-      input.disabled = true;
-      const label = input.closest("label");
-      if (correct.includes(i)) label.classList.add("right");
-      else if (input.checked) label.classList.add("wrong");
-    });
-    let verdict = "pas de réponse";
-    if (format === "multi") verdict = `${formatPoints(points)} point${Math.abs(points) > 1 ? "s" : ""}`;
-    else if (points) verdict = "juste";
-    else if (checked.length) verdict = "faux";
-    let answerText = correct.map((i) => optionLetter(format, i)).join(" ");
-    if (format === "truefalse") answerText = question.answer ? "vrai" : "faux";
-    fieldset.append(el(
-      "div",
-      { class: points === 1 ? "why ok" : "why" },
-      el("p", {}, el("b", {}, `${verdict} · réponse : ${answerText}`)),
-      el("p", {}, question.why),
-      el("p", { class: "label muted" }, `Source : ${question.src}`),
-    ));
+// The explanations name options by letter ("B : …"): once the options are
+// shuffled, those letters must follow them.
+function relabel(why, format, order) {
+  const letters = FORMATS[format].letters;
+  if (!letters || !why) return why;
+  const one = `[${letters}]`;
+  return why.replace(new RegExp(`(^|[.;] )(${one}(?:(?:, | et )${one})*) :`, "g"), (match, before, group) => {
+    const renamed = group.replace(new RegExp(one, "g"), (letter) => letters[order.indexOf(letters.indexOf(letter))] ?? letter);
+    return `${before}${renamed} :`;
   });
-  const count = questions.length;
-  const onTwenty = (total / count) * 20;
+}
+
+let run = null;
+
+function startRun(id, count, recallKey) {
+  const quiz = findQuiz(id);
+  if (!quiz) return null;
+  const size = count ? Math.min(count, quiz.questions.length) : quiz.draw;
+  const questions = shuffled(quiz.questions).slice(0, size).map((question) => {
+    let order = [];
+    if (quiz.format === "truefalse") order = [0, 1];
+    else if (quiz.format !== "written") order = shuffled(question.options.map((_, i) => i));
+    return { question, order };
+  });
+  return { key: `${id}/${count}/${recallKey ?? ""}`, id, count, recallKey, quiz, questions, index: 0, picked: [], checked: false, results: [], textOpen: false, expectDone: new Set() };
+}
+
+function renderQuiz(main, id, count, recallKey) {
+  const key = `${id}/${count}/${recallKey ?? ""}`;
+  if (!run || run.key !== key) run = startRun(id, count, recallKey);
+  if (!run) {
+    main.replaceChildren(topbar("#quiz", "Quiz"), el("div", { class: "wrap" }, el("p", {}, "Ce quiz n'existe pas ou plus.")));
+    return;
+  }
+  const { quiz } = run;
+  const total = run.questions.length;
+  const title = `${SUBJECTS[quiz.subject]} · ${quiz.title}`;
+  const sub = recallKey ? "Rappel : 3 questions au hasard" : quiz.scope;
+  const progress = el("div", { class: "progress" }, segments(total, (i) => {
+    if (i < run.results.length) return run.results[i].points === null || run.results[i].points === 1 ? "done" : "miss";
+    return i === run.index ? "now" : "";
+  }));
+
+  if (run.index >= total) {
+    main.replaceChildren(topbar("#quiz", title, sub, "Quitter"), progress, quizResult());
+    return;
+  }
+
+  const { question, order } = run.questions[run.index];
+  const format = quiz.format;
+  const english = format === "english" ? "en" : undefined;
+  const letters = FORMATS[format].letters ?? "";
+  const correct = format === "written" ? [] : correctIndexes(question, format);
+  const blocks = [];
+
+  if (quiz.text) {
+    blocks.push(card(
+      el("button", { type: "button", class: "li", "aria-expanded": String(run.textOpen), "data-focus": "quiz-text", onclick: () => { run.textOpen = !run.textOpen; route(); } },
+        icon("doc"),
+        el("span", { class: "txt" }, el("span", { class: "t1" }, "Le texte"), el("span", { class: "t2 one", style: "font-weight: 600", lang: "en" }, quiz.text.title)),
+        el("span", { style: "font-weight: 600; color: var(--acc)" }, run.textOpen ? "Fermer" : "Lire")),
+      run.textOpen ? el("div", { class: "exam-text", lang: "en", style: "border-top: 1px solid var(--line)" }, quiz.text.paragraphs.map((paragraph) => el("p", {}, paragraph)), quiz.text.note ? el("p", { class: "note", lang: "fr" }, quiz.text.note) : null) : null,
+    ));
+  }
+
+  const kinds = { multi: "1 à 4 justes", single: "1 seule juste", english: "1 seule juste", truefalse: "Vrai ou faux", written: "Rédigée" };
+  const options = order.map((original, position) => {
+    const text = format === "truefalse" ? ["Vrai", "Faux"][original] : question.options[original];
+    const selected = run.picked.includes(original);
+    const good = correct.includes(original);
+    const classes = ["opt"];
+    if (run.checked && good) classes.push("right");
+    else if (run.checked && selected) classes.push("wrong");
+    else if (run.checked) classes.push("off");
+    return el(
+      "button",
+      { type: "button", class: classes.join(" "), "aria-pressed": String(selected), disabled: run.checked, lang: english, "data-focus": `opt-${position}`, onclick: () => {
+        if (format === "multi") run.picked = selected ? run.picked.filter((p) => p !== original) : [...run.picked, original];
+        else run.picked = [original];
+        route();
+      } },
+      format === "truefalse" ? null : el("span", { class: "letter" }, letters[position]),
+      el("span", { class: "o" }, text),
+      run.checked && good ? svgEl("svg", { class: "mark", viewBox: "0 0 24 24", role: "img", "aria-label": "bonne réponse" }, svgEl("path", { d: ICONS.check })) : null,
+      run.checked && selected && !good ? svgEl("svg", { class: "mark", viewBox: "0 0 24 24", role: "img", "aria-label": "mauvaise réponse" }, svgEl("path", { d: ICONS.close })) : null,
+    );
+  });
+  blocks.push(card(
+    cardHead(`Question ${run.index + 1}${question.group ? ` · ${question.group}` : ""}`, { meta: kinds[format] }),
+    el("div", { class: "q-text" }, el("p", { class: "q", lang: english }, question.q), el("p", { class: "rule", lang: english }, FORMATS[format].rule)),
+    format === "written" ? el("p", { class: "note" }, "Rédige ta réponse sur papier, sans notes, puis compare avec ce qui est attendu et coche ce que tu as mis.") : options,
+  ));
+
+  if (format === "written" && run.checked) {
+    blocks.push(card(
+      cardHead("Ce qui est attendu", { meta: `${run.expectDone.size} sur ${question.expect.length}` }),
+      question.expect.map((item, i) => el(
+        "button",
+        { type: "button", class: "li top", "aria-pressed": String(run.expectDone.has(i)), "data-focus": `expect-${i}`, onclick: () => {
+          if (run.expectDone.has(i)) run.expectDone.delete(i);
+          else run.expectDone.add(i);
+          route();
+        } },
+        checkbox(run.expectDone.has(i)),
+        el("span", { class: "txt" }, el("span", { class: "t2" }, item)),
+      )),
+      question.src ? kvRow("Source", question.src, true) : null,
+    ));
+  }
+
+  const points = format === "written" ? null : questionScore(format, correct, run.picked);
+  if (run.checked && format !== "written") {
+    let verdict = "Pas tout à fait";
+    if (format === "multi" && !run.picked.length) verdict = "Pas de réponse : 0 point";
+    else if (format === "multi") verdict = `${formatPoints(points)} point${Math.abs(points) > 1 ? "s" : ""}`;
+    else if (points === 1) verdict = "Juste";
+    blocks.push(card(
+      el("div", { class: "card-h" }, el("h2", {}, "Correction"), el("span", { class: "meta", style: "color: var(--ink); font-weight: 700" }, verdict)),
+      el("p", { class: "why" }, relabel(question.why, format, order)),
+      question.src ? kvRow("Source", question.src, true) : null,
+    ));
+  }
+
+  const scored = run.results.filter((result) => result.points !== null);
+  const sum = scored.reduce((acc, result) => acc + result.points, 0);
+  let button;
+  if (!run.checked) {
+    const needsPick = !["multi", "written"].includes(format) && !run.picked.length;
+    button = el("button", { type: "button", class: "btn", disabled: needsPick, "data-focus": "quiz-main", onclick: () => { run.checked = true; route(); } }, format === "written" ? "Voir ce qui est attendu" : "Vérifier");
+  } else {
+    button = el("button", { type: "button", class: "btn", "data-focus": "quiz-main", onclick: () => {
+      run.results.push({ q: question.q, points });
+      run.index++;
+      run.picked = [];
+      run.checked = false;
+      run.textOpen = false;
+      run.expectDone = new Set();
+      route();
+      window.scrollTo(0, 0);
+    } }, run.index + 1 >= total ? "Voir le résultat" : "Question suivante");
+  }
+
+  main.replaceChildren(
+    topbar("#quiz", title, sub, "Quitter"),
+    progress,
+    el("div", { class: "wrap narrow quiz-wrap" }, blocks),
+    el("div", { class: "bar" }, el("div", { class: "bar-in" },
+      el("div", { class: "info" },
+        el("div", { class: "a" }, `Question ${run.index + 1} sur ${total}`),
+        el("div", { class: "b" }, scored.length ? `${formatPoints(sum)} sur ${scored.length} jusqu'ici` : "Aucune réponse encore"),
+      ),
+      button,
+    )),
+  );
+}
+
+function quizResult() {
+  const format = run.quiz.format;
+  const scored = run.results.filter((result) => result.points !== null);
+  const sum = scored.reduce((acc, result) => acc + result.points, 0);
+  const misses = scored.filter((result) => result.points !== 1).length;
+  const recallOpen = run.recallKey && !done.has(run.recallKey);
+  let note = "Compare ta copie avec ce qui est attendu, puis garde-la pour la relire.";
+  if (scored.length) note = misses ? "Reprends la fiche sur les questions marquées « à revoir »." : "Tout juste.";
   const unit = format === "multi" ? "points" : "bonnes réponses";
+  return el("div", { class: "wrap narrow quiz-wrap" },
+    el("div", { class: "stat score" },
+      blot(run.quiz.subject, 64),
+      el("div", {},
+        el("div", { class: "k" }, "Résultat"),
+        el("div", { class: "big" }, scored.length ? `${formatPoints(sum)} sur ${scored.length}` : "Fini"),
+        el("div", { class: "sub" }, scored.length ? `${unit}, soit ${formatPoints(Math.round((sum / scored.length) * 200) / 10)} / 20. ${note}` : note),
+      ),
+    ),
+    card(
+      cardHead("Question par question", { meta: misses ? `${misses} à revoir` : "" }),
+      run.results.map((result, i) => el(
+        "div",
+        { class: "li top" },
+        el("span", { class: "t1", style: "width: 22px; flex: none; font-weight: 600; padding-top: 2px" }, String(i + 1)),
+        el("span", { class: "txt" }, el("span", { class: "t2", lang: format === "english" ? "en" : undefined }, result.q)),
+        el("span", { class: result.points !== null && result.points !== 1 ? "result-mark miss" : "result-mark" }, result.points === null ? "auto-corrigée" : result.points === 1 ? "juste" : "à revoir"),
+      )),
+    ),
+    el("div", { class: "end-actions" },
+      el("button", { type: "button", class: "btn2", onclick: () => { run = startRun(run.id, run.count, run.recallKey); route(); window.scrollTo(0, 0); } }, "Refaire, avec d'autres questions"),
+      el("button", { type: "button", class: "btn", onclick: () => {
+        if (recallOpen) {
+          focusKey = null;
+          done.add(run.recallKey);
+          save("done", [...done]);
+          say("Rappel noté. Sa tache est encrée.");
+        }
+        run = null;
+        location.replace(recallOpen ? "#aujourdhui" : "#quiz");
+      } }, recallOpen ? "Noter le rappel comme fait" : "Terminer"),
+    ),
+  );
+}
+
+// ---------- TER oral script
+
+let mineOnly = false;
+let quizMe = false;
+const revealed = new Set();
+
+function slideImages(numbers) {
+  const ratio = DOC_PAGES["ter-diapo"].ratio;
+  return el("div", { class: "slides" }, numbers.map((n) => el("img", {
+    src: `docs/ter-diapo/${n}.jpg?v=${DOC_VERSION}`,
+    width: PAGE_WIDTH,
+    height: Math.round(PAGE_WIDTH * ratio),
+    loading: "lazy",
+    alt: `Diapo ${n}`,
+  })));
+}
+
+function scriptLine(line, id) {
+  const mine = line.who === ME;
+  if (!mine && mineOnly) return null;
+  const hidden = mine && quizMe && !revealed.has(id);
   return el(
     "div",
-    { class: "score", tabindex: "-1" },
-    el("p", { class: "big-score" }, `${formatPoints(total)} / ${count} ${unit}, soit ${formatPoints(Math.round(onTwenty * 10) / 10)} / 20`),
-    el("p", { class: "label muted" }, `${blank} question${blank > 1 ? "s" : ""} sans réponse. La correction est sous chaque question.`),
+    { class: mine ? "line me" : "line" },
+    el("span", { class: "who" }, mine ? "Toi" : `Personne ${line.who}`),
+    hidden
+      ? el("button", { type: "button", class: "btn2", onclick: () => { revealed.add(id); route(); } }, "Voir ma phrase")
+      : el("p", {}, line.text),
+    line.check ? el("p", { class: "chk" }, el("span", { class: "tag" }, "à vérifier"), ` ${line.check}`) : null,
   );
 }
 
-function renderQuiz(id, count) {
-  const view = document.getElementById("view-quiz");
-  const quiz = findQuiz(id);
-  if (!quiz) {
-    view.className = "";
-    view.replaceChildren(el("p", { class: "state" }, "Ce quiz n'existe pas ou plus."), backButton());
-    return;
-  }
-  const questions = pickQuestions(quiz.questions, count);
-  const format = quiz.format;
-  const head = el(
-    "div",
-    { class: "quiz-head" },
-    el("div", { class: "viewer-head" }, backButton(), el("h1", {}, `${SUBJECTS[quiz.subject]} · ${quiz.title}`)),
-    el("p", {}, `${quiz.scope} · ${questions.length} question${questions.length > 1 ? "s" : ""}${questions.length < quiz.questions.length ? " tirées au sort" : ""}`),
-    el("p", { class: "label muted", lang: format === "english" ? "en" : undefined }, FORMATS[format].rule),
+function renderTrame(main) {
+  const myWords = PARTS.flatMap((part) => part.lines).filter((line) => line.who === ME).reduce((sum, line) => sum + line.text.split(/\s+/).length, 0);
+  const toggle = (label, pressed, onclick) => el("button", { type: "button", "aria-pressed": String(pressed), "data-focus": label, onclick }, label);
+  main.replaceChildren(
+    topbar("#aujourdhui", "TER · La trame de l'oral", `Ta partie : ${myWords} mots, environ ${Math.round(myWords / WORDS_PER_MINUTE)} min sur les 10`),
+    el("div", { class: "wrap narrow" },
+      el("p", { class: "src" }, "Version 9 de la trame (sans ordre fixe), avec le diaporama du 10/12. Ta partie est en bleu."),
+      el("div", { class: "seg", role: "group", "aria-label": "Affichage" },
+        toggle("Seulement ma partie", mineOnly, () => { mineOnly = !mineOnly; route(); }),
+        toggle("M'interroger", quizMe, () => { quizMe = !quizMe; revealed.clear(); route(); }),
+      ),
+      card(cardHead("Ouverture", { big: true }), slideImages(OPENING.slides), el("p", { class: "note" }, OPENING.note)),
+      PARTS.map((part, p) => card(
+        cardHead(`${p + 1}. ${part.title}`, { big: true, meta: part.duration }),
+        slideImages(part.slides),
+        part.lines.map((line, i) => scriptLine(line, `${p}-${i}`)),
+      )),
+      card(cardHead("Questions du jury", { big: true, meta: "5 min" }), slideImages(CLOSING.slides), el("p", { class: "note" }, CLOSING.note)),
+    ),
   );
-  const text = quiz.text ? el(
-    "article",
-    { class: "exam-text", lang: "en" },
-    el("h2", {}, quiz.text.title),
-    quiz.text.paragraphs.map((paragraph) => el("p", {}, paragraph)),
-    el("p", { class: "label muted", lang: "fr" }, quiz.text.note),
-  ) : null;
-
-  let lastGroup = null;
-  const items = [];
-  questions.forEach((question, index) => {
-    if (question.group && question.group !== lastGroup) {
-      items.push(el("h2", { class: "group", lang: "en" }, question.group));
-      lastGroup = question.group;
-    }
-    items.push(questionNode(question, index, format));
-  });
-
-  if (format === "written") {
-    view.className = quiz.subject;
-    view.replaceChildren(head, el("div", { class: "quiz" }, items));
-    return;
-  }
-
-  const submit = el("button", { type: "submit", class: "submit", lang: "fr" }, "Valider mes réponses");
-  const form = el("form", { class: "quiz", lang: format === "english" ? "en" : undefined }, items, submit);
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const score = correctQuiz(form, questions, format);
-    const again = el("button", { type: "button", class: "submit", lang: "fr" }, "Recommencer");
-    again.addEventListener("click", () => {
-      renderQuiz(id, count);
-      window.scrollTo(0, 0);
-      document.getElementById("main").focus({ preventScroll: true });
-    });
-    submit.replaceWith(again);
-    head.after(score);
-    score.focus({ preventScroll: true });
-    score.scrollIntoView({ block: "start" });
-  });
-  view.className = quiz.subject;
-  view.replaceChildren(head, text ?? "", form);
 }
 
-// Back goes through the history when the sheet was opened from the app, so the
-// browser's back gesture and this button stay in step.
-let openedFromApp = false;
-let currentView = null;
-let renderedDay = null;
-let planningScrollY = null;
-let onDetail = false;
+// ---------- Navigation
 
-function backButton() {
-  const button = el("button", { class: "back", type: "button" }, "← Retour");
-  button.addEventListener("click", () => {
-    if (openedFromApp) history.back();
-    else location.replace("#aujourdhui");
-  });
-  return button;
+function toggleNight() {
+  night = !night;
+  save("night", night);
+  applyNight();
+  route();
+}
+
+function renderNav(current) {
+  const now = today();
+  const todayEntries = entriesFor(planByDate.get(now));
+  const todoLeft = TODO.filter((item) => (!item.until || item.until >= now) && !todoDone.has(item.id)).length;
+  const badges = {
+    aujourdhui: todayEntries.length ? `${todayEntries.filter((entry) => done.has(entry.key)).length}/${todayEntries.length}` : "",
+    programme: todoLeft ? String(todoLeft) : "",
+  };
+  const links = (withBadges) => TABS.map((tab) => el(
+    "a",
+    { href: `#${tab.id}`, "aria-current": tab.id === current ? "page" : undefined },
+    icon(tab.id),
+    el("span", {}, tab.label),
+    withBadges && badges[tab.id] ? el("span", { class: "badge" }, badges[tab.id]) : null,
+  ));
+  document.querySelector(".nav").replaceChildren(...links(true));
+  document.querySelector(".tabbar").replaceChildren(...links(false));
+  const exam = nextExam(now);
+  document.querySelector(".side-foot").replaceChildren(
+    exam ? el("a", { class: "exam-mini", href: `#planning/${exam.date}` },
+      el("span", { class: "k" }, "Prochain examen"),
+      el("span", { class: "row" }, el("span", { class: "big" }, exam.date === now ? "Auj." : `J-${daysBetween(now, exam.date)}`), el("span", { class: "t" }, exam.title)),
+      el("span", { class: "when" }, longDate(exam.date)),
+    ) : "",
+    el("button", { type: "button", class: "nav-btn", "data-focus": "night", onclick: toggleNight }, icon(night ? "sun" : "moon"), night ? "Mode jour" : "Mode nuit"),
+  );
 }
 
 function decodeParam(param) {
@@ -579,50 +1213,51 @@ function decodeParam(param) {
   }
 }
 
+// Back goes through the history when the view was opened from the app, so the
+// browser's back gesture and the back button stay in step.
+let cameFromApp = false;
+let lastHash = null;
+let renderedDay = null;
+
 function route() {
-  const [name, param, count] = (location.hash || "#aujourdhui").slice(1).split("/");
-  const next = VIEWS.includes(name) ? name : "aujourdhui";
-  const detail = next === "doc" || next === "trame" || (next === "quiz" && Boolean(param));
-
-  if (currentView === "planning" && detail) planningScrollY = window.scrollY;
-  openedFromApp = detail && currentView !== null && !onDetail;
-  const backFromDetail = onDetail && next === "planning" && planningScrollY !== null;
-  onDetail = detail;
-  currentView = next;
-  renderedDay = dayKey(new Date());
-
-  for (const view of VIEWS) document.getElementById(`view-${view}`).hidden = view !== next;
-  for (const tab of document.querySelectorAll("[data-tab]")) {
-    if (tab.dataset.tab === next) tab.setAttribute("aria-current", "page");
-    else tab.removeAttribute("aria-current");
+  const hash = location.hash || "#aujourdhui";
+  const [name, ...params] = hash.slice(1).split("/").map(decodeParam);
+  if (hash !== lastHash) {
+    cameFromApp = lastHash !== null;
+    // a sheet opened again from elsewhere starts at its first page
+    if (name === "doc" && !lastHash?.startsWith("#doc/")) docState = { id: null, page: 0 };
+    lastHash = hash;
   }
+  renderedDay = today();
+  const main = document.getElementById("main");
+  const focused = document.activeElement?.dataset?.focus;
+  document.body.classList.toggle("focus", name === "doc" || name === "trame" || (name === "quiz" && Boolean(params[0])));
 
-  if (next === "aujourdhui") renderToday();
-  if (next === "planning") renderPlanning();
-  if (next === "doc") renderDoc(decodeParam(param));
-  if (next === "trame") renderTrame();
-  if (next === "quiz" && param) renderQuiz(decodeParam(param), Number(count) || 0);
-  else if (next === "quiz") renderQuizList();
+  if (name === "planning") renderPlanning(main, params[0]);
+  else if (name === "quiz" && params[0]) renderQuiz(main, params[0], Number(params[1]) || 0, params[2] || null);
+  else if (name === "quiz") renderQuizList(main);
+  else if (name === "programme") renderProgramme(main, params[0]);
+  else if (name === "doc") renderDoc(main, params[0], params[1]);
+  else if (name === "trame") renderTrame(main);
+  else renderToday(main);
 
-  if (backFromDetail) {
-    window.scrollTo(0, planningScrollY);
-    planningScrollY = null;
-  } else if (next === "planning") document.getElementById(`jour-${renderedDay}`)?.scrollIntoView({ block: "center" });
-  else window.scrollTo(0, 0);
-  document.getElementById("main").focus({ preventScroll: true });
+  renderNav(TABS.some((tab) => tab.id === name) ? name : "aujourdhui");
+  // the view is redrawn after each action: give the focus back to the same control
+  if (focused) document.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
 }
 
-document.querySelector(".skip").addEventListener("click", (event) => {
-  event.preventDefault();
-  document.getElementById("main").focus();
+window.addEventListener("hashchange", () => {
+  route();
+  window.scrollTo(0, 0);
+  document.getElementById("main").focus({ preventScroll: true });
 });
 
 // An installed app is usually resumed, not reloaded: redraw when the day has changed.
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && dayKey(new Date()) !== renderedDay) route();
+  if (document.visibilityState === "visible" && today() !== renderedDay) route();
 });
 
-window.addEventListener("hashchange", route);
+applyNight();
 route();
 
 if ("serviceWorker" in navigator) {

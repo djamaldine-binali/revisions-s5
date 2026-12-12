@@ -450,7 +450,7 @@ export const QUIZZES = {
           "ne s'observe qu'après une lésion du cortex préfrontal",
         ],
         answer: [1],
-        why: "A et E : on lèse la voie perforante, qui vient du cortex entorhinal. C : le titre de la partie est « plasticité morphologique (chez l'adulte) ». D : c'est un changement structural.",
+        why: "A : on lèse la voie perforante, qui vient du cortex entorhinal. E : même raison, c'est la voie perforante qu'on lèse. C : le titre de la partie est « plasticité morphologique (chez l'adulte) ». D : c'est un changement structural.",
         src: "diapos 55-56 (figure 12)",
       },
       {

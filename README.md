@@ -22,6 +22,8 @@ A task with a `learn` label is a first pass on new material: the app shows it ag
 
 `quizzes.js` holds one entry per part of a course, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions.
 
+`programme.js` holds « Ce qui tombe » (what each exam covers, key dates, the to-do list) and `trame.js` the TER oral script, split by speaker. What the user ticks (sessions done, to-do items, night mode) stays in the browser's `localStorage`.
+
 ## Regenerate the sheet images
 
 ```sh
@@ -37,4 +39,4 @@ GitHub Pages serves the `main` branch from the repository root. Every push to `m
 
 ## Credits
 
-Font: Patrick Hand by Patrick Wagesreiter, SIL Open Font License 1.1 (`fonts/OFL-patrick-hand.txt`).
+No third-party font: titles use the system serif (New York on iPad), text the system sans-serif.

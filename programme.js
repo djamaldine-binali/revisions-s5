@@ -28,9 +28,9 @@ export const PROGRAMME = [
     exam: "Oral en groupe sur Zoom", dateShort: "ven. 18/12", date: "Vendredi 18 décembre, au créneau du groupe",
     src: "B. Zouhri, 27/11 et 8/12",
     sections: [
-      { title: "À apprendre", links: [{ page: "trame", label: "Trame de l'oral" }, { doc: "ter-diapo", label: "Diaporama du 10/12" }], lines: [
-        line("Ta partie de la trame de l'oral (version 9, en bleu), environ 3 min sur les 10."),
-        line("Le diaporama du 10/12 : ce que montre chaque diapo pendant que tu parles."),
+      { title: "À apprendre", links: [{ page: "trame", label: "Trame de l'oral" }, { doc: "ter-diapo", label: "Diaporama corrigé" }], lines: [
+        line("Ta partie de la trame de l'oral (version 9 corrigée le 12/12, en bleu), environ 3 min sur les 10."),
+        line("Le diaporama corrigé : ce que montre chaque diapo pendant que tu parles."),
       ] },
       { title: "L'épreuve", lines: [
         line("Oral en groupe avec diaporama, sur Zoom.", { src: "B. Zouhri, 27/11" }),

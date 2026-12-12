@@ -37,11 +37,10 @@ SOURCES = {
     "ppo-cm1": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 1, 4),
     "ppo-cm2": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 5, 8),
     "ppo-cm3": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 9, 12),
-    "ter-clair": ("TER Sociale B/Dossier/Notre TER en clair - où on en est (03-12).pdf", None, None),
-    "ter-comprendre": ("TER Sociale B/Dossier/Comprendre la fiche Word - visio 1er décembre.pdf", None, None),
-    # copies with the students' and supervisor's names redacted
-    "ter-word": ("Examens et planning/_source/app-sans-noms/TER - fiche Word (sans noms).pdf", None, None),
-    "ter-diapo": ("Examens et planning/_source/app-sans-noms/TER - diaporama (sans noms).pdf", None, None),
+    # the lexique page (4) is the teacher's own list, so it stays out of this public repository
+    "ang-td1": ("Anglais/" + FICHES.format("Anglais"), 1, 3),
+    # copy with the students' and supervisor's names redacted
+    "ter-diapo": ("Examens et planning/_source/app-sans-noms/TER - diaporama de l'oral 10-12 (sans noms).pdf", None, None),
 }
 
 MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"

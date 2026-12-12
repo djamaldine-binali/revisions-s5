@@ -1095,6 +1095,7 @@ function quizResult() {
       el("button", { type: "button", class: "btn2", onclick: () => { run = startRun(run.id, run.count, run.recallKey); route(); window.scrollTo(0, 0); } }, "Refaire, avec d'autres questions"),
       el("button", { type: "button", class: "btn", onclick: () => {
         if (recallOpen) {
+          focusKey = null;
           done.add(run.recallKey);
           save("done", [...done]);
           say("Rappel noté. Sa tache est encrée.");
@@ -1216,6 +1217,8 @@ function route() {
   const [name, ...params] = hash.slice(1).split("/").map(decodeParam);
   if (hash !== lastHash) {
     cameFromApp = lastHash !== null;
+    // a sheet opened again from elsewhere starts at its first page
+    if (name === "doc" && !lastHash?.startsWith("#doc/")) docState = { id: null, page: 0 };
     lastHash = hash;
   }
   renderedDay = today();

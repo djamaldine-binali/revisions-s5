@@ -218,7 +218,7 @@ body.focus main { margin-left: 0; }
   display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
   color: var(--ink); text-decoration: none;
 }
-.week .day-cell { align-items: center; min-height: 70px; }
+.week .day-cell { align-items: center; min-height: 78px; gap: 2px; }
 .day-cell .wd { font-size: 11.5px; font-weight: 600; color: var(--grey); }
 .day-cell .n { font-size: 14px; font-weight: 600; padding: 2px 4px; }
 .day-cell .dots { display: flex; align-items: center; min-height: 14px; }

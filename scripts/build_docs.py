@@ -40,7 +40,7 @@ SOURCES = {
     # the lexique page (4) is the teacher's own list, so it stays out of this public repository
     "ang-td1": ("Anglais/" + FICHES.format("Anglais"), 1, 3),
     # copy with the students' and supervisor's names redacted
-    "ter-diapo": ("Examens et planning/_source/app-sans-noms/TER - diaporama de l'oral 10-12 (sans noms).pdf", None, None),
+    "ter-diapo": ("Examens et planning/_source/app-sans-noms/TER - diaporama de l'oral 12-12 (sans noms).pdf", None, None),
 }
 
 MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"

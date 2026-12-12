@@ -328,7 +328,6 @@ body.focus main { margin-left: 0; }
 .line .who { display: block; font-size: 12.5px; font-weight: 700; }
 .line.me { background: var(--me); color: var(--ink); }
 .line.me .who { color: var(--me-ink); }
-.line .chk { margin-top: 6px; font-size: 13px; color: var(--grey); }
 .line .btn2 { margin-top: 6px; min-height: 40px; font-size: 14px; }
 
 .toast {

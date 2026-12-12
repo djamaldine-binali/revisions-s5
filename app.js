@@ -1142,7 +1142,6 @@ function scriptLine(line, id) {
     hidden
       ? el("button", { type: "button", class: "btn2", onclick: () => { revealed.add(id); route(); } }, "Voir ma phrase")
       : el("p", {}, line.text),
-    line.check ? el("p", { class: "chk" }, el("span", { class: "tag" }, "à vérifier"), ` ${line.check}`) : null,
   );
 }
 
@@ -1152,7 +1151,7 @@ function renderTrame(main) {
   main.replaceChildren(
     topbar("#aujourdhui", "TER · La trame de l'oral", `Ta partie : ${myWords} mots, environ ${Math.round(myWords / WORDS_PER_MINUTE)} min sur les 10`),
     el("div", { class: "wrap narrow" },
-      el("p", { class: "src" }, "Version 9 de la trame (sans ordre fixe), avec le diaporama du 10/12. Ta partie est en bleu."),
+      el("p", { class: "src" }, "Version 9 de la trame (sans ordre fixe), corrigée le 12/12, avec le diaporama corrigé. Ta partie est en bleu."),
       el("div", { class: "seg", role: "group", "aria-label": "Affichage" },
         toggle("Seulement ma partie", mineOnly, () => { mineOnly = !mineOnly; route(); }),
         toggle("M'interroger", quizMe, () => { quizMe = !quizMe; revealed.clear(); route(); }),

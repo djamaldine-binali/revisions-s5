@@ -244,3 +244,20 @@ main { max-width: 1180px; margin: 0 auto; padding: 22px 20px 60px; scroll-margin
   .tabs { margin-left: 0; gap: 0; }
   .tabs a { padding: 6px 7px 8px; font-size: 1.125rem; white-space: nowrap; }
 }
+
+/* TER oral script */
+.toggles { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+.toggle { font-family: var(--label); font-size: 0.875rem; font-weight: 600; padding: 8px 14px; min-height: 44px; border-radius: 22px; border: 2px solid var(--plum); background: #fff; color: var(--plum); }
+.toggle[aria-pressed="true"] { background: var(--plum); color: #fff; }
+.part { margin: 0 0 28px; }
+.part h2 { margin: 0 0 10px; }
+.slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.slides img { width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.line { background: var(--paper); border-radius: 10px; padding: 8px 12px; margin: 0 0 8px; color: var(--muted); }
+.line p { margin: 2px 0 0; }
+.line .speaker { font-weight: 700; }
+.line.me { background: #e4edf6; color: var(--ink); }
+.line.me .speaker { color: #1b4f72; }
+.line .check { margin-top: 6px; }
+.line .reveal { margin-top: 4px; }
+.part h2 .src { margin-left: 8px; }

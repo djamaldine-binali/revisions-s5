@@ -1,8 +1,9 @@
 import { SUBJECTS, DOCS, PLAN } from "./data.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
+import { ME, OPENING, CLOSING, PARTS } from "./trame.js";
 
-const VIEWS = ["aujourdhui", "planning", "quiz", "programme", "doc"];
+const VIEWS = ["aujourdhui", "planning", "quiz", "programme", "doc", "trame"];
 const PAGE_WIDTH = 1600;
 
 function el(tag, attrs = {}, ...children) {
@@ -59,6 +60,7 @@ function daysBetween(fromKeyValue, toKeyValue) {
 const planByDate = new Map(PLAN.map((day) => [day.date, day]));
 
 function linkNode(link) {
+  if (link.page) return el("a", { href: `#${link.page}` }, link.label);
   if (link.doc) return el("a", { href: `#doc/${link.doc}` }, link.label);
   if (link.quiz) return el("a", { href: `#quiz/${link.quiz}`, class: "quiz-link" }, link.label);
   return el("a", { href: link.url, target: "_blank", rel: "noopener", class: "out" }, link.label, el("span", { class: "visually-hidden" }, " (AMeTICE, nouvel onglet)"));
@@ -265,6 +267,67 @@ function renderDoc(id) {
     ),
     el("p", { class: "label muted hint" }, "Écarte deux doigts pour zoomer."),
     el("div", { class: "pages" }, images),
+  );
+}
+
+
+const WORDS_PER_MINUTE = 130;
+let trameMineOnly = false;
+let trameQuiz = false;
+
+function slideImages(numbers) {
+  const ratio = DOC_PAGES["ter-diapo"].ratio;
+  return el("div", { class: "slides" }, numbers.map((n) => el("img", {
+    src: `docs/ter-diapo/${n}.jpg?v=${DOC_VERSION}`,
+    width: PAGE_WIDTH,
+    height: Math.round(PAGE_WIDTH * ratio),
+    loading: "lazy",
+    alt: `Diapo ${n}`,
+  })));
+}
+
+function trameLine(line) {
+  const mine = line.who === ME;
+  if (!mine && trameMineOnly) return null;
+  const speaker = el("span", { class: "label speaker" }, mine ? "Toi" : `Personne ${line.who}`);
+  const check = line.check ? el("p", { class: "label check" }, el("span", { class: "flou" }, "à vérifier"), ` ${line.check}`) : null;
+  if (mine && trameQuiz) {
+    const text = el("p", { hidden: true }, line.text);
+    const reveal = el("button", { type: "button", class: "reveal" }, "Voir ma phrase");
+    reveal.addEventListener("click", () => {
+      text.hidden = false;
+      reveal.remove();
+    });
+    return el("div", { class: "line me" }, speaker, reveal, text, check);
+  }
+  return el("div", { class: mine ? "line me" : "line" }, speaker, el("p", {}, line.text), check);
+}
+
+function renderTrame() {
+  const view = document.getElementById("view-trame");
+  const myWords = PARTS.flatMap((part) => part.lines).filter((line) => line.who === ME).reduce((sum, line) => sum + line.text.split(/\s+/).length, 0);
+  const toggle = (label, pressed, onClick) => {
+    const button = el("button", { type: "button", class: "toggle", "aria-pressed": String(pressed) }, label);
+    button.addEventListener("click", onClick);
+    return button;
+  };
+  view.className = "ter";
+  view.replaceChildren(
+    el("div", { class: "viewer-head" }, backButton(), el("h1", {}, "TER · La trame de l'oral")),
+    el("p", { class: "lead" }, `Ta partie est en bleu : ${myWords} mots, soit environ ${Math.round(myWords / WORDS_PER_MINUTE)} min sur les 10. Version 9 de la trame (sans ordre fixe), avec le diaporama du 10/12.`),
+    el("div", { class: "toggles" },
+      toggle("Seulement ma partie", trameMineOnly, () => { trameMineOnly = !trameMineOnly; renderTrame(); }),
+      toggle("M'interroger", trameQuiz, () => { trameQuiz = !trameQuiz; renderTrame(); }),
+    ),
+    el("section", { class: "part" }, el("h2", {}, "Ouverture"), slideImages(OPENING.slides), el("p", { class: "label muted" }, OPENING.note)),
+    ...PARTS.map((part, index) => el(
+      "section",
+      { class: "part" },
+      el("h2", {}, `${index + 1}. ${part.title}`, el("span", { class: "src" }, part.duration)),
+      slideImages(part.slides),
+      part.lines.map(trameLine),
+    )),
+    el("section", { class: "part" }, el("h2", {}, "Questions du jury"), slideImages(CLOSING.slides), el("p", { class: "label muted" }, CLOSING.note)),
   );
 }
 
@@ -519,7 +582,7 @@ function decodeParam(param) {
 function route() {
   const [name, param, count] = (location.hash || "#aujourdhui").slice(1).split("/");
   const next = VIEWS.includes(name) ? name : "aujourdhui";
-  const detail = next === "doc" || (next === "quiz" && Boolean(param));
+  const detail = next === "doc" || next === "trame" || (next === "quiz" && Boolean(param));
 
   if (currentView === "planning" && detail) planningScrollY = window.scrollY;
   openedFromApp = detail && currentView !== null && !onDetail;
@@ -537,6 +600,7 @@ function route() {
   if (next === "aujourdhui") renderToday();
   if (next === "planning") renderPlanning();
   if (next === "doc") renderDoc(decodeParam(param));
+  if (next === "trame") renderTrame();
   if (next === "quiz" && param) renderQuiz(decodeParam(param), Number(count) || 0);
   else if (next === "quiz") renderQuizList();
 

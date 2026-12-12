@@ -1,4 +1,4 @@
-export const DOC_VERSION = 1796383041;
+export const DOC_VERSION = 1797091635;
 export const DOC_PAGES = {
   "sta-cm1": {
     "count": 2,
@@ -72,20 +72,12 @@ export const DOC_PAGES = {
     "count": 4,
     "ratio": 1.4148
   },
-  "ter-clair": {
-    "count": 4,
-    "ratio": 1.4151
-  },
-  "ter-comprendre": {
-    "count": 5,
-    "ratio": 1.4151
-  },
-  "ter-word": {
+  "ang-td1": {
     "count": 3,
-    "ratio": 1.4151
+    "ratio": 1.4148
   },
   "ter-diapo": {
-    "count": 11,
+    "count": 14,
     "ratio": 0.5625
   }
 };

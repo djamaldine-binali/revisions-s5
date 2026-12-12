@@ -6,6 +6,7 @@ const mod = (type, id, label) => ({ url: `${AMETICE}/mod/${type}/view.php?id=${i
 const section = (id, label) => ({ url: `${AMETICE}/course/section.php?id=${id}`, label });
 const course = (id, label) => ({ url: `${AMETICE}/course/view.php?id=${id}`, label });
 const doc = (id, label) => ({ doc: id, label });
+const trame = { page: "trame", label: "Trame de l'oral" };
 const quiz = (id, label) => ({ quiz: id, label });
 
 export const SUBJECTS = {
@@ -38,10 +39,8 @@ export const DOCS = {
   "ppo-cm1": { subject: "ppo", title: "PPO · CM1 · Psychologie sociale appliquée" },
   "ppo-cm2": { subject: "ppo", title: "PPO · CM2 · Préparer, vivre et raconter son stage" },
   "ppo-cm3": { subject: "ppo", title: "PPO · CM3 · Le Code de déontologie" },
-  "ter-clair": { subject: "ter", title: "TER · Notre TER en clair" },
-  "ter-word": { subject: "ter", title: "TER · La fiche Word (visio du 1er décembre)" },
-  "ter-comprendre": { subject: "ter", title: "TER · Comprendre la fiche Word" },
-  "ter-diapo": { subject: "ter", title: "TER · Le diaporama" },
+  "ter-diapo": { subject: "ter", title: "TER · Le diaporama de l'oral (10/12)" },
+  "ang-td1": { subject: "ang", title: "Anglais · TD1 et teste-toi" },
 };
 
 const neuroSlides = mod("resource", 5031985, "Diaporama complet");
@@ -51,34 +50,33 @@ const neuroSlides = mod("resource", 5031985, "Diaporama complet");
 // as a short recall the next day, 3 days later and 7 days later.
 export const PLAN = [
   { date: "2026-12-12", tasks: [
-    { s: "ter", tag: "oral du 18/12", text: "Se réapproprier le TER : « Notre TER en clair » et la fiche Word", links: [doc("ter-clair", "Notre TER en clair"), doc("ter-word", "Fiche Word"), doc("ter-comprendre", "Comprendre la fiche Word")] },
-    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
     { s: "neu", tag: "avant ce soir", text: "Répondre au sondage de F. Chaillan pour la séance de révision sur Zoom (fermé le 12/12)", links: [course(164346, "Page du cours")] },
   ] },
   { date: "2026-12-13", tasks: [
-    { s: "ter", tag: "oral du 18/12", text: "Le diaporama : savoir expliquer chaque diapo", links: [doc("ter-diapo", "Diaporama")] },
+    { s: "ter", tag: "oral du 18/12", text: "Découvrir l'oral : lire toute la trame avec le diaporama, puis repérer ta partie, en bleu", links: [trame, doc("ter-diapo", "Diaporama")] },
     { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Quiz")] },
   ] },
   { date: "2026-12-14", tasks: [
     { s: "sta", tag: "dossier", text: "Avec le groupe : vérifier le rapport .pdf et le .jasp annoté, puis déposer (ouvert de 10h aujourd'hui au 20/12 23h59)", strong: true, links: [doc("sta-dossier", "Fiche dossier"), section(1447500, "Page du dossier")] },
-    { s: "ter", tag: "oral du 18/12", text: "Préparer ta partie et la dire à voix haute, avec un chrono", links: [doc("ter-diapo", "Diaporama")] },
+    { s: "ter", tag: "oral du 18/12", text: "Apprendre ta partie des parties 1 à 3, à voix haute, la diapo sous les yeux", links: [trame, doc("ter-diapo", "Diaporama")] },
     { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), quiz("mep-a", "Quiz")] },
   ] },
   { date: "2026-12-15", tasks: [
-    { s: "ter", tag: "oral du 18/12", text: "Redire ta partie, puis les questions possibles du jury", links: [doc("ter-diapo", "Diaporama"), mod("resource", 4701408, "Consigne de l'oral")] },
+    { s: "ter", tag: "oral du 18/12", text: "Apprendre ta partie des parties 4 et 5, puis dire tout ton texte d'un trait, avec un chrono", links: [trame, mod("resource", 4701408, "Consigne de l'oral")] },
     { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + Kapsambelis (chap. 3)", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), mod("folder", 4758485, "Biblio obligatoire")] },
   ] },
   { date: "2026-12-16", tasks: [
-    { s: "ter", tag: "oral du 18/12", text: "Répétition complète du groupe sur Zoom, 10 min chrono", links: [doc("ter-diapo", "Diaporama")] },
-    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
+    { s: "ter", tag: "oral du 18/12", text: "Répétition complète du groupe sur Zoom, 10 min chrono", links: [trame, doc("ter-diapo", "Diaporama")] },
+    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
   ] },
   { date: "2026-12-17", tasks: [
-    { s: "ter", tag: "oral du 18/12", text: "Dernier passage + tester Zoom (micro, caméra, partage d'écran)", links: [doc("ter-diapo", "Diaporama")] },
+    { s: "ter", tag: "oral du 18/12", text: "Dernier passage avec « M'interroger » sur la trame + tester Zoom (micro, caméra, partage d'écran)", links: [trame, doc("ter-diapo", "Diaporama")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1")] },
   ] },
   { date: "2026-12-18", kind: "exam", title: "Oral du TER", note: "Sur Zoom, au créneau du groupe. Pas de révision aujourd'hui." },
-  { date: "2026-12-19", note: "Une seule séance aujourd'hui, après l'oral.", tasks: [
+  { date: "2026-12-19", tasks: [
     { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a", "Quiz")] },
+    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
   ] },
   { date: "2026-12-20", tasks: [
     { s: "sta", tag: "dossier", text: "Vérifier que le dossier est bien déposé (fermeture ce soir 23h59)", strong: true, links: [section(1447500, "Page du dossier")] },
@@ -87,7 +85,7 @@ export const PLAN = [
   ] },
   { date: "2026-12-21", tasks: [
     { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1")] },
-    { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [section(1447404, "CM 1"), section(1447405, "CM 2")] },
+    { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2")] },
   ] },
   { date: "2026-12-22", tasks: [
     { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
@@ -130,7 +128,7 @@ export const PLAN = [
     { s: "ppo", text: "Les cours de décembre (tes notes, rien sur AMeTICE) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours")] },
   ] },
   { date: "2027-01-03", tasks: [
-    { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [section(1447398, "PA 3"), section(1447401, "PA 4")] },
+    { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, sans notes, puis les diapos des questions ratées", links: [quiz("neu", "Quiz complet")] },
   ] },
   { date: "2027-01-04", note: "Les examens peuvent commencer cette semaine : regarde la convocation.", tasks: [

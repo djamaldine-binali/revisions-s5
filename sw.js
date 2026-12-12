@@ -6,6 +6,7 @@ const SHELL = [
   "app.js",
   "data.js",
   "quizzes.js",
+  "trame.js",
   "docs/pages.js",
   "fonts/PatrickHand-Regular.woff2",
   "manifest.webmanifest",

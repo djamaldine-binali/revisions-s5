@@ -169,8 +169,8 @@ body.focus main { margin-left: 0; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid var(--line); }
 @media (max-width: 767px) { .actions .btn, .actions .btn2 { flex: 1; } }
 
-.seg { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--line); }
-.seg button { flex: 1; min-height: 34px; padding: 2px 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--grey); text-align: center; line-height: 1.2; }
+.seg { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--line); overflow-x: auto; scrollbar-width: none; }
+.seg button { flex: 1 0 auto; white-space: nowrap; min-height: 34px; padding: 2px 12px; border-radius: 9px; font-size: 14px; font-weight: 500; color: var(--grey); text-align: center; line-height: 1.2; }
 .seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, .12); }
 
 .check { width: 24px; height: 24px; flex: none; border-radius: 12px; border: 2px solid var(--edge); display: flex; align-items: center; justify-content: center; }

@@ -253,18 +253,19 @@ function recallsFor(day) {
     const earlier = planByDate.get(addDays(day.date, -back));
     for (const task of earlier?.tasks ?? []) {
       if (task.learn && RECALL_OFFSETS.some((offset) => recallDate(earlier.date, offset) === day.date)) {
-        recalls.push({ task, when: recallWhen(back) });
+        recalls.push({ task, when: recallWhen(back), learnDate: earlier.date });
       }
     }
   }
   return recalls;
 }
 
-// Every session and recall of a day, with the key that remembers it as done.
+// Every session and recall of a day. The key that remembers it as done is built
+// from its content, so reordering the plan never moves a tick to another session.
 function entriesFor(day) {
   if (!day || day.kind) return [];
-  const tasks = (day.tasks ?? []).map((task, index) => ({ key: `${day.date}:${index}`, date: day.date, recall: false, task, index, total: day.tasks.length }));
-  const recalls = recallsFor(day).map(({ task, when }, index) => ({ key: `${day.date}:r${index}`, date: day.date, recall: true, task, when }));
+  const tasks = (day.tasks ?? []).map((task, index) => ({ key: `${day.date}:${task.s}:${task.learn ?? task.text}`, date: day.date, recall: false, task, index, total: day.tasks.length }));
+  const recalls = recallsFor(day).map(({ task, when, learnDate }) => ({ key: `${day.date}:rappel:${learnDate}:${task.s}:${task.learn}`, date: day.date, recall: true, task, when }));
   return [...tasks, ...recalls];
 }
 
@@ -361,7 +362,7 @@ function phoneTop() {
     "div",
     { class: "phone-top" },
     el("a", { class: "brand", href: "#aujourdhui" }, "Révisions"),
-    el("button", { type: "button", class: "icon-btn", "aria-label": night ? "Mode jour" : "Mode nuit", onclick: toggleNight }, icon(night ? "sun" : "moon")),
+    el("button", { type: "button", class: "icon-btn", "aria-label": night ? "Mode jour" : "Mode nuit", "data-focus": "night-phone", onclick: toggleNight }, icon(night ? "sun" : "moon")),
   );
 }
 
@@ -376,7 +377,7 @@ function todoCard(title) {
     cardHead(title, { iconName: "flag", meta: `${count} sur ${items.length}` }),
     items.map((item) => el(
       "button",
-      { type: "button", class: todoDone.has(item.id) ? "li top done" : "li top", "aria-pressed": String(todoDone.has(item.id)), onclick: () => toggleTodo(item.id) },
+      { type: "button", class: todoDone.has(item.id) ? "li top done" : "li top", "aria-pressed": String(todoDone.has(item.id)), "data-focus": `todo-${item.id}`, onclick: () => toggleTodo(item.id) },
       checkbox(todoDone.has(item.id)),
       el("span", { class: "txt" }, el("span", { class: "t2" }, item.text)),
     )),
@@ -416,7 +417,7 @@ function dayCell(key, { selected = false, showWeekday = false } = {}) {
     ),
   ];
   if (!day) return el("button", { type: "button", class: classes.join(" "), disabled: true, "aria-label": aria }, content);
-  return el("a", { class: classes.join(" "), href: `#planning/${key}`, "aria-label": aria, "aria-current": selected ? "date" : undefined }, content);
+  return el("a", { class: classes.join(" "), href: `#planning/${key}`, "aria-label": aria, "aria-current": selected ? "true" : undefined }, content);
 }
 
 // ---------- Aujourd'hui
@@ -490,12 +491,13 @@ function renderToday(main) {
         if (isDone) classes.push("done");
         return el(
           "button",
-          { type: "button", class: classes.join(" "), "aria-current": entry === current ? "true" : undefined, onclick: () => { focusKey = entry.key; route(); window.scrollTo(0, 0); } },
+          { type: "button", class: classes.join(" "), "aria-current": entry === current ? "true" : undefined, "data-focus": `entry-${entry.key}`, onclick: () => { focusKey = entry.key; route(); window.scrollTo(0, 0); } },
           blot(entry.task.s, 30, isDone),
           el("span", { class: "txt" }, el("span", { class: "t1" }, entryLabel(entry)), el("span", { class: "t2 one" }, entryText(entry))),
           isDone ? tick() : el("span", { class: "end" }, entryDuration(entry)),
         );
       }),
+      day.note ? el("p", { class: "note" }, day.note) : null,
     ));
   }
   const tomorrowKey = addDays(shownKey, 1);
@@ -547,9 +549,9 @@ function nowCard(entry, undone) {
   }
 
   let primary = null;
-  if (entry.recall && quizLink) primary = el("a", { class: "btn", href: `#quiz/${quizLink.quiz}/3/${entry.key}` }, "Faire les 3 questions");
+  if (entry.recall && quizLink) primary = el("a", { class: "btn", href: `#quiz/${quizLink.quiz}/3/${encodeURIComponent(entry.key)}` }, "Faire les 3 questions");
   else if (task.links?.length) primary = actionLink(task.links[0], task, "btn", openLabel(task.links[0]));
-  const finish = el("button", { type: "button", class: "btn2", onclick: () => toggleDone(entry.key) }, isDone ? "Pas encore fini" : "J'ai fini");
+  const finish = el("button", { type: "button", class: "btn2", "data-focus": "finish", onclick: () => toggleDone(entry.key) }, isDone ? "Pas encore fini" : "J'ai fini");
 
   let label = "Tu as choisi";
   if (isDone) label = "Séance déjà faite";
@@ -585,7 +587,10 @@ let planningDay = null;
 function renderPlanning(main, param) {
   const now = today();
   if (param && planByDate.has(param)) planningDay = param;
-  if (!planningDay || !planByDate.has(planningDay)) planningDay = planByDate.has(now) ? now : PLAN.find((day) => day.date >= now)?.date ?? PLAN[0].date;
+  if (!planningDay || !planByDate.has(planningDay)) {
+    if (planByDate.has(now)) planningDay = now;
+    else planningDay = PLAN.find((day) => day.date >= now)?.date ?? PLAN[PLAN.length - 1].date;
+  }
   const month = planningDay.slice(0, 7);
   const months = [...new Set(PLAN.map((day) => day.date.slice(0, 7)))];
   const [year, monthNumber] = month.split("-").map(Number);
@@ -608,8 +613,8 @@ function renderPlanning(main, param) {
   const monthName = (key) => capitalize(fromKey(`${key}-01`).toLocaleDateString("fr-FR", { month: "long" }));
   const seg = el("div", { class: "seg", role: "group", "aria-label": "Mois" }, months.map((key) => el(
     "button",
-    { type: "button", "aria-pressed": String(key === month), onclick: () => {
-      const target = key === now.slice(0, 7) ? now : PLAN.find((day) => day.date.startsWith(key) && !day.kind).date;
+    { type: "button", "aria-pressed": String(key === month), "data-focus": `month-${key}`, onclick: () => {
+      const target = key === now.slice(0, 7) && planByDate.has(now) ? now : PLAN.find((day) => day.date.startsWith(key) && !day.kind).date;
       location.hash = `#planning/${target}`;
     } },
     monthName(key),
@@ -771,7 +776,7 @@ function renderSubject(main, s) {
   const section = item.sections[Math.min(subjectSection, item.sections.length - 1)];
   const seg = el("div", { class: "seg", role: "group", "aria-label": "Parties" }, item.sections.map((entry, index) => el(
     "button",
-    { type: "button", "aria-pressed": String(entry === section), onclick: () => { subjectSection = index; route(); } },
+    { type: "button", "aria-pressed": String(entry === section), "data-focus": `section-${index}`, onclick: () => { subjectSection = index; route(); } },
     entry.title,
   )));
   const lines = card(
@@ -797,6 +802,7 @@ function renderSubject(main, s) {
     kvRow("Épreuve", item.exam),
     kvRow("Date", item.date),
     kvRow("Statut", item.unsure ? el("span", { class: "tag" }, "à vérifier") : "sûr"),
+    item.code ? kvRow("Code de l'UE", item.code, true) : null,
     kvRow("Source", item.src, true),
     QUIZ_SUBJECTS.includes(s) ? el("div", { class: "actions" }, el("a", { class: "btn", href: `#quiz/${s}`, style: "flex: 1" }, "S'entraîner avec le quiz")) : null,
   );
@@ -840,9 +846,9 @@ function renderDoc(main, id, quizId) {
     window.scrollTo(0, 0);
   };
   let end;
-  if (!last) end = el("button", { type: "button", class: "btn square", "aria-label": "Page suivante", onclick: () => go(1) }, icon("chevron"));
-  else if (quizId && QUIZZES[quizId]) end = el("a", { class: "btn", href: `#quiz/${quizId}` }, "Faire le quiz");
-  else end = el("button", { type: "button", class: "btn", onclick: () => (cameFromApp ? history.back() : location.replace("#aujourdhui")) }, "J'ai fini");
+  if (!last) end = el("button", { type: "button", class: "btn square", "aria-label": "Page suivante", "data-focus": "doc-next", onclick: () => go(1) }, icon("chevron"));
+  else if (quizId && QUIZZES[quizId]) end = el("a", { class: "btn", "data-focus": "doc-next", href: `#quiz/${quizId}` }, "Faire le quiz");
+  else end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => (cameFromApp ? history.back() : location.replace("#aujourdhui")) }, "J'ai fini");
 
   main.replaceChildren(
     topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer`),
@@ -853,7 +859,7 @@ function renderDoc(main, id, quizId) {
       alt: `${info.title}, page ${page + 1} sur ${pages.count}`,
     })),
     el("div", { class: "bar" }, el("div", { class: "bar-in" },
-      el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", disabled: page === 0, onclick: () => go(-1) }, icon("back")),
+      el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", "data-focus": "doc-prev", disabled: page === 0, onclick: () => go(-1) }, icon("back")),
       el("div", { class: "mid" },
         el("div", { class: "info", style: "text-align: center" }, el("div", { class: "a" }, `Page ${page + 1} sur ${pages.count}`)),
         segments(pages.count, (i) => (i < page ? "done" : i === page ? "now" : "")),
@@ -913,9 +919,10 @@ function formatPoints(value) {
 function relabel(why, format, order) {
   const letters = FORMATS[format].letters;
   if (!letters || !why) return why;
-  return why.replace(new RegExp(`(^|[.;] )([${letters}]) :`, "g"), (match, before, letter) => {
-    const shown = order.indexOf(letters.indexOf(letter));
-    return shown === -1 ? match : `${before}${letters[shown]} :`;
+  const one = `[${letters}]`;
+  return why.replace(new RegExp(`(^|[.;] )(${one}(?:(?:, | et )${one})*) :`, "g"), (match, before, group) => {
+    const renamed = group.replace(new RegExp(one, "g"), (letter) => letters[order.indexOf(letters.indexOf(letter))] ?? letter);
+    return `${before}${renamed} :`;
   });
 }
 
@@ -964,7 +971,7 @@ function renderQuiz(main, id, count, recallKey) {
 
   if (quiz.text) {
     blocks.push(card(
-      el("button", { type: "button", class: "li", "aria-expanded": String(run.textOpen), onclick: () => { run.textOpen = !run.textOpen; route(); } },
+      el("button", { type: "button", class: "li", "aria-expanded": String(run.textOpen), "data-focus": "quiz-text", onclick: () => { run.textOpen = !run.textOpen; route(); } },
         icon("doc"),
         el("span", { class: "txt" }, el("span", { class: "t1" }, "Le texte"), el("span", { class: "t2 one", style: "font-weight: 600", lang: "en" }, quiz.text.title)),
         el("span", { style: "font-weight: 600; color: var(--acc)" }, run.textOpen ? "Fermer" : "Lire")),
@@ -983,7 +990,7 @@ function renderQuiz(main, id, count, recallKey) {
     else if (run.checked) classes.push("off");
     return el(
       "button",
-      { type: "button", class: classes.join(" "), "aria-pressed": String(selected), disabled: run.checked, lang: english, onclick: () => {
+      { type: "button", class: classes.join(" "), "aria-pressed": String(selected), disabled: run.checked, lang: english, "data-focus": `opt-${position}`, onclick: () => {
         if (format === "multi") run.picked = selected ? run.picked.filter((p) => p !== original) : [...run.picked, original];
         else run.picked = [original];
         route();
@@ -1005,7 +1012,7 @@ function renderQuiz(main, id, count, recallKey) {
       cardHead("Ce qui est attendu", { meta: `${run.expectDone.size} sur ${question.expect.length}` }),
       question.expect.map((item, i) => el(
         "button",
-        { type: "button", class: "li top", "aria-pressed": String(run.expectDone.has(i)), onclick: () => {
+        { type: "button", class: "li top", "aria-pressed": String(run.expectDone.has(i)), "data-focus": `expect-${i}`, onclick: () => {
           if (run.expectDone.has(i)) run.expectDone.delete(i);
           else run.expectDone.add(i);
           route();
@@ -1035,9 +1042,9 @@ function renderQuiz(main, id, count, recallKey) {
   let button;
   if (!run.checked) {
     const needsPick = !["multi", "written"].includes(format) && !run.picked.length;
-    button = el("button", { type: "button", class: "btn", disabled: needsPick, onclick: () => { run.checked = true; route(); } }, format === "written" ? "Voir ce qui est attendu" : "Vérifier");
+    button = el("button", { type: "button", class: "btn", disabled: needsPick, "data-focus": "quiz-main", onclick: () => { run.checked = true; route(); } }, format === "written" ? "Voir ce qui est attendu" : "Vérifier");
   } else {
-    button = el("button", { type: "button", class: "btn", onclick: () => {
+    button = el("button", { type: "button", class: "btn", "data-focus": "quiz-main", onclick: () => {
       run.results.push({ q: question.q, points });
       run.index++;
       run.picked = [];
@@ -1101,7 +1108,7 @@ function quizResult() {
           say("Rappel noté. Sa tache est encrée.");
         }
         run = null;
-        location.hash = recallOpen ? "#aujourdhui" : "#quiz";
+        location.replace(recallOpen ? "#aujourdhui" : "#quiz");
       } }, recallOpen ? "Noter le rappel comme fait" : "Terminer"),
     ),
   );
@@ -1141,7 +1148,7 @@ function scriptLine(line, id) {
 
 function renderTrame(main) {
   const myWords = PARTS.flatMap((part) => part.lines).filter((line) => line.who === ME).reduce((sum, line) => sum + line.text.split(/\s+/).length, 0);
-  const toggle = (label, pressed, onclick) => el("button", { type: "button", "aria-pressed": String(pressed), onclick }, label);
+  const toggle = (label, pressed, onclick) => el("button", { type: "button", "aria-pressed": String(pressed), "data-focus": label, onclick }, label);
   main.replaceChildren(
     topbar("#aujourdhui", "TER · La trame de l'oral", `Ta partie : ${myWords} mots, environ ${Math.round(myWords / WORDS_PER_MINUTE)} min sur les 10`),
     el("div", { class: "wrap narrow" },
@@ -1194,7 +1201,7 @@ function renderNav(current) {
       el("span", { class: "row" }, el("span", { class: "big" }, exam.date === now ? "Auj." : `J-${daysBetween(now, exam.date)}`), el("span", { class: "t" }, exam.title)),
       el("span", { class: "when" }, longDate(exam.date)),
     ) : "",
-    el("button", { type: "button", class: "nav-btn", onclick: toggleNight }, icon(night ? "sun" : "moon"), night ? "Mode jour" : "Mode nuit"),
+    el("button", { type: "button", class: "nav-btn", "data-focus": "night", onclick: toggleNight }, icon(night ? "sun" : "moon"), night ? "Mode jour" : "Mode nuit"),
   );
 }
 
@@ -1223,6 +1230,7 @@ function route() {
   }
   renderedDay = today();
   const main = document.getElementById("main");
+  const focused = document.activeElement?.dataset?.focus;
   document.body.classList.toggle("focus", name === "doc" || name === "trame" || (name === "quiz" && Boolean(params[0])));
 
   if (name === "planning") renderPlanning(main, params[0]);
@@ -1234,6 +1242,8 @@ function route() {
   else renderToday(main);
 
   renderNav(TABS.some((tab) => tab.id === name) ? name : "aujourdhui");
+  // the view is redrawn after each action: give the focus back to the same control
+  if (focused) document.querySelector(`[data-focus="${CSS.escape(focused)}"]`)?.focus({ preventScroll: true });
 }
 
 window.addEventListener("hashchange", () => {

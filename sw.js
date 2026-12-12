@@ -24,7 +24,17 @@ self.addEventListener("install", (event) => {
   );
 });
 
-self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
+// Drops what an older version cached and no longer uses (like the old font).
+async function prune() {
+  const keep = new Set(SHELL.map((path) => new URL(path, self.registration.scope).href));
+  const cache = await caches.open(CACHE);
+  for (const request of await cache.keys()) {
+    const url = new URL(request.url);
+    if (!url.pathname.endsWith(".jpg") && !keep.has(url.origin + url.pathname)) await cache.delete(request);
+  }
+}
+
+self.addEventListener("activate", (event) => event.waitUntil(prune().then(() => self.clients.claim())));
 
 self.addEventListener("fetch", (event) => {
   const { request } = event;

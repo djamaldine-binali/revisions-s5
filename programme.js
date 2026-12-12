@@ -3,7 +3,7 @@
 
 export const UPDATED = "11 décembre";
 
-export const RULE = "Avec les fermetures du campus, le conseil de l'UFR du 19 novembre a réduit le programme : les cours faits en présentiel du 14/09 au 02/10, et ceux faits en présentiel ou mis en ligne du 23/11 au 11/12. C'est l'annonce de chaque responsable d'UE qui compte.";
+export const RULE = "Avec les fermetures du campus, le conseil de l'UFR du 19 novembre a réduit le programme (règle rappelée par mail le 4 décembre) : les cours faits en présentiel du 14/09 au 02/10, et ceux faits en présentiel ou mis en ligne du 23/11 au 11/12, dernier jour du semestre. C'est l'annonce de chaque responsable d'UE qui compte.";
 
 export const KEY_DATES = [
   { k: "Oral du TER", v: "Vendredi 18 décembre, au créneau du groupe" },
@@ -63,7 +63,7 @@ export const PROGRAMME = [
       { title: "Pas au programme", lines: [
         line("Le CM 6 (analyses de médiation), et donc le TD 6.", { sure: true }),
       ] },
-      { title: "Devant l'examen", lines: [
+      { title: "Devant l'examen", links: [{ quiz: "sta", label: "Quiz complet" }], lines: [
         line("J-3 : refaire un TD sans la correction."),
         line("J-2 : le quiz complet de l'app en 1 h, et savoir lire une sortie JASP (R², F, β, p)."),
         line("J-1 : tes fiches. Une seule bonne réponse, pas de points négatifs : réponds à tout."),
@@ -125,7 +125,7 @@ export const PROGRAMME = [
         line("Le cours de B. Truchet.", { sure: true }),
         line("Pas de CM le 16/12. Une dernière séance de questions sur Zoom est en préparation (sondage jusqu'au 12/12)."),
       ] },
-      { title: "Devant l'examen", lines: [
+      { title: "Devant l'examen", links: [{ quiz: "neu", label: "Quiz complet" }], lines: [
         line("J-3 : le quiz complet de l'app et le QCM d'entraînement."),
         line("J-2 : les diapos où tu t'es trompée."),
         line("J-1 : tes fiches et les expériences (animal, résultat). Points négatifs : dans le doute, ne coche pas."),
@@ -171,7 +171,10 @@ export const PROGRAMME = [
       ] },
       { title: "Pas au programme", lines: [
         line("Le TD 2 et le TD 3.", { sure: true, src: "F. Girandola, 21/10" }),
-        line("Le CM de T. Apostolidis du 20/11 (approche non directive) : d'après la règle de l'UFR, il est hors période.", { unsure: true }),
+      ] },
+      { title: "À demander", lines: [
+        line("Le CM de T. Apostolidis du 20/11 (approche non directive) : d'après la règle de l'UFR, il est hors période (entre le 2/10 et le 23/11).", { unsure: true }),
+        line("Où s'est arrêté le CM 3, et quel format d'examen."),
       ] },
       { title: "Devant l'examen", lines: [
         line("J-3 : CM 1 et CM 2."),
@@ -181,7 +184,7 @@ export const PROGRAMME = [
     ],
   },
   {
-    s: "ang", name: "Anglais", full: "Anglais pour psychologues", code: "",
+    s: "ang", name: "Anglais", full: "Anglais pour psychologues",
     exam: "QCM d'1 h sur un texte", dateShort: "4-16/01", date: "Entre le 4 et le 16 janvier",
     src: "D. Prudhon, 27/11",
     sections: [
@@ -195,7 +198,7 @@ export const PROGRAMME = [
         line("Les TD 1 à 4, sauf si une activité y renvoie.", { sure: true }),
         line("Le lexique : l'annonce du 27/11 n'en parle plus.", { unsure: true }),
       ] },
-      { title: "Devant l'examen", lines: [
+      { title: "Devant l'examen", links: [{ quiz: "ang-blanc", label: "Examen blanc" }], lines: [
         line("J-3 : CM 1 à CM 5 et la pédagogie active."),
         line("J-2 : l'examen blanc de l'app et le lexique."),
         line("J-1 : le mock exam et ses corrections, la voix passive."),
@@ -204,4 +207,4 @@ export const PROGRAMME = [
   },
 ];
 
-export const DATES_NOTE = "Le site de l'ALLSH annonce les examens du 4 au 16 janvier 2027, calendrier détaillé « en attente de publication ». Le planning sera remis dans l'ordre des examens dès que la convocation arrive.";
+export const DATES_NOTE = "Le site de l'ALLSH annonce les examens du 4 au 16 janvier 2027, calendrier détaillé « en attente de publication ». Le calendrier des épreuves de l'ENT et ADE étaient encore vides le 11/12 ; l'an dernier, la convocation est arrivée par mail le 11 décembre. Dès qu'une date tombe, garde ses trois derniers jours pour cette matière : le planning sera remis dans l'ordre des examens.";

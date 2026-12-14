@@ -6,6 +6,7 @@ export const UPDATED = "11 décembre";
 export const RULE = "Avec les fermetures du campus, le conseil de l'UFR du 19 novembre a réduit le programme (règle rappelée par mail le 4 décembre) : les cours faits en présentiel du 14/09 au 02/10, et ceux faits en présentiel ou mis en ligne du 23/11 au 11/12, dernier jour du semestre. C'est l'annonce de chaque responsable d'UE qui compte.";
 
 export const KEY_DATES = [
+  { k: "Stage", v: "En semaine, 9h15-17h15, à partir du 14/12, pour 80 h : jusque vers le 31/12 (à vérifier). Pas de stage le 18/12." },
   { k: "Oral du TER", v: "Vendredi 18 décembre, au créneau du groupe" },
   { k: "Dossier de stats", v: "Du 14/12 à 10h au 20/12 à 23h59" },
   { k: "Examens", v: "Du 4 au 16 janvier, calendrier pas encore publié" },

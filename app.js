@@ -1,4 +1,4 @@
-import { SUBJECTS, DOCS, PLAN } from "./data.js";
+import { SUBJECTS, DOCS, PLAN, STAGE } from "./data.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
 import { ME, OPENING, CLOSING, PARTS } from "./trame.js";
@@ -171,6 +171,7 @@ function plural(count, one, many) {
 
 const today = () => dayKey(new Date());
 const planByDate = new Map(PLAN.map((day) => [day.date, day]));
+const stageDays = new Set(STAGE.days);
 
 // ---------- What the tablet remembers
 
@@ -280,7 +281,21 @@ function entryText(entry) {
 
 function entryDuration(entry) {
   if (entry.recall) return "20-30 min";
+  if (stageDays.has(entry.date)) return "1 h";
   return entry.task.learn ? "1 h 30" : "";
+}
+
+// The evening after the internship, without the second session or the recall
+// when the day has none.
+function eveningRows(key) {
+  const entries = entriesFor(planByDate.get(key));
+  const tasks = entries.filter((entry) => !entry.recall).length;
+  const recalls = entries.length - tasks;
+  return STAGE.evening.filter(({ what }) => {
+    if (what === "Rappel") return recalls > 0;
+    if (what === "Séance 2" || what === "Pause") return tasks > 1;
+    return true;
+  });
 }
 
 function quizLinkOf(task) {
@@ -481,7 +496,20 @@ function renderToday(main) {
   ));
 
   const right = el("div", { class: "stack" });
+  if (stageDays.has(shownKey) && entries.length) {
+    right.append(card(
+      cardHead("Ce soir, après le stage", { iconName: "clock", meta: `Stage ${STAGE.hours}` }),
+      eveningRows(shownKey).map(({ time, what }) => kvRow(time, what)),
+    ));
+  }
   if (entries.length) {
+    // the 20-30 minutes cover all of the day's recalls together
+    const recalls = entries.filter((entry) => entry.recall);
+    const duration = (entry) => {
+      if (!entry.recall) return entryDuration(entry);
+      if (entry !== recalls[0]) return "";
+      return recalls.length > 1 ? "20-30 min en tout" : "20-30 min";
+    };
     right.append(card(
       cardHead("Programme du jour", { iconName: "list", meta: `${doneCount} sur ${entries.length}` }),
       entries.map((entry) => {
@@ -494,7 +522,7 @@ function renderToday(main) {
           { type: "button", class: classes.join(" "), "aria-current": entry === current ? "true" : undefined, "data-focus": `entry-${entry.key}`, onclick: () => { focusKey = entry.key; route(); window.scrollTo(0, 0); } },
           blot(entry.task.s, 30, isDone),
           el("span", { class: "txt" }, el("span", { class: "t1" }, entryLabel(entry)), el("span", { class: "t2 one" }, entryText(entry))),
-          isDone ? tick() : el("span", { class: "end" }, entryDuration(entry)),
+          isDone ? tick() : el("span", { class: "end" }, duration(entry)),
         );
       }),
       day.note ? el("p", { class: "note" }, day.note) : null,
@@ -541,10 +569,11 @@ function nowCard(entry, undone) {
     rows.push(kvRow("Type", `Rappel, ${entry.when}`), kvRow("Durée", "20 à 30 min"));
     rows.push(kvRow("Comment", quizLink ? "De mémoire, à voix haute, puis 3 questions du quiz" : "De mémoire, à voix haute, puis vérifie avec la fiche"));
   } else if (task.learn) {
-    rows.push(kvRow("Type", "Cours nouveau"), kvRow("Durée", "1 h 30, pause de 10 min au milieu"));
+    rows.push(kvRow("Type", "Cours nouveau"), kvRow("Durée", stageDays.has(entry.date) ? "1 h, ce soir après le stage" : "1 h 30, pause de 10 min au milieu"));
     rows.push(kvRow("Rappels prévus", RECALL_OFFSETS.map((offset) => shortDate(recallDate(entry.date, offset))).join(", ")));
   } else {
     rows.push(kvRow("Type", capitalize(task.tag ?? "séance")));
+    if (stageDays.has(entry.date)) rows.push(kvRow("Durée", "1 h, ce soir après le stage"));
     if (subject) rows.push(kvRow("Examen", subject.exam));
   }
 
@@ -635,7 +664,7 @@ function renderPlanning(main, param) {
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead(`Du ${dayMonth(PLAN[0].date)} au ${dayMonth(PLAN[PLAN.length - 1].date)}`, "Planning", seg),
     el("div", { class: "cols" }, calendar, dayDetail(planningDay)),
-    el("p", { class: "src" }, "Chaque jour : 2 séances d'1h30 de cours nouveau, puis un rappel de 20 à 30 min de ce qui a été vu la veille, 3 jours avant et une semaine avant. ", DATES_NOTE),
+    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 ou 3 séances d'1h30. Chaque jour, un rappel de 20 à 30 min de ce qui a été vu la veille, 3 jours avant et une semaine avant. `, DATES_NOTE),
   ));
 }
 
@@ -663,6 +692,7 @@ function dayDetail(key) {
     if (recalls === 1) recallText = "1 cours, 20 à 30 min";
     else if (recalls > 1) recallText = `Le rappel de ${recalls} cours, 20 à 30 min`;
     rows.push(kvRow("Séances", tasks.map((entry) => SUBJECTS[entry.task.s]).join(", ")), kvRow("Rappel", recallText));
+    if (stageDays.has(key)) rows.push(kvRow("Stage", `${STAGE.hours} : séances d'1 h le soir, de ${eveningRows(key)[1].time.split("-")[0]} à ${eveningRows(key).at(-1).time.split("-")[1]} environ`));
     if (day.note) rows.push(kvRow("À savoir", day.note));
   }
   return card(

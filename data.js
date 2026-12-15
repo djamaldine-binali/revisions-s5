@@ -1,5 +1,4 @@
-// The whole revision plan. To reorder it when the exam dates are published,
-// only this file changes.
+// The whole revision plan, in the order of the official exam calendar of 15/12.
 
 const AMETICE = "https://ametice.univ-amu.fr";
 const mod = (type, id, label) => ({ url: `${AMETICE}/mod/${type}/view.php?id=${id}`, label });
@@ -25,7 +24,6 @@ export const DOCS = {
   "sta-td1": { subject: "sta", title: "Stats · TD1 · Comparer des groupes" },
   "sta-cm2": { subject: "sta", title: "Stats · CM2 · Tester une régression linéaire simple" },
   "sta-td2": { subject: "sta", title: "Stats · TD2 · Le dégoût et la condamnation morale" },
-  "sta-dossier": { subject: "sta", title: "Stats · Le dossier, mode d'emploi" },
   "cli-cm1": { subject: "cli", title: "Clinique · CM1 · Psychanalyse et psychiatrie : l'épistémologie" },
   "cli-td1": { subject: "cli", title: "Clinique · TD1 · La folie et la normalité" },
   "cli-cm2": { subject: "cli", title: "Clinique · CM2 · Les grandes conceptions aliénistes" },
@@ -62,111 +60,106 @@ export const STAGE = {
 
 // Each day: tasks (subject, text, links), or a special kind (exam, rest).
 // A task with `learn` is a first pass on new material: the app brings it back
-// as a short recall the next day, 3 days later and 7 days later.
+// as a short recall the next day, 3 days later and 7 days later, until the exam
+// day that lists the subject in `subjects`.
 export const PLAN = [
-  { date: "2026-12-14", tasks: [
-    { s: "ter", tag: "oral du 18/12", text: "Découvrir l'oral : lire toute la trame avec le diaporama, puis repérer ta partie, en bleu", links: [trame, doc("ter-diapo", "Diaporama")] },
-    { s: "sta", tag: "dossier", text: "Avec le groupe : vérifier le rapport .pdf et le .jasp annoté, puis déposer (ouvert de 10h aujourd'hui au 20/12 23h59)", strong: true, links: [doc("sta-dossier", "Fiche dossier"), section(1447500, "Page du dossier")] },
-  ] },
   { date: "2026-12-15", tasks: [
+    { s: "ter", tag: "oral du 18/12", text: "Découvrir l'oral : lire toute la trame avec le diaporama, puis repérer ta partie, en bleu", links: [trame, doc("ter-diapo", "Diaporama")] },
     { s: "ter", tag: "oral du 18/12", text: "Apprendre ta partie des parties 1 à 3, à voix haute, la diapo sous les yeux", links: [trame, doc("ter-diapo", "Diaporama")] },
-    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Quiz")] },
   ] },
   { date: "2026-12-16", tasks: [
     { s: "ter", tag: "oral du 18/12", text: "Apprendre ta partie des parties 4 et 5, puis dire tout ton texte d'un trait, avec un chrono", links: [trame, mod("resource", 4701408, "Consigne de l'oral")] },
-    { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), quiz("mep-a", "Quiz")] },
+    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + Kapsambelis (chap. 3)", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), mod("folder", 4758485, "Biblio obligatoire")] },
   ] },
   { date: "2026-12-17", note: "Veille de l'oral : rien de nouveau ce soir, couche-toi tôt.", tasks: [
     { s: "ter", tag: "oral du 18/12", text: "Répétition complète du groupe sur Zoom, 10 min chrono", links: [trame, doc("ter-diapo", "Diaporama")] },
     { s: "ter", tag: "oral du 18/12", text: "Dernier passage avec « M'interroger » sur la trame + tester Zoom (micro, caméra, partage d'écran)", links: [trame, doc("ter-diapo", "Diaporama")] },
   ] },
-  { date: "2026-12-18", kind: "exam", title: "Oral du TER", note: "Sur Zoom, au créneau du groupe. Pas de stage ni de révision aujourd'hui." },
+  { date: "2026-12-18", kind: "exam", subjects: ["ter"], title: "Oral du TER", note: "Sur Zoom, au créneau du groupe. Pas de stage ni de révision aujourd'hui." },
   { date: "2026-12-19", tasks: [
-    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + Kapsambelis (chap. 3)", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), mod("folder", 4758485, "Biblio obligatoire")] },
+    { s: "cli", text: "CM2 : les grandes conceptions aliénistes", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2")] },
     { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1")] },
   ] },
   { date: "2026-12-20", tasks: [
-    { s: "sta", tag: "dossier", text: "Vérifier que le dossier est bien déposé (fermeture ce soir 23h59)", strong: true, links: [section(1447500, "Page du dossier")] },
-    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a", "Quiz")] },
-    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
-    { s: "mep", text: "CM2 : les étalonnages + TD3", learn: "CM2", links: [mod("resource", 5105248, "CM 2"), mod("resource", 5105263, "TD 3"), quiz("mep-b", "Quiz")] },
-  ] },
-  { date: "2026-12-21", tasks: [
     { s: "ppo", text: "CM1 + TD1 : psychologie sociale appliquée, le stage", learn: "CM1 + TD1", links: [doc("ppo-cm1", "Fiche CM1")] },
+    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
     { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1")] },
   ] },
+  { date: "2026-12-21", tasks: [
+    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3")] },
+    { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2")] },
+  ] },
   { date: "2026-12-22", tasks: [
-    { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2")] },
     { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
+    { s: "ppo", text: "CM2 + TD2 : préparer, vivre et raconter son stage", learn: "CM2 + TD2", links: [doc("ppo-cm2", "Fiche CM2")] },
   ] },
   { date: "2026-12-23", tasks: [
-    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Quiz")] },
-    { s: "mep", text: "CM3 : la fidélité + TD5 (enregistrement Zoom)", learn: "CM3", links: [mod("resource", 5105257, "CM 3"), mod("resource", 5163561, "TD 5"), quiz("mep-c", "Quiz")] },
+    { s: "soc", text: "CM3 (seulement la partie faite) + TD1 l'appel à la peur", learn: "CM3 + TD1", links: [mod("resource", 5075937, "CM 3"), doc("soc-td1", "Fiche TD1")] },
+    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Quiz")] },
   ] },
   { date: "2026-12-24", note: "Une seule séance, c'est le réveillon.", tasks: [
-    { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2")] },
+    { s: "ppo", text: "CM3 + TD3 : le Code de déontologie, les avis de la CNCDP", learn: "CM3 + TD3", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis")] },
   ] },
   { date: "2026-12-25", kind: "rest", title: "Noël" },
   { date: "2026-12-26", tasks: [
-    { s: "ppo", text: "CM2 + TD2 : préparer, vivre et raconter son stage", learn: "CM2 + TD2", links: [doc("ppo-cm2", "Fiche CM2")] },
-    { s: "cli", text: "CM2 : les grandes conceptions aliénistes", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2")] },
-    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Quiz")] },
+    { s: "cli", tag: "format examen", text: "2 anciens sujets : un plan détaillé de dissertation en 30 min chacun", links: [mod("resource", 4758517, "Anciens sujets"), section(1450920, "Lignes de correction")] },
+    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Quiz")] },
+    { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), quiz("mep-a", "Quiz")] },
   ] },
   { date: "2026-12-27", tasks: [
-    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Quiz")] },
-    { s: "mep", text: "CM4 : la validité + TD6", learn: "CM4", links: [mod("resource", 5124020, "CM 4"), mod("resource", 5172111, "TD 6"), quiz("mep-d", "Quiz")] },
-    { s: "ang", text: "CM3 + CM4 : le Monster Study, la voix passive", learn: "CM3 + CM4", links: [section(1447402, "CM 3"), section(1447403, "CM 4")] },
+    { s: "ppo", text: "Les cours de décembre (tes notes, rien sur AMeTICE) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours")] },
+    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a", "Quiz")] },
+    { s: "mep", text: "CM2 : les étalonnages + TD3", learn: "CM2", links: [mod("resource", 5105248, "CM 2"), mod("resource", 5105263, "TD 3"), quiz("mep-b", "Quiz")] },
   ] },
   { date: "2026-12-28", tasks: [
-    { s: "soc", text: "CM3 (seulement la partie faite) + TD1 l'appel à la peur", learn: "CM3 + TD1", links: [mod("resource", 5075937, "CM 3"), doc("soc-td1", "Fiche TD1")] },
-    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3")] },
+    { s: "soc", text: "2e tour des chapitres 1 et 2, et le CM du 4/12 si tu l'as suivi (pas de support sur AMeTICE)", learn: "chapitres 1-2", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2")] },
+    { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2")] },
   ] },
   { date: "2026-12-29", tasks: [
-    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Quiz")] },
-    { s: "mep", text: "Partie 2 : développement d'une échelle (N. Prudhomme) + TD WAIS/WISC et TD4 cotation", learn: "partie 2", links: [mod("resource", 5175654, "Partie 2"), mod("resource", 5105260, "TD WAIS/WISC"), mod("resource", 5126417, "TD 4"), quiz("mep-d", "Quiz")] },
+    { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, sans notes, puis les diapos des questions ratées", links: [quiz("neu", "Quiz complet")] },
+    { s: "mep", text: "CM3 : la fidélité + TD5 (enregistrement Zoom)", learn: "CM3", links: [mod("resource", 5105257, "CM 3"), mod("resource", 5163561, "TD 5"), quiz("mep-c", "Quiz")] },
   ] },
   { date: "2026-12-30", tasks: [
-    { s: "ppo", text: "CM3 + TD3 : le Code de déontologie, les avis de la CNCDP", learn: "CM3 + TD3", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis")] },
-    { s: "ang", text: "CM5 Freud et Shakespeare + pédagogie active 1 et 2", learn: "CM5 + PA1-2", links: [section(1447406, "CM 5"), section(1447394, "PA 1"), section(1447396, "PA 2")] },
+    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Quiz")] },
+    { s: "ang", text: "CM3 + CM4 : le Monster Study, la voix passive", learn: "CM3 + CM4", links: [section(1447402, "CM 3"), section(1447403, "CM 4")] },
   ] },
   { date: "2026-12-31", note: "Une seule séance, c'est le réveillon.", tasks: [
-    { s: "soc", text: "2e tour des chapitres 1 et 2, et le CM du 4/12 si tu l'as suivi (pas de support sur AMeTICE)", learn: "chapitres 1-2", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2")] },
+    { s: "mep", text: "CM4 : la validité + TD6", learn: "CM4", links: [mod("resource", 5124020, "CM 4"), mod("resource", 5172111, "TD 6"), quiz("mep-d", "Quiz")] },
   ] },
   { date: "2027-01-01", kind: "rest", title: "Jour de l'an" },
   { date: "2027-01-02", tasks: [
-    { s: "ppo", text: "Les cours de décembre (tes notes, rien sur AMeTICE) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours")] },
-    { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4")] },
-    { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, sans notes, puis les diapos des questions ratées", links: [quiz("neu", "Quiz complet")] },
-  ] },
-  { date: "2027-01-03", kind: "rest", title: "Jour tampon", note: "Rattrape une séance en retard, ou fais un quiz complet sans tes notes." },
-  { date: "2027-01-04", note: "Les examens peuvent commencer cette semaine : regarde la convocation.", tasks: [
-    { s: "sta", tag: "format examen", text: "Le quiz complet en 1 h, sans notes ni calculatrice, puis l'AMUQuiz (ignore les questions du CM6)", links: [quiz("sta", "Quiz complet"), mod("lti", 4746757, "AMUQuiz")] },
-    { s: "cli", tag: "format examen", text: "2 anciens sujets : un plan détaillé de dissertation en 30 min chacun", links: [mod("resource", 4758517, "Anciens sujets"), section(1450920, "Lignes de correction")] },
-  ] },
-  { date: "2027-01-05", tasks: [
-    { s: "mep", tag: "format examen", text: "L'examen blanc posté par B. Dauvier le 7/12, en 1 h, puis la correction en TD", links: [mod("resource", 5176303, "Examen blanc"), section(1520155, "AMUquiz")] },
+    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur un ancien sujet", links: [mod("resource", 4758517, "Anciens sujets")] },
+    { s: "ppo", tag: "format examen", text: "Une question longue sur un cas professionnel, en 1h30, sans document", links: [doc("ppo-cm3", "Fiche CM3")] },
     { s: "neu", tag: "format examen", text: "Le QCM d'entraînement d'AMeTICE + refaire les questions ratées du quiz", links: [mod("quiz", 5032011, "QCM d'entraînement"), quiz("neu", "Quiz complet")] },
   ] },
-  { date: "2027-01-06", tasks: [
-    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur un ancien sujet", links: [mod("resource", 4758517, "Anciens sujets")] },
-    { s: "ang", tag: "format examen", text: "Le mock exam en 45 min, puis la correction", links: [mod("resource", 4746257, "Mock exam")] },
+  { date: "2027-01-03", note: "Veille de l'examen de clinique : couche-toi tôt.", tasks: [
+    { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3")] },
+    { s: "soc", tag: "format examen", text: "Définitions et expériences des fiches : les redire de mémoire", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-td1", "Fiche TD1")] },
   ] },
+  { date: "2027-01-04", kind: "exam", subjects: ["cli"], title: "Examen de clinique", note: "16h-18h, au gymnase, CSU D. Le matin : relire tes fiches de clinique, puis celles de Sociale A pour demain." },
+  { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },
+  { date: "2027-01-06", kind: "exam", subjects: ["ppo", "neu"], title: "Examens de PPO et de neuro", note: "PPO 13h30-15h, CSU B, puis neuro 16h-17h30, CSU C, au gymnase. Le matin : relire seulement tes fiches." },
   { date: "2027-01-07", tasks: [
-    { s: "ppo", tag: "format examen", text: "Une question longue sur un cas professionnel, en 1h30, sans document", links: [doc("ppo-cm3", "Fiche CM3")] },
-    { s: "mep", tag: "format examen", text: "Question rédigée « fidélité » en 25 min", links: [quiz("mep-redac", "Question rédigée"), mod("resource", 5105257, "CM 3")] },
+    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Quiz")] },
+    { s: "mep", text: "Partie 2 : développement d'une échelle (N. Prudhomme) + TD WAIS/WISC et TD4 cotation", learn: "partie 2", links: [mod("resource", 5175654, "Partie 2"), mod("resource", 5105260, "TD WAIS/WISC"), mod("resource", 5126417, "TD 4"), quiz("mep-d", "Quiz")] },
+    { s: "ang", text: "CM5 Freud et Shakespeare + pédagogie active 1 et 2", learn: "CM5 + PA1-2", links: [section(1447406, "CM 5"), section(1447394, "PA 1"), section(1447396, "PA 2")] },
   ] },
   { date: "2027-01-08", tasks: [
-    { s: "soc", tag: "format examen", text: "Définitions et expériences des fiches : les redire de mémoire", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-td1", "Fiche TD1")] },
-    { s: "ang", tag: "format examen", text: "L'examen blanc de l'app en 45 min + revoir le lexique", links: [quiz("ang-blanc", "Examen blanc")] },
+    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Quiz")] },
+    { s: "mep", tag: "format examen", text: "L'examen blanc posté par B. Dauvier le 7/12, en 1 h, puis la correction en TD", links: [mod("resource", 5176303, "Examen blanc"), section(1520155, "AMUquiz")] },
+    { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4")] },
   ] },
   { date: "2027-01-09", tasks: [
-    { s: "mep", tag: "format examen", text: "Questions rédigées « étalonnages » et « validité », 25 min chacune", links: [quiz("mep-redac", "Question rédigée")] },
-    { s: "sta", tag: "format examen", text: "Savoir lire une sortie JASP : modèle (F, R²), coefficients (b, β, p), ΔR²", links: [quiz("sta", "Quiz complet"), section(1447518, "Activités")] },
+    { s: "sta", tag: "format examen", text: "Le quiz complet en 1 h, sans notes ni calculatrice, puis l'AMUQuiz (ignore les questions du CM6)", links: [quiz("sta", "Quiz complet"), mod("lti", 4746757, "AMUQuiz")] },
+    { s: "mep", tag: "format examen", text: "Questions rédigées « étalonnages », « fidélité » et « validité », 25 min chacune", links: [quiz("mep-redac", "Question rédigée")] },
+    { s: "ang", tag: "format examen", text: "Le mock exam en 45 min, puis la correction", links: [mod("resource", 4746257, "Mock exam")] },
   ] },
-  { date: "2027-01-10", note: "Veille de l'examen de MEP : couche-toi tôt.", tasks: [
+  { date: "2027-01-10", note: "Veille des examens de MEP et de stats : couche-toi tôt.", tasks: [
     { s: "mep", tag: "format examen", text: "Les 40 vrai/faux du quiz complet, puis les tableaux récapitulatifs du cours", links: [quiz("mep", "40 vrai/faux"), section(1520156, "Cours de B. Dauvier")] },
-    { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, une dernière fois", links: [quiz("neu", "Quiz complet")] },
+    { s: "sta", tag: "format examen", text: "Savoir lire une sortie JASP : modèle (F, R²), coefficients (b, β, p), ΔR²", links: [quiz("sta", "Quiz complet"), section(1447518, "Activités")] },
+    { s: "ang", tag: "format examen", text: "L'examen blanc de l'app en 45 min + revoir le lexique", links: [quiz("ang-blanc", "Examen blanc")] },
   ] },
-  { date: "2027-01-11", kind: "exam", title: "Examen de MEP", note: "13h30-15h30, salle sur le calendrier officiel. Le matin : relire seulement les tableaux récapitulatifs." },
+  { date: "2027-01-11", kind: "exam", subjects: ["mep", "sta"], title: "Examens de MEP et de stats", note: "MEP 13h30-15h30, puis stats 16h30-17h30, au gymnase, CSU B ou D. Le matin : relire seulement les tableaux récapitulatifs. Le soir : le lexique d'anglais, et au lit tôt." },
+  { date: "2027-01-12", kind: "exam", subjects: ["ang"], title: "Examen d'anglais", note: "8h-9h, au gymnase, CSU B ou D. C'est le dernier !" },
 ];

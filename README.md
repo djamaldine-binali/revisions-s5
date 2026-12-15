@@ -16,7 +16,7 @@ Then open http://localhost:8765. ES modules and the service worker do not work f
 
 Everything the planning shows lives in `data.js` (`PLAN`, one entry per day). Links are `doc("id", "label")` for a sheet of `DOCS`, `quiz("id", "label")` for a quiz, or an AMeTICE link built with `mod()` / `section()` / `course()`.
 
-A task with a `learn` label is a first pass on new material: the app shows it again as a short recall 1, 3 and 7 days later (3 random questions of the task's quiz, or its sheet); a recall that falls on an exam or rest day moves to the next working day.
+A task with a `learn` label is a first pass on new material: the app shows it again as a short recall 1, 3 and 7 days later (3 random questions of the task's quiz, or its sheet); a recall that falls on an exam or rest day moves to the next working day, and recalls stop at the subject's exam (the exam day that lists it in `subjects`).
 
 ## Quizzes
 

@@ -231,7 +231,8 @@ function say(text) {
 // ---------- The plan: sessions and spaced recalls
 
 // What was learnt comes back as a short recall 1, 3 and 7 days later. A recall
-// that falls on an exam or rest day moves to the next working day.
+// that falls on an exam or rest day moves to the next working day, and is dropped
+// once the subject's exam is over.
 const RECALL_OFFSETS = [1, 3, 7];
 const RECALL_LOOKBACK = 12;
 
@@ -239,6 +240,11 @@ function recallDate(learnDate, offset) {
   let key = addDays(learnDate, offset);
   while (planByDate.get(key)?.kind) key = addDays(key, 1);
   return key;
+}
+
+function recallDates(task, learnDate) {
+  const exam = PLAN.find((day) => day.subjects?.includes(task.s));
+  return RECALL_OFFSETS.map((offset) => recallDate(learnDate, offset)).filter((key) => key < exam.date);
 }
 
 function recallWhen(days) {
@@ -253,7 +259,7 @@ function recallsFor(day) {
   for (let back = 1; back <= RECALL_LOOKBACK; back++) {
     const earlier = planByDate.get(addDays(day.date, -back));
     for (const task of earlier?.tasks ?? []) {
-      if (task.learn && RECALL_OFFSETS.some((offset) => recallDate(earlier.date, offset) === day.date)) {
+      if (task.learn && recallDates(task, earlier.date).includes(day.date)) {
         recalls.push({ task, when: recallWhen(back), learnDate: earlier.date });
       }
     }
@@ -463,21 +469,21 @@ function renderToday(main) {
       entries.length ? el("span", { class: "blots" }, entries.map((entry) => blot(entry.task.s, 30, done.has(entry.key)))) : null,
       el("span", { class: "sub" }, legend.join(" · ") || (day?.kind ? day.title : "Rien de prévu")),
     ),
-    el("div", { class: "stat" },
+    now < EXAMS_START ? el("div", { class: "stat" },
       el("span", { class: "k" }, "Avant les examens"),
       el("span", { class: "big" }, plural(revisionDays, "jour", "jours")),
       el("span", { class: "sub" }, "de révision avant le 4 janvier"),
-    ),
+    ) : null,
     exam ? el("a", { class: "stat", href: `#planning/${exam.date}` },
       el("span", { class: "k" }, "Prochain examen"),
       el("span", { class: "big" }, exam.date === now ? "Aujourd'hui" : `J-${daysBetween(now, exam.date)}`),
       el("span", { class: "sub" }, `${exam.title} · ${shortDate(exam.date)}`),
-    ) : el("div", { class: "stat" }, el("span", { class: "k" }, "Examens"), el("span", { class: "sub" }, "Jusqu'au 16 janvier")),
+    ) : el("div", { class: "stat" }, el("span", { class: "k" }, "Examens"), el("span", { class: "sub" }, "Tous passés")),
   );
 
   const left = el("div", { class: "stack" });
   if (now > last) {
-    left.append(card(cardHead("Planning fini"), el("p", { class: "note" }, "Le planning jour par jour est fini. Pour chaque examen qui reste, regarde « Devant l'examen » dans Ce qui tombe."), el("div", { class: "actions" }, el("a", { class: "btn", href: "#programme" }, "Voir Ce qui tombe"))));
+    left.append(card(cardHead("Planning fini"), el("p", { class: "note" }, "Tous les examens du semestre sont passés.")));
   } else if (day?.kind) {
     left.append(card(cardHead(day.kind === "exam" ? "Examen" : "Repos", { iconName: "clock" }),
       el("div", { class: "now-body" }, el("p", { class: "now-title" }, day.title), day.note ? el("p", { class: "now-desc" }, day.note) : null)));
@@ -570,7 +576,7 @@ function nowCard(entry, undone) {
     rows.push(kvRow("Comment", quizLink ? "De mémoire, à voix haute, puis 3 questions du quiz" : "De mémoire, à voix haute, puis vérifie avec la fiche"));
   } else if (task.learn) {
     rows.push(kvRow("Type", "Cours nouveau"), kvRow("Durée", stageDays.has(entry.date) ? "1 h, ce soir après le stage" : "1 h 30, pause de 10 min au milieu"));
-    rows.push(kvRow("Rappels prévus", RECALL_OFFSETS.map((offset) => shortDate(recallDate(entry.date, offset))).join(", ")));
+    rows.push(kvRow("Rappels prévus", recallDates(task, entry.date).map(shortDate).join(", ")));
   } else {
     rows.push(kvRow("Type", capitalize(task.tag ?? "séance")));
     if (stageDays.has(entry.date)) rows.push(kvRow("Durée", "1 h, ce soir après le stage"));

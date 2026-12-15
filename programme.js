@@ -1,22 +1,27 @@
-// What each exam covers, as announced by each course leader (updated 11/12).
+// What each exam covers, as announced by each course leader (updated 11/12),
+// with the dates of the official exam calendar (15/12).
 // `unsure` marks what is not settled yet; `src` says who announced it, and when.
 
-export const UPDATED = "11 décembre";
+export const UPDATED = "15 décembre";
 
 export const RULE = "Avec les fermetures du campus, le conseil de l'UFR du 19 novembre a réduit le programme (règle rappelée par mail le 4 décembre) : les cours faits en présentiel du 14/09 au 02/10, et ceux faits en présentiel ou mis en ligne du 23/11 au 11/12, dernier jour du semestre. C'est l'annonce de chaque responsable d'UE qui compte.";
 
 export const KEY_DATES = [
   { k: "Stage", v: "En semaine, 9h15-17h15, à partir du 14/12, pour 80 h : jusque vers le 31/12 (à vérifier). Pas de stage le 18/12." },
   { k: "Oral du TER", v: "Vendredi 18 décembre, au créneau du groupe" },
-  { k: "Dossier de stats", v: "Du 14/12 à 10h au 20/12 à 23h59" },
-  { k: "Examens", v: "Du 4 au 16 janvier, calendrier pas encore publié" },
+  { k: "Clinique", v: "Lundi 4 janvier, 16h-18h" },
+  { k: "Sociale A", v: "Mardi 5 janvier, 11h-12h30" },
+  { k: "PPO", v: "Mercredi 6 janvier, 13h30-15h" },
+  { k: "Neuro", v: "Mercredi 6 janvier, 16h-17h30" },
   { k: "MEP", v: "Lundi 11 janvier, 13h30-15h30" },
+  { k: "Stats", v: "Lundi 11 janvier, 16h30-17h30" },
+  { k: "Anglais", v: "Mardi 12 janvier, 8h-9h" },
 ];
 
 export const TODO = [
   { id: "neu-sondage", text: "Répondre au sondage de F. Chaillan pour la séance de révision de neuro sur Zoom (lien en haut de la page du cours).", until: "2026-12-12" },
   { id: "ter-creneau", text: "Inscrire le groupe au créneau de l'oral du TER, si ce n'est pas fait." },
-  { id: "sta-dossier", text: "Déposer le dossier de stats entre le 14/12 à 10h et le 20/12 à 23h59. Une question sur le cours : le forum, avant le 20/12." },
+  { id: "sta-forum", text: "Une question sur le cours de stats : la poser sur le forum avant le 20/12.", until: "2026-12-20" },
   { id: "soc-programme", text: "Demander à F. Girandola le programme de Sociale A : le CM du 20/11, où s'arrête le CM3, le format." },
   { id: "ppo-zoom", text: "Demander à V. Fointiat si les cours de PPO faits sur Zoom comptent." },
 ];
@@ -47,49 +52,8 @@ export const PROGRAMME = [
     ],
   },
   {
-    s: "sta", name: "Stats", full: "Statistiques", code: "HPS5U45",
-    exam: "Dossier (40 %) puis QCM d'1 h (60 %)", dateShort: "dossier avant le 20/12", date: "Dossier du 14/12 à 10h au 20/12 à 23h59. QCM entre le 4 et le 16/01.",
-    src: "J. Béna, 30/11",
-    sections: [
-      { title: "À réviser", lines: [
-        line("CM 1 à CM 5 : régression linéaire simple, régressions multiples (modélisation globale, puis par blocs), modération."),
-        line("Les TD 1 à 5, qui appliquent ces CM dans JASP."),
-      ] },
-      { title: "L'épreuve", lines: [
-        line("QCM d'1 h, 4 propositions par question, une seule juste, pas de points négatifs, sans documents."),
-        line("Le dossier : rapport .pdf et fichier .jasp annoté, déposés sur AMeTICE. S'il en manque un, la note est 0."),
-        line("Un AMUQuiz de révision est en ligne. Il contient des questions sur le CM 6 : à ignorer.", { src: "J. Béna, 4/12" }),
-        line("La correction du TD 4 est en ligne (2 PDF, 10/12)."),
-      ] },
-      { title: "Pas au programme", lines: [
-        line("Le CM 6 (analyses de médiation), et donc le TD 6.", { sure: true }),
-      ] },
-      { title: "Devant l'examen", links: [{ quiz: "sta", label: "Quiz complet" }], lines: [
-        line("J-3 : refaire un TD sans la correction."),
-        line("J-2 : le quiz complet de l'app en 1 h, et savoir lire une sortie JASP (R², F, β, p)."),
-        line("J-1 : tes fiches. Une seule bonne réponse, pas de points négatifs : réponds à tout."),
-      ] },
-    ],
-  },
-  {
-    s: "mep", name: "MEP", full: "MEP · méthodes d'évaluation psychologique", code: "HPS5U44",
-    exam: "40 vrai/faux + 1 question rédigée, 2 h", dateShort: "lun. 11/01", date: "Lundi 11 janvier, 13h30-15h30. La salle est sur le calendrier officiel.",
-    src: "B. Dauvier, 30/11 et 7/12",
-    sections: [
-      { title: "À réviser", lines: [
-        line("Tout le cours qui est sur AMeTICE : CM 1 introduction, CM 2 sensibilité et étalonnages, CM 3 fidélité, CM 4 validité, et la partie 2 « développement d'une mesure »."),
-        line("Les TD en autonomie : WAIS/WISC, étalonnages, cotation WAIS, fidélité, validité."),
-      ] },
-      { title: "L'épreuve", lines: [
-        line("40 affirmations vrai/faux, comme dans les AMUquiz."),
-        line("1 question de cours rédigée sur les étalonnages, la fidélité ou la validité : définir, décrire les procédures, donner des exemples. Une liste de mots-clés ne suffit pas."),
-        line("Un examen blanc (20 vrai/faux et une question sur la validité, 1 h) a été posté le 7/12 avec le TD de révision.", { src: "B. Dauvier, 7/12" }),
-      ] },
-    ],
-  },
-  {
     s: "cli", name: "Clinique", full: "Clinique A · les psychoses", code: "HPS5U36",
-    exam: "Dissertation de 2 h, seule note", dateShort: "4-16/01", date: "Entre le 4 et le 16 janvier",
+    exam: "Dissertation de 2 h, seule note", dateShort: "lun. 04/01", date: "Lundi 4 janvier, 16h-18h, au gymnase, CSU D",
     src: "I. Fernandez, 27/11 et 30/11",
     sections: [
       { title: "À réviser", lines: [
@@ -111,55 +75,8 @@ export const PROGRAMME = [
     ],
   },
   {
-    s: "neu", name: "Neuro", full: "Neurosciences 5 · apprentissage et mémoire", code: "SNR5U04",
-    exam: "QCM à points négatifs", dateShort: "4-16/01", date: "Entre le 4 et le 16 janvier",
-    src: "page du cours, 24/11",
-    sections: [
-      { title: "À réviser", lines: [
-        line("Le « Diaporama Cours complet » (version du 07/10) : diapos 1 à 41. On compte les pages du PDF : la 41e, le geai, porte le numéro 46."),
-        line("Les diapos 43 à 114, qui sont les 4 vidéos."),
-      ] },
-      { title: "L'épreuve", lines: [
-        line("QCM à 5 propositions, de 1 à 4 justes, avec points négatifs : ne réponds pas au hasard."),
-      ] },
-      { title: "Pas au programme", lines: [
-        line("Le cours de B. Truchet.", { sure: true }),
-        line("Pas de CM le 16/12. Une dernière séance de questions sur Zoom est en préparation (sondage jusqu'au 12/12)."),
-      ] },
-      { title: "Devant l'examen", links: [{ quiz: "neu", label: "Quiz complet" }], lines: [
-        line("J-3 : le quiz complet de l'app et le QCM d'entraînement."),
-        line("J-2 : les diapos où tu t'es trompée."),
-        line("J-1 : tes fiches et les expériences (animal, résultat). Points négatifs : dans le doute, ne coche pas."),
-      ] },
-    ],
-  },
-  {
-    s: "ppo", name: "PPO", full: "Sociale PPO", code: "HPS5U33",
-    exam: "Question longue sur un cas, 1h30", dateShort: "4-16/01", date: "Entre le 4 et le 16 janvier",
-    src: "V. Fointiat, 25/11 et 27/11", unsure: true,
-    sections: [
-      { title: "À réviser", lines: [
-        line("Les trois premières semaines : CM 1 + TD 1 (le stage, ses objectifs), CM 2 + TD 2 (préparer et observer son stage), CM 3 + TD 3 (code de déontologie, avis de la CNCDP).", { sure: true }),
-        line("Les cours de décembre (2/12 et 3/12, sur Zoom). Aucun support n'est sur AMeTICE, et la règle de l'UFR ne compte que le présentiel ou ce qui est mis en ligne.", { unsure: true }),
-        line("Le cours du 9/12 portait sur le stage du S6, pas sur l'examen."),
-      ] },
-      { title: "L'épreuve", lines: [
-        line("Écrit d'1h30, sans document : une question longue sur un cas professionnel."),
-      ] },
-      { title: "Pas au programme", lines: [
-        line("Les méthodes qualitatives (CM des 7, 14 et 21/10 et leurs TD).", { sure: true }),
-        line("Le CM « Observation » du 4/11, annulé."),
-      ] },
-      { title: "Devant l'examen", lines: [
-        line("J-3 : un cas rédigé en 1h30."),
-        line("J-2 : les articles clés des codes de déontologie et les avis de la CNCDP."),
-        line("J-1 : tes fiches CM 1 à CM 3."),
-      ] },
-    ],
-  },
-  {
     s: "soc", name: "Sociale A", full: "Sociale A · communication", code: "HPS5U39",
-    exam: "QCM ou questions ouvertes", dateShort: "4-16/01", date: "Entre le 4 et le 16 janvier",
+    exam: "QCM ou questions ouvertes", dateShort: "mar. 05/01", date: "Mardi 5 janvier, 11h-12h30, au gymnase, CSU C",
     src: "F. Girandola, 21/10 et 10/12", unsure: true,
     sections: [
       { title: "À réviser", lines: [
@@ -185,8 +102,95 @@ export const PROGRAMME = [
     ],
   },
   {
+    s: "ppo", name: "PPO", full: "Sociale PPO", code: "HPS5U33",
+    exam: "Question longue sur un cas, 1h30", dateShort: "mer. 06/01", date: "Mercredi 6 janvier, 13h30-15h, au gymnase, CSU B",
+    src: "V. Fointiat, 25/11 et 27/11", unsure: true,
+    sections: [
+      { title: "À réviser", lines: [
+        line("Les trois premières semaines : CM 1 + TD 1 (le stage, ses objectifs), CM 2 + TD 2 (préparer et observer son stage), CM 3 + TD 3 (code de déontologie, avis de la CNCDP).", { sure: true }),
+        line("Les cours de décembre (2/12 et 3/12, sur Zoom). Aucun support n'est sur AMeTICE, et la règle de l'UFR ne compte que le présentiel ou ce qui est mis en ligne.", { unsure: true }),
+        line("Le cours du 9/12 portait sur le stage du S6, pas sur l'examen."),
+      ] },
+      { title: "L'épreuve", lines: [
+        line("Écrit d'1h30, sans document : une question longue sur un cas professionnel."),
+      ] },
+      { title: "Pas au programme", lines: [
+        line("Les méthodes qualitatives (CM des 7, 14 et 21/10 et leurs TD).", { sure: true }),
+        line("Le CM « Observation » du 4/11, annulé."),
+      ] },
+      { title: "Devant l'examen", lines: [
+        line("J-3 : un cas rédigé en 1h30."),
+        line("J-2 : les articles clés des codes de déontologie et les avis de la CNCDP."),
+        line("J-1 : tes fiches CM 1 à CM 3."),
+      ] },
+    ],
+  },
+  {
+    s: "neu", name: "Neuro", full: "Neurosciences 5 · apprentissage et mémoire", code: "SNR5U04",
+    exam: "QCM à points négatifs", dateShort: "mer. 06/01", date: "Mercredi 6 janvier, 16h-17h30, au gymnase, CSU C",
+    src: "page du cours, 24/11",
+    sections: [
+      { title: "À réviser", lines: [
+        line("Le « Diaporama Cours complet » (version du 07/10) : diapos 1 à 41. On compte les pages du PDF : la 41e, le geai, porte le numéro 46."),
+        line("Les diapos 43 à 114, qui sont les 4 vidéos."),
+      ] },
+      { title: "L'épreuve", lines: [
+        line("QCM à 5 propositions, de 1 à 4 justes, avec points négatifs : ne réponds pas au hasard."),
+      ] },
+      { title: "Pas au programme", lines: [
+        line("Le cours de B. Truchet.", { sure: true }),
+        line("Pas de CM le 16/12. Une dernière séance de questions sur Zoom est en préparation (sondage jusqu'au 12/12)."),
+      ] },
+      { title: "Devant l'examen", links: [{ quiz: "neu", label: "Quiz complet" }], lines: [
+        line("J-3 : le quiz complet de l'app et le QCM d'entraînement."),
+        line("J-2 : les diapos où tu t'es trompée."),
+        line("J-1 : tes fiches et les expériences (animal, résultat). Points négatifs : dans le doute, ne coche pas."),
+      ] },
+    ],
+  },
+  {
+    s: "mep", name: "MEP", full: "MEP · méthodes d'évaluation psychologique", code: "HPS5U44",
+    exam: "40 vrai/faux + 1 question rédigée, 2 h", dateShort: "lun. 11/01", date: "Lundi 11 janvier, 13h30-15h30, au gymnase, CSU B ou D",
+    src: "B. Dauvier, 30/11 et 7/12",
+    sections: [
+      { title: "À réviser", lines: [
+        line("Tout le cours qui est sur AMeTICE : CM 1 introduction, CM 2 sensibilité et étalonnages, CM 3 fidélité, CM 4 validité, et la partie 2 « développement d'une mesure »."),
+        line("Les TD en autonomie : WAIS/WISC, étalonnages, cotation WAIS, fidélité, validité."),
+      ] },
+      { title: "L'épreuve", lines: [
+        line("40 affirmations vrai/faux, comme dans les AMUquiz."),
+        line("1 question de cours rédigée sur les étalonnages, la fidélité ou la validité : définir, décrire les procédures, donner des exemples. Une liste de mots-clés ne suffit pas."),
+        line("Un examen blanc (20 vrai/faux et une question sur la validité, 1 h) a été posté le 7/12 avec le TD de révision.", { src: "B. Dauvier, 7/12" }),
+      ] },
+    ],
+  },
+  {
+    s: "sta", name: "Stats", full: "Statistiques", code: "HPS5U45",
+    exam: "QCM d'1 h (60 % de la note)", dateShort: "lun. 11/01", date: "Lundi 11 janvier, 16h30-17h30, au gymnase, CSU B ou D",
+    src: "J. Béna, 30/11",
+    sections: [
+      { title: "À réviser", lines: [
+        line("CM 1 à CM 5 : régression linéaire simple, régressions multiples (modélisation globale, puis par blocs), modération."),
+        line("Les TD 1 à 5, qui appliquent ces CM dans JASP."),
+      ] },
+      { title: "L'épreuve", lines: [
+        line("QCM d'1 h, 4 propositions par question, une seule juste, pas de points négatifs, sans documents."),
+        line("Un AMUQuiz de révision est en ligne. Il contient des questions sur le CM 6 : à ignorer.", { src: "J. Béna, 4/12" }),
+        line("La correction du TD 4 est en ligne (2 PDF, 10/12)."),
+      ] },
+      { title: "Pas au programme", lines: [
+        line("Le CM 6 (analyses de médiation), et donc le TD 6.", { sure: true }),
+      ] },
+      { title: "Devant l'examen", links: [{ quiz: "sta", label: "Quiz complet" }], lines: [
+        line("J-3 : refaire un TD sans la correction."),
+        line("J-2 : le quiz complet de l'app en 1 h, et savoir lire une sortie JASP (R², F, β, p)."),
+        line("J-1 : tes fiches. Une seule bonne réponse, pas de points négatifs : réponds à tout."),
+      ] },
+    ],
+  },
+  {
     s: "ang", name: "Anglais", full: "Anglais pour psychologues",
-    exam: "QCM d'1 h sur un texte", dateShort: "4-16/01", date: "Entre le 4 et le 16 janvier",
+    exam: "QCM d'1 h sur un texte", dateShort: "mar. 12/01", date: "Mardi 12 janvier, 8h-9h, au gymnase, CSU B ou D",
     src: "D. Prudhon, 27/11",
     sections: [
       { title: "À réviser", lines: [
@@ -208,4 +212,4 @@ export const PROGRAMME = [
   },
 ];
 
-export const DATES_NOTE = "Le site de l'ALLSH annonce les examens du 4 au 16 janvier 2027, calendrier détaillé « en attente de publication ». Le calendrier des épreuves de l'ENT et ADE étaient encore vides le 11/12 ; l'an dernier, la convocation est arrivée par mail le 11 décembre. Dès qu'une date tombe, garde ses trois derniers jours pour cette matière : le planning sera remis dans l'ordre des examens.";
+export const DATES_NOTE = "Dates du calendrier officiel des examens de l'UFR ALLSH, version du 15/12. Quand il y a deux salles (CSU B ou D), la tienne est à vérifier sur l'ENT, rubrique « calendrier des épreuves ». Regarde-le encore une fois juste avant le 4 janvier, au cas où une salle change.";

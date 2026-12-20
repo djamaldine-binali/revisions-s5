@@ -28,15 +28,20 @@ export const DOCS = {
   "cli-td1": { subject: "cli", title: "Clinique · TD1 · La folie et la normalité" },
   "cli-cm2": { subject: "cli", title: "Clinique · CM2 · Les grandes conceptions aliénistes" },
   "cli-cm3": { subject: "cli", title: "Clinique · CM3 · Approche phénoménologique des psychoses" },
+  "cli-oral": { subject: "cli", title: "Clinique · CM1 à CM3 · Ce qui a été dit à l'oral" },
   "neu-cm1": { subject: "neu", title: "Neuro · CM1 · Les apprentissages" },
   "neu-cm2": { subject: "neu", title: "Neuro · CM2 · La mémoire" },
+  "neu-vid1": { subject: "neu", title: "Neuro · Vidéos 1a et 1b · Le cerveau se transforme" },
+  "neu-vid2": { subject: "neu", title: "Neuro · Vidéos 2 et 3 · La synapse s'ajuste" },
   "mep-cm1": { subject: "mep", title: "MEP · CM1 · Évaluer, pour quoi faire ?" },
   "soc-ch1": { subject: "soc", title: "Sociale A · Chapitre 1 · Les facteurs généraux de la communication" },
   "soc-ch2": { subject: "soc", title: "Sociale A · Chapitre 2 · Influence et communication persuasive" },
   "soc-td1": { subject: "soc", title: "Sociale A · TD1 · L'appel à la peur" },
+  "soc-cm3": { subject: "soc", title: "Sociale A · CM3 · Heuristiques, normes et émotions partagées" },
   "ppo-cm1": { subject: "ppo", title: "PPO · CM1 · Psychologie sociale appliquée" },
   "ppo-cm2": { subject: "ppo", title: "PPO · CM2 · Préparer, vivre et raconter son stage" },
   "ppo-cm3": { subject: "ppo", title: "PPO · CM3 · Le Code de déontologie" },
+  "ppo-td11": { subject: "ppo", title: "PPO · Le Code à l'oral, le TD 11 et les groupes" },
   "ter-diapo": { subject: "ter", title: "TER · Le diaporama de l'oral (corrigé le 12/12)" },
   "ang-td1": { subject: "ang", title: "Anglais · TD1 et teste-toi" },
 };
@@ -87,16 +92,16 @@ export const PLAN = [
     { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-21", tasks: [
-    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
+    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-oral", "Fiche de l'oral"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
     { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2"), quiz("soc-b", "Mini-examen")] },
   ] },
   { date: "2026-12-22", tasks: [
-    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
+    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [doc("neu-vid1", "Fiche vidéos 1"), mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
     { s: "ppo", text: "CM2 + TD2 : préparer, vivre et raconter son stage", learn: "CM2 + TD2", links: [doc("ppo-cm2", "Fiche CM2"), quiz("ppo-b-quiz", "Quiz pour retenir"), quiz("ppo-b", "Mini-examen")] },
   ] },
   { date: "2026-12-23", tasks: [
-    { s: "soc", text: "CM3 : heuristiques, preuve sociale, réciprocité, consistance, partage des émotions (diapos 1 à 20 environ)", learn: "CM3", links: [mod("resource", 5075937, "CM 3"), quiz("soc-c", "Mini-examen")] },
-    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
+    { s: "soc", text: "CM3 : heuristiques, preuve sociale, réciprocité, consistance, partage des émotions (diapos 1 à 20 environ)", learn: "CM3", links: [doc("soc-cm3", "Fiche CM3"), mod("resource", 5075937, "CM 3"), quiz("soc-c", "Mini-examen")] },
+    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [doc("neu-vid2", "Fiche vidéos 2 et 3"), mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
   ] },
   { date: "2026-12-24", note: "Une seule séance, c'est le réveillon.", tasks: [
     { s: "ppo", text: "CM3 + TD3 : le Code de déontologie, les avis de la CNCDP", learn: "CM3 + TD3", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis"), quiz("ppo-c-quiz", "Quiz pour retenir"), quiz("ppo-c", "Mini-examen")] },
@@ -108,12 +113,12 @@ export const PLAN = [
     { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), quiz("mep-a", "Mini-examen")] },
   ] },
   { date: "2026-12-27", tasks: [
-    { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
+    { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
     { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a", "Mini-examen")] },
     { s: "mep", text: "CM2 : les étalonnages + TD3", learn: "CM2", links: [mod("resource", 5105248, "CM 2"), mod("resource", 5105263, "TD 3"), quiz("mep-b", "Mini-examen")] },
   ] },
   { date: "2026-12-28", tasks: [
-    { s: "soc", text: "2e tour des trois cours de l'examen : CM1, CM2 et CM3", learn: "CM1 à CM3", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), quiz("soc-a", "Mini-examen, chapitre 1"), quiz("soc-b", "Mini-examen, chapitre 2"), quiz("soc-c", "Mini-examen, CM3")] },
+    { s: "soc", text: "2e tour des trois cours de l'examen : CM1, CM2 et CM3", learn: "CM1 à CM3", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3"), quiz("soc-a", "Mini-examen, chapitre 1"), quiz("soc-b", "Mini-examen, chapitre 2"), quiz("soc-c", "Mini-examen, CM3")] },
     { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2"), quiz("ang-a", "Mini-examen")] },
   ] },
   { date: "2026-12-29", tasks: [
@@ -134,8 +139,8 @@ export const PLAN = [
     { s: "neu", tag: "format examen", text: "Le QCM d'entraînement d'AMeTICE + refaire les questions ratées du quiz", links: [mod("quiz", 5032011, "QCM d'entraînement"), quiz("neu", "Quiz complet")] },
   ] },
   { date: "2027-01-03", note: "Veille de l'examen de clinique : couche-toi tôt.", tasks: [
-    { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3")] },
-    { s: "soc", tag: "format examen", text: "L'examen blanc, puis les définitions et expériences des fiches ratées", links: [quiz("soc-examen", "Examen blanc"), doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5075937, "CM 3")] },
+    { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3"), doc("cli-oral", "Fiche de l'oral")] },
+    { s: "soc", tag: "format examen", text: "L'examen blanc, puis les définitions et expériences des fiches ratées", links: [quiz("soc-examen", "Examen blanc"), doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3")] },
   ] },
   { date: "2027-01-04", kind: "exam", subjects: ["cli"], title: "Examen de clinique", note: "16h-18h, au gymnase, CSU D. Le matin : relire tes fiches de clinique, puis celles de Sociale A pour demain." },
   { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },

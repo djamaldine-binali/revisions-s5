@@ -34,6 +34,10 @@ export const DOCS = {
   "neu-vid1": { subject: "neu", title: "Neuro · Vidéos 1a et 1b · Le cerveau se transforme" },
   "neu-vid2": { subject: "neu", title: "Neuro · Vidéos 2 et 3 · La synapse s'ajuste" },
   "mep-cm1": { subject: "mep", title: "MEP · CM1 · Évaluer, pour quoi faire ?" },
+  "mep-cm2": { subject: "mep", title: "MEP · CM2 · Les étalonnages" },
+  "mep-cm3": { subject: "mep", title: "MEP · CM3 · La fidélité" },
+  "mep-cm4": { subject: "mep", title: "MEP · CM4 · La validité" },
+  "mep-partie2": { subject: "mep", title: "MEP · Partie 2 · Construire une échelle, s'autoévaluer" },
   "soc-ch1": { subject: "soc", title: "Sociale A · Chapitre 1 · Les facteurs généraux de la communication" },
   "soc-ch2": { subject: "soc", title: "Sociale A · Chapitre 2 · Influence et communication persuasive" },
   "soc-td1": { subject: "soc", title: "Sociale A · TD1 · L'appel à la peur" },
@@ -115,7 +119,7 @@ export const PLAN = [
   { date: "2026-12-27", tasks: [
     { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
     { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a", "Mini-examen")] },
-    { s: "mep", text: "CM2 : les étalonnages + TD3", learn: "CM2", links: [mod("resource", 5105248, "CM 2"), mod("resource", 5105263, "TD 3"), quiz("mep-b", "Mini-examen")] },
+    { s: "mep", text: "CM2 : les étalonnages + TD3", learn: "CM2", links: [doc("mep-cm2", "Fiche CM2"), mod("resource", 5105248, "CM 2"), mod("resource", 5105263, "TD 3"), quiz("mep-b", "Mini-examen")] },
   ] },
   { date: "2026-12-28", tasks: [
     { s: "soc", text: "2e tour des trois cours de l'examen : CM1, CM2 et CM3", learn: "CM1 à CM3", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3"), quiz("soc-a", "Mini-examen, chapitre 1"), quiz("soc-b", "Mini-examen, chapitre 2"), quiz("soc-c", "Mini-examen, CM3")] },
@@ -123,14 +127,14 @@ export const PLAN = [
   ] },
   { date: "2026-12-29", tasks: [
     { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, sans notes, puis les diapos des questions ratées", links: [quiz("neu", "Quiz complet")] },
-    { s: "mep", text: "CM3 : la fidélité + TD5 (enregistrement Zoom)", learn: "CM3", links: [mod("resource", 5105257, "CM 3"), mod("resource", 5163561, "TD 5"), quiz("mep-c", "Mini-examen")] },
+    { s: "mep", text: "CM3 : la fidélité + TD5 (enregistrement Zoom)", learn: "CM3", links: [doc("mep-cm3", "Fiche CM3"), mod("resource", 5105257, "CM 3"), mod("resource", 5163561, "TD 5"), quiz("mep-c", "Mini-examen")] },
   ] },
   { date: "2026-12-30", tasks: [
     { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
     { s: "ang", text: "CM3 + CM4 : le Monster Study, la voix passive", learn: "CM3 + CM4", links: [section(1447402, "CM 3"), section(1447403, "CM 4"), quiz("ang-b", "Mini-examen")] },
   ] },
   { date: "2026-12-31", note: "Une seule séance, c'est le réveillon.", tasks: [
-    { s: "mep", text: "CM4 : la validité + TD6", learn: "CM4", links: [mod("resource", 5124020, "CM 4"), mod("resource", 5172111, "TD 6"), quiz("mep-d", "Mini-examen")] },
+    { s: "mep", text: "CM4 : la validité + TD6", learn: "CM4", links: [doc("mep-cm4", "Fiche CM4"), mod("resource", 5124020, "CM 4"), mod("resource", 5172111, "TD 6"), quiz("mep-d", "Mini-examen")] },
   ] },
   { date: "2027-01-01", kind: "rest", title: "Jour de l'an" },
   { date: "2027-01-02", tasks: [
@@ -147,7 +151,7 @@ export const PLAN = [
   { date: "2027-01-06", kind: "exam", subjects: ["ppo", "neu"], title: "Examens de PPO et de neuro", note: "PPO 13h30-15h, CSU B, puis neuro 16h-17h30, CSU C, au gymnase. Le matin : relire seulement tes fiches." },
   { date: "2027-01-07", tasks: [
     { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
-    { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation + TD WAIS/WISC et TD4 cotation", learn: "partie 2", links: [mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), mod("resource", 5105260, "TD WAIS/WISC"), mod("resource", 5126417, "TD 4"), quiz("mep-d", "Mini-examen")] },
+    { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation + TD WAIS/WISC et TD4 cotation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), mod("resource", 5105260, "TD WAIS/WISC"), mod("resource", 5126417, "TD 4"), quiz("mep-e", "Mini-examen")] },
     { s: "ang", text: "CM5 Freud et Shakespeare + pédagogie active 1 et 2", learn: "CM5 + PA1-2", links: [section(1447406, "CM 5"), section(1447394, "PA 1"), section(1447396, "PA 2"), quiz("ang-c", "Mini-examen")] },
   ] },
   { date: "2027-01-08", tasks: [
@@ -157,7 +161,7 @@ export const PLAN = [
   ] },
   { date: "2027-01-09", tasks: [
     { s: "sta", tag: "format examen", text: "Le quiz complet en 1 h, sans notes ni calculatrice, puis l'AMUQuiz (ignore les questions du CM6)", links: [quiz("sta", "Quiz complet"), mod("lti", 4746757, "AMUQuiz")] },
-    { s: "mep", tag: "format examen", text: "Questions rédigées « étalonnages », « fidélité » et « validité », 25 min chacune", links: [quiz("mep-redac", "Question rédigée")] },
+    { s: "mep", tag: "format examen", text: "Questions rédigées « étalonnages », « fidélité » et « validité », 25 min chacune", links: [quiz("mep-redac", "Question rédigée"), doc("mep-cm2", "Étalonnages"), doc("mep-cm3", "Fidélité"), doc("mep-cm4", "Validité")] },
     { s: "ang", tag: "format examen", text: "Le mock exam en 45 min, puis la correction", links: [mod("resource", 4746257, "Mock exam")] },
   ] },
   { date: "2027-01-10", note: "Veille des examens de MEP et de stats : couche-toi tôt.", tasks: [

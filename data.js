@@ -24,6 +24,9 @@ export const DOCS = {
   "sta-td1": { subject: "sta", title: "Stats · TD1 · Comparer des groupes" },
   "sta-cm2": { subject: "sta", title: "Stats · CM2 · Tester une régression linéaire simple" },
   "sta-td2": { subject: "sta", title: "Stats · TD2 · Le dégoût et la condamnation morale" },
+  "sta-cm3": { subject: "sta", title: "Stats · CM3 · La régression multiple" },
+  "sta-cm4": { subject: "sta", title: "Stats · CM4 · La régression par blocs" },
+  "sta-cm5": { subject: "sta", title: "Stats · CM5 · La modération" },
   "cli-cm1": { subject: "cli", title: "Clinique · CM1 · Psychanalyse et psychiatrie : l'épistémologie" },
   "cli-td1": { subject: "cli", title: "Clinique · TD1 · La folie et la normalité" },
   "cli-cm2": { subject: "cli", title: "Clinique · CM2 · Les grandes conceptions aliénistes" },
@@ -130,7 +133,7 @@ export const PLAN = [
     { s: "mep", text: "CM3 : la fidélité + TD5 (enregistrement Zoom)", learn: "CM3", links: [doc("mep-cm3", "Fiche CM3"), mod("resource", 5105257, "CM 3"), mod("resource", 5163561, "TD 5"), quiz("mep-c", "Mini-examen")] },
   ] },
   { date: "2026-12-30", tasks: [
-    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
+    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [doc("sta-cm3", "Fiche CM3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
     { s: "ang", text: "CM3 + CM4 : le Monster Study, la voix passive", learn: "CM3 + CM4", links: [section(1447402, "CM 3"), section(1447403, "CM 4"), quiz("ang-b", "Mini-examen")] },
   ] },
   { date: "2026-12-31", note: "Une seule séance, c'est le réveillon.", tasks: [
@@ -150,12 +153,12 @@ export const PLAN = [
   { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },
   { date: "2027-01-06", kind: "exam", subjects: ["ppo", "neu"], title: "Examens de PPO et de neuro", note: "PPO 13h30-15h, CSU B, puis neuro 16h-17h30, CSU C, au gymnase. Le matin : relire seulement tes fiches." },
   { date: "2027-01-07", tasks: [
-    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
+    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [doc("sta-cm4", "Fiche CM4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
     { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation + TD WAIS/WISC et TD4 cotation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), mod("resource", 5105260, "TD WAIS/WISC"), mod("resource", 5126417, "TD 4"), quiz("mep-e", "Mini-examen")] },
     { s: "ang", text: "CM5 Freud et Shakespeare + pédagogie active 1 et 2", learn: "CM5 + PA1-2", links: [section(1447406, "CM 5"), section(1447394, "PA 1"), section(1447396, "PA 2"), quiz("ang-c", "Mini-examen")] },
   ] },
   { date: "2027-01-08", tasks: [
-    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
+    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [doc("sta-cm5", "Fiche CM5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
     { s: "mep", tag: "format examen", text: "L'examen blanc posté par B. Dauvier le 7/12, en 1 h, puis la correction en TD", links: [mod("resource", 5176303, "Examen blanc"), section(1520155, "AMUquiz")] },
     { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4"), quiz("ang-d", "Mini-examen")] },
   ] },
@@ -166,7 +169,7 @@ export const PLAN = [
   ] },
   { date: "2027-01-10", note: "Veille des examens de MEP et de stats : couche-toi tôt.", tasks: [
     { s: "mep", tag: "format examen", text: "L'examen blanc de l'app : 40 vrai/faux et une question rédigée, puis les tableaux récapitulatifs du cours", links: [quiz("mep-examen", "Examen blanc"), section(1520156, "Cours de B. Dauvier")] },
-    { s: "sta", tag: "format examen", text: "Savoir lire une sortie JASP : modèle (F, R²), coefficients (b, β, p), ΔR²", links: [quiz("sta", "Quiz complet"), section(1447518, "Activités")] },
+    { s: "sta", tag: "format examen", text: "Savoir lire une sortie JASP : modèle (F, R²), coefficients (b, β, p), ΔR²", links: [doc("sta-cm3", "Fiche CM3"), doc("sta-cm4", "Fiche CM4"), quiz("sta", "Quiz complet"), section(1447518, "Activités")] },
     { s: "ang", tag: "format examen", text: "L'examen blanc de l'app en 1 h + revoir le lexique", links: [quiz("ang-blanc", "Examen blanc")] },
   ] },
   { date: "2027-01-11", kind: "exam", subjects: ["mep", "sta"], title: "Examens de MEP et de stats", note: "MEP 13h30-15h30, puis stats 16h30-17h30, au gymnase, CSU B ou D. Le matin : relire seulement les tableaux récapitulatifs. Le soir : le lexique d'anglais, et au lit tôt." },

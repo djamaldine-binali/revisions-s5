@@ -41,4 +41,6 @@ GitHub Pages serves the `main` branch from the repository root. Every push to `m
 
 ## Credits
 
+The subject drawings in `blots/` are plates I to VIII of Hermann Rorschach's *Psychodiagnostik* (1921), in the public domain, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Normalized_Rorschach_blot_01.jpg), simplified and turned into ink masks.
+
 No third-party font: titles use the system serif (New York on iPad), text the system sans-serif.

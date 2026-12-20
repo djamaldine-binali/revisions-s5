@@ -1,5 +1,6 @@
 import { SUBJECTS, DOCS, PLAN, STAGE } from "./data.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
+import { EXAMS } from "./exams.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
 import { ME, OPENING, CLOSING, PARTS } from "./trame.js";
 import { PROGRAMME, KEY_DATES, TODO, RULE, UPDATED, DATES_NOTE } from "./programme.js";
@@ -321,7 +322,7 @@ function linkHref(link, task) {
 const ARTICLES = { Fiche: "la", Diaporama: "le", Trame: "la", CM: "le", TD: "le", Vidéo: "la", Biblio: "la", Consigne: "la", Examen: "l'", QCM: "le", Page: "la" };
 
 function openLabel(link) {
-  if (link.quiz) return "Faire le quiz";
+  if (link.quiz) return EXAMS[link.quiz] ? "Faire l'examen blanc" : "Faire le quiz";
   const article = ARTICLES[link.label.split(" ")[0]];
   if (!article) return `Ouvrir ${link.label}`;
   const label = link.label.charAt(0).toLowerCase() + link.label.slice(1);
@@ -330,6 +331,7 @@ function openLabel(link) {
 
 function linkInfo(link) {
   if (link.doc) return `${DOC_PAGES[link.doc]?.count ?? "?"} pages`;
+  if (EXAMS[link.quiz]) return `Épreuve de ${EXAMS[link.quiz].duration}`;
   if (link.quiz) return QUIZZES[link.quiz] ? `${QUIZZES[link.quiz].questions.length} questions` : "quiz complet";
   if (link.page) return "Dans l'app";
   return "AMeTICE";
@@ -607,7 +609,7 @@ function nowCard(entry, undone) {
           "a",
           { class: "tile", href: linkHref(link, task), target: external ? "_blank" : undefined, rel: external ? "noopener" : undefined },
           el("span", { class: "top" }, icon(linkIcon(link)), external ? icon("ext", "icon ext") : null),
-          el("span", {}, el("span", { class: "l" }, link.quiz ? "Quiz" : link.label), el("span", { class: "i" }, linkInfo(link)), external ? el("span", { class: "visually-hidden" }, " (nouvel onglet)") : null),
+          el("span", {}, el("span", { class: "l" }, link.quiz && !EXAMS[link.quiz] ? "Quiz" : link.label), el("span", { class: "i" }, linkInfo(link)), external ? el("span", { class: "visually-hidden" }, " (nouvel onglet)") : null),
         );
       })),
     ] : null,
@@ -736,6 +738,20 @@ function drawCount(part) {
   return Math.min(part.questions.length, DRAW[part.format]);
 }
 
+function examList() {
+  return card(
+    cardHead("Examens blancs", { iconName: "flag", meta: "dans l'ordre des dates" }),
+    Object.entries(EXAMS).map(([id, exam]) => el(
+      "a",
+      { class: "li", href: `#quiz/${id}` },
+      blot(exam.subject, 28),
+      el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, `${SUBJECTS[exam.subject]} · ${exam.title}`), el("span", { class: "t1" }, exam.kind)),
+      el("span", { class: "end" }, exam.duration),
+      icon("chevron", "chev"),
+    )),
+  );
+}
+
 function renderQuizList(main) {
   const cards = QUIZ_SUBJECTS.map((subject) => {
     const parts = quizParts(subject);
@@ -760,7 +776,9 @@ function renderQuizList(main) {
   });
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead("Au format de l'examen de chaque matière", "Quiz"),
-    el("p", { class: "src" }, "Les questions sont tirées au hasard dans la réserve de chaque cours, et les réponses changent de place à chaque fois. Sociale A, Clinique et PPO n'ont pas de quiz : leur examen n'est pas un QCM, ou pas encore annoncé."),
+    el("p", { class: "src" }, "Les questions sont tirées au hasard dans la réserve de chaque cours, et les réponses changent de place à chaque fois."),
+    examList(),
+    el("h2", { class: "quiz-h" }, "Quiz par cours"),
     el("div", { class: "cols quiz-cols" }, cards),
   ));
 }
@@ -907,6 +925,16 @@ function renderDoc(main, id, quizId) {
 
 // ---------- Quiz runner, one question per screen
 
+function findExam(id) {
+  const exam = EXAMS[id];
+  if (!exam?.parts) return null;
+  const parts = exam.parts.map((part) => {
+    const questions = part.from ? part.from.flatMap((quizId) => QUIZZES[quizId].questions) : part.questions;
+    return { format: part.format, questions, draw: part.draw ?? questions.length };
+  });
+  return { ...exam, scope: `${exam.kind}, ${exam.duration}`, parts };
+}
+
 function findQuiz(id) {
   if (Object.hasOwn(QUIZZES, id)) return { ...QUIZZES[id], draw: drawCount(QUIZZES[id]) };
   if (!QUIZ_SUBJECTS.includes(id)) return null;
@@ -965,16 +993,16 @@ function relabel(why, format, order) {
 let run = null;
 
 function startRun(id, count, recallKey) {
-  const quiz = findQuiz(id);
+  const quiz = findExam(id) ?? findQuiz(id);
   if (!quiz) return null;
-  const size = count ? Math.min(count, quiz.questions.length) : quiz.draw;
-  const questions = shuffled(quiz.questions).slice(0, size).map((question) => {
+  const parts = quiz.parts ?? [{ ...quiz, draw: count ? Math.min(count, quiz.questions.length) : quiz.draw }];
+  const questions = parts.flatMap(({ format, questions: bank, draw }) => shuffled(bank).slice(0, draw).map((question) => {
     let order = [];
-    if (quiz.format === "truefalse") order = [0, 1];
-    else if (quiz.format !== "written") order = shuffled(question.options.map((_, i) => i));
-    return { question, order };
-  });
-  return { key: `${id}/${count}/${recallKey ?? ""}`, id, count, recallKey, quiz, questions, index: 0, picked: [], checked: false, results: [], textOpen: false, expectDone: new Set() };
+    if (format === "truefalse") order = [0, 1];
+    else if (format !== "written") order = shuffled(question.options.map((_, i) => i));
+    return { question, format, order };
+  }));
+  return { key: `${id}/${count}/${recallKey ?? ""}`, id, count, recallKey, quiz, questions, index: 0, picked: [], checked: false, results: [], textOpen: false, modelOpen: false, expectDone: new Set() };
 }
 
 function renderQuiz(main, id, count, recallKey) {
@@ -998,13 +1026,13 @@ function renderQuiz(main, id, count, recallKey) {
     return;
   }
 
-  const { question, order } = run.questions[run.index];
-  const format = quiz.format;
+  const { question, format, order } = run.questions[run.index];
   const english = format === "english" ? "en" : undefined;
   const letters = FORMATS[format].letters ?? "";
   const correct = format === "written" ? [] : correctIndexes(question, format);
   const blocks = [];
 
+  if (quiz.note && run.index === 0) blocks.push(el("p", { class: "src" }, quiz.note));
   if (quiz.text) {
     blocks.push(card(
       el("button", { type: "button", class: "li", "aria-expanded": String(run.textOpen), "data-focus": "quiz-text", onclick: () => { run.textOpen = !run.textOpen; route(); } },
@@ -1039,7 +1067,11 @@ function renderQuiz(main, id, count, recallKey) {
   });
   blocks.push(card(
     cardHead(`Question ${run.index + 1}${question.group ? ` · ${question.group}` : ""}`, { meta: kinds[format] }),
-    el("div", { class: "q-text" }, el("p", { class: "q", lang: english }, question.q), el("p", { class: "rule", lang: english }, FORMATS[format].rule)),
+    el("div", { class: "q-text" },
+      question.context?.map((paragraph) => el("p", { class: "context" }, paragraph)),
+      el("p", { class: "q", lang: english }, question.q),
+      question.steps ? el("p", { class: "steps" }, question.steps) : null,
+      el("p", { class: "rule", lang: english }, question.rule ?? FORMATS[format].rule)),
     format === "written" ? el("p", { class: "note" }, "Rédige ta réponse sur papier, sans notes, puis compare avec ce qui est attendu et coche ce que tu as mis.") : options,
   ));
 
@@ -1057,6 +1089,17 @@ function renderQuiz(main, id, count, recallKey) {
         el("span", { class: "txt" }, el("span", { class: "t2" }, item)),
       )),
       question.src ? kvRow("Source", question.src, true) : null,
+    ));
+    if (question.plan) blocks.push(card(
+      cardHead("Un plan possible"),
+      question.plan.map((part) => el("div", { class: "plan-part" }, el("h3", {}, part.title), part.points.map((point) => el("p", {}, point)))),
+    ));
+    if (question.model) blocks.push(card(
+      el("button", { type: "button", class: "li", "aria-expanded": String(run.modelOpen), "data-focus": "quiz-model", onclick: () => { run.modelOpen = !run.modelOpen; route(); } },
+        icon("doc"),
+        el("span", { class: "txt" }, el("span", { class: "t2", style: "font-weight: 600" }, "Un exemple rédigé"), el("span", { class: "t1" }, "À lire après avoir écrit ta réponse")),
+        el("span", { style: "font-weight: 600; color: var(--acc)" }, run.modelOpen ? "Fermer" : "Lire")),
+      run.modelOpen ? el("div", { class: "exam-text", style: "border-top: 1px solid var(--line)" }, question.model.map((paragraph) => el("p", {}, paragraph))) : null,
     ));
   }
 
@@ -1081,11 +1124,12 @@ function renderQuiz(main, id, count, recallKey) {
     button = el("button", { type: "button", class: "btn", disabled: needsPick, "data-focus": "quiz-main", onclick: () => { run.checked = true; route(); } }, format === "written" ? "Voir ce qui est attendu" : "Vérifier");
   } else {
     button = el("button", { type: "button", class: "btn", "data-focus": "quiz-main", onclick: () => {
-      run.results.push({ q: question.q, points });
+      run.results.push({ q: question.q, format, points });
       run.index++;
       run.picked = [];
       run.checked = false;
       run.textOpen = false;
+      run.modelOpen = false;
       run.expectDone = new Set();
       route();
       window.scrollTo(0, 0);
@@ -1107,14 +1151,15 @@ function renderQuiz(main, id, count, recallKey) {
 }
 
 function quizResult() {
-  const format = run.quiz.format;
   const scored = run.results.filter((result) => result.points !== null);
   const sum = scored.reduce((acc, result) => acc + result.points, 0);
   const misses = scored.filter((result) => result.points !== 1).length;
+  const redrawn = run.quiz.parts?.some((part) => part.draw < part.questions.length) ?? true;
   const recallOpen = run.recallKey && !done.has(run.recallKey);
   let note = "Compare ta copie avec ce qui est attendu, puis garde-la pour la relire.";
   if (scored.length) note = misses ? "Reprends la fiche sur les questions marquées « à revoir »." : "Tout juste.";
-  const unit = format === "multi" ? "points" : "bonnes réponses";
+  const points = scored[0]?.format === "multi" ? "points" : "bonnes réponses";
+  const unit = scored.length < run.results.length ? `${points}, sans compter la partie rédigée` : points;
   return el("div", { class: "wrap narrow quiz-wrap" },
     el("div", { class: "stat score" },
       blot(run.quiz.subject, 64),
@@ -1130,12 +1175,12 @@ function quizResult() {
         "div",
         { class: "li top" },
         el("span", { class: "t1", style: "width: 22px; flex: none; font-weight: 600; padding-top: 2px" }, String(i + 1)),
-        el("span", { class: "txt" }, el("span", { class: "t2", lang: format === "english" ? "en" : undefined }, result.q)),
+        el("span", { class: "txt" }, el("span", { class: "t2", lang: result.format === "english" ? "en" : undefined }, result.q)),
         el("span", { class: result.points !== null && result.points !== 1 ? "result-mark miss" : "result-mark" }, result.points === null ? "auto-corrigée" : result.points === 1 ? "juste" : "à revoir"),
       )),
     ),
     el("div", { class: "end-actions" },
-      el("button", { type: "button", class: "btn2", onclick: () => { run = startRun(run.id, run.count, run.recallKey); route(); window.scrollTo(0, 0); } }, "Refaire, avec d'autres questions"),
+      el("button", { type: "button", class: "btn2", onclick: () => { run = startRun(run.id, run.count, run.recallKey); route(); window.scrollTo(0, 0); } }, redrawn ? "Refaire, avec d'autres questions" : "Refaire"),
       el("button", { type: "button", class: "btn", onclick: () => {
         if (recallOpen) {
           focusKey = null;

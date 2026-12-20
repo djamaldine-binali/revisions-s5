@@ -6,6 +6,7 @@ const SHELL = [
   "app.js",
   "data.js",
   "quizzes.js",
+  "exams.js",
   "trame.js",
   "programme.js",
   "docs/pages.js",

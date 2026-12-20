@@ -103,7 +103,7 @@ export const PLAN = [
   ] },
   { date: "2026-12-25", kind: "rest", title: "Noël" },
   { date: "2026-12-26", tasks: [
-    { s: "cli", tag: "format examen", text: "2 anciens sujets : un plan détaillé de dissertation en 30 min chacun", links: [mod("resource", 4758517, "Anciens sujets"), section(1450920, "Lignes de correction")] },
+    { s: "cli", tag: "format examen", text: "Examens blancs 2 et 3 : un plan détaillé de dissertation en 30 min chacun", links: [quiz("cli-examen-2", "Examen blanc 2"), quiz("cli-examen-3", "Examen blanc 3"), mod("resource", 4758517, "Anciens sujets"), section(1450920, "Lignes de correction")] },
     { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Quiz")] },
     { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), quiz("mep-a", "Quiz")] },
   ] },
@@ -129,13 +129,13 @@ export const PLAN = [
   ] },
   { date: "2027-01-01", kind: "rest", title: "Jour de l'an" },
   { date: "2027-01-02", tasks: [
-    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur un ancien sujet", links: [mod("resource", 4758517, "Anciens sujets")] },
-    { s: "ppo", tag: "format examen", text: "Une question longue sur un cas professionnel, en 1h30, sans document", links: [doc("ppo-cm3", "Fiche CM3")] },
+    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur papier, puis la copie rédigée pour comparer", links: [quiz("cli-examen-1", "Examen blanc 1"), mod("resource", 4758517, "Anciens sujets")] },
+    { s: "ppo", tag: "format examen", text: "Une question longue sur un cas professionnel, en 1h30, sans document", links: [quiz("ppo-examen-1", "Examen blanc 1"), quiz("ppo-examen-2", "Examen blanc 2"), doc("ppo-cm3", "Fiche CM3")] },
     { s: "neu", tag: "format examen", text: "Le QCM d'entraînement d'AMeTICE + refaire les questions ratées du quiz", links: [mod("quiz", 5032011, "QCM d'entraînement"), quiz("neu", "Quiz complet")] },
   ] },
   { date: "2027-01-03", note: "Veille de l'examen de clinique : couche-toi tôt.", tasks: [
     { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3")] },
-    { s: "soc", tag: "format examen", text: "Définitions et expériences des fiches : les redire de mémoire", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-td1", "Fiche TD1")] },
+    { s: "soc", tag: "format examen", text: "L'examen blanc, puis les définitions et expériences des fiches ratées", links: [quiz("soc-examen", "Examen blanc"), doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-td1", "Fiche TD1")] },
   ] },
   { date: "2027-01-04", kind: "exam", subjects: ["cli"], title: "Examen de clinique", note: "16h-18h, au gymnase, CSU D. Le matin : relire tes fiches de clinique, puis celles de Sociale A pour demain." },
   { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },
@@ -156,9 +156,9 @@ export const PLAN = [
     { s: "ang", tag: "format examen", text: "Le mock exam en 45 min, puis la correction", links: [mod("resource", 4746257, "Mock exam")] },
   ] },
   { date: "2027-01-10", note: "Veille des examens de MEP et de stats : couche-toi tôt.", tasks: [
-    { s: "mep", tag: "format examen", text: "Les 40 vrai/faux du quiz complet, puis les tableaux récapitulatifs du cours", links: [quiz("mep", "40 vrai/faux"), section(1520156, "Cours de B. Dauvier")] },
+    { s: "mep", tag: "format examen", text: "L'examen blanc de l'app : 40 vrai/faux et une question rédigée, puis les tableaux récapitulatifs du cours", links: [quiz("mep-examen", "Examen blanc"), section(1520156, "Cours de B. Dauvier")] },
     { s: "sta", tag: "format examen", text: "Savoir lire une sortie JASP : modèle (F, R²), coefficients (b, β, p), ΔR²", links: [quiz("sta", "Quiz complet"), section(1447518, "Activités")] },
-    { s: "ang", tag: "format examen", text: "L'examen blanc de l'app en 45 min + revoir le lexique", links: [quiz("ang-blanc", "Examen blanc")] },
+    { s: "ang", tag: "format examen", text: "L'examen blanc de l'app en 1 h + revoir le lexique", links: [quiz("ang-blanc", "Examen blanc")] },
   ] },
   { date: "2027-01-11", kind: "exam", subjects: ["mep", "sta"], title: "Examens de MEP et de stats", note: "MEP 13h30-15h30, puis stats 16h30-17h30, au gymnase, CSU B ou D. Le matin : relire seulement les tableaux récapitulatifs. Le soir : le lexique d'anglais, et au lit tôt." },
   { date: "2027-01-12", kind: "exam", subjects: ["ang"], title: "Examen d'anglais", note: "8h-9h, au gymnase, CSU B ou D. C'est le dernier !" },

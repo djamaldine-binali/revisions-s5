@@ -22,6 +22,8 @@ A task with a `learn` label is a first pass on new material: the app shows it ag
 
 `quizzes.js` holds one entry per part of a course, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions.
 
+`exams.js` holds one mock exam (or more) per real exam, in its exact format and opened with the same `#quiz/<id>` links. An exam has `parts`, each drawing questions from its own list or from quizzes (`from`); without `parts`, it is the quiz of the same id, or the subject's full quiz. A written question can have a `context`, `steps`, a `plan` and a `model` answer, shown once the student has checked her paper.
+
 `programme.js` holds « Ce qui tombe » (what each exam covers, key dates, the to-do list) and `trame.js` the TER oral script, split by speaker. What the user ticks (sessions done, to-do items, night mode) stays in the browser's `localStorage`.
 
 ## Regenerate the sheet images

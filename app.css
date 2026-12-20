@@ -300,6 +300,8 @@ body.focus main { margin-left: 0; }
 /* Quiz runner */
 .q-text { padding: 14px 14px 12px; }
 .q-text .q { font-size: 20px; font-weight: 600; line-height: 1.35; }
+.q-text .context { margin-bottom: 10px; font-size: 16px; line-height: 1.55; }
+.q-text .steps { margin-top: 8px; font-size: 16px; line-height: 1.5; }
 .q-text .rule { margin-top: 6px; font-size: 13px; color: var(--grey); }
 .opt { display: flex; align-items: center; gap: 12px; min-height: 54px; padding: 10px 14px; width: 100%; font-size: 16px; line-height: 1.35; color: var(--ink); border-top: 1px solid var(--line); }
 .opt .letter { width: 28px; height: 28px; flex: none; border-radius: 14px; border: 2px solid var(--edge); color: var(--grey); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
@@ -321,6 +323,10 @@ body.focus main { margin-left: 0; }
 .result-mark.miss { background: var(--mark); color: #1b1b22; padding: 1px 8px; border-radius: 6px; }
 .exam-text p { padding: 0 14px; margin: 10px 0; line-height: 1.55; }
 .exam-text .note { margin-top: 0; }
+.plan-part { padding: 12px 14px; line-height: 1.5; }
+.plan-part + .plan-part { border-top: 1px solid var(--line); }
+.plan-part h3 { font-size: 15px; font-weight: 600; }
+.plan-part p { color: var(--grey); }
 
 /* TER oral script */
 .slides { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 12px 14px; }
@@ -338,6 +344,7 @@ body.focus main { margin-left: 0; }
 }
 @media (max-width: 767px) { body:not(.focus) .toast { bottom: calc(92px + env(safe-area-inset-bottom)); } }
 .cols.quiz-cols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.quiz-h { font-size: 20px; }
 .quiz-wrap { gap: 12px; padding-top: 16px; }
 .end-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .li .dots { display: flex; flex: none; }

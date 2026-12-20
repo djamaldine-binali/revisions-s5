@@ -1186,6 +1186,12 @@ export const QUIZZES = {
           "Un exemple chiffré par méthode (ex. QI 85 = z de −1, environ 16 % en dessous).",
           "Phrases rédigées, pas une liste de mots-clés.",
         ],
+        model: [
+          "Une note brute ne dit presque rien à elle seule. Savoir qu'une personne a réussi 24 items ne permet pas de dire si c'est peu ou beaucoup : il faut la comparer à d'autres. L'étalonnage sert à cela. Il situe le résultat d'une personne par rapport à ceux d'un échantillon de référence, composé de personnes comparables, par exemple du même âge, et placées dans la même situation standardisée.",
+          "Une première méthode est celle des rangs percentiles. On classe les scores de l'échantillon et l'on ramène le rang de chacun à une échelle de 0 à 100. Cette méthode repose sur l'ordre des personnes : elle convient donc à toutes les formes de distribution. Si une personne obtient un rang percentile de 40, le psychologue en conclut qu'environ 40 % de l'échantillon a un score inférieur au sien, et 60 % un score supérieur.",
+          "Une seconde méthode est celle des scores z. On soustrait la moyenne de l'échantillon au score de la personne, puis on divise par l'écart-type. Le résultat indique à combien d'écarts-types de la moyenne elle se trouve. Cette méthode ne convient que si la distribution est normale : on peut alors traduire le score en pourcentage de personnes. Par exemple, un QI de 85, avec une moyenne de 100 et un écart-type de 15, correspond à un score z de −1 : environ 16 % des personnes ont un score inférieur.",
+          "Dans les deux cas, le résultat est relatif. Il dépend de la qualité de l'échantillon de référence, qui doit être représentatif de la population à laquelle la personne appartient.",
+        ],
         src: "CM2",
       },
       {
@@ -1198,6 +1204,12 @@ export const QUIZZES = {
           "Un exemple (réel ou fictif), éventuellement l'usage pratique : erreur-type et intervalle de confiance (± 1,65 pour 90 %, ± 1,96 pour 95 %).",
           "Phrases rédigées, pas une liste de mots-clés.",
         ],
+        model: [
+          "La fidélité d'un test est sa capacité à mesurer avec peu d'erreur. Dans la théorie classique des scores, le score observé X est la somme du score vrai V et d'une erreur e. Plus la part d'erreur est faible, plus le test est fidèle. C'est une condition nécessaire de la validité : un test trop imprécis ne peut pas bien mesurer ce qu'il vise.",
+          "La méthode du test-retest consiste à faire passer le même test deux fois au même groupe, avec un intervalle de temps. On calcule ensuite la corrélation entre les deux séries de scores, appelée coefficient de constance. L'erreur visée est liée aux fluctuations dans le temps, comme la fatigue ou l'humeur. Par exemple, si l'on évalue l'anxiété de 100 étudiants à trois semaines d'intervalle, une corrélation élevée montre que les étudiants gardent à peu près le même ordre. Ils n'ont pas besoin d'obtenir exactement les mêmes scores.",
+          "L'alpha de Cronbach ne demande qu'une seule passation. Il estime la cohérence interne, c'est-à-dire le degré auquel les items varient ensemble. L'erreur visée est cette fois liée à la spécificité des items. Dans un questionnaire d'anxiété, si un item sur le goût du sport ne varie pas avec les autres, il fait baisser l'alpha.",
+          "Ces deux méthodes ne répondent donc pas à la même question : l'une porte sur la stabilité dans le temps, l'autre sur l'homogénéité des items. Un test peut être bon sur un point et moins bon sur l'autre. Dans la pratique, la fidélité permet de calculer un intervalle de confiance autour du score d'une personne, au lieu de le prendre pour une valeur exacte.",
+        ],
         src: "CM3",
       },
       {
@@ -1209,6 +1221,12 @@ export const QUIZZES = {
           "Forme 2 : la question (ex. prédictive : le test permet-il un pronostic ?), la procédure (corrélation avec un critère mesuré plus tard chez les mêmes personnes).",
           "Un exemple pour chaque forme (ex. la confiance en soi de Stankov, 2012 : corrélation de 0,55 avec les résultats en mathématiques trois mois plus tard).",
           "Phrases rédigées, pas une liste de mots-clés.",
+        ],
+        model: [
+          "Un test est valide s'il mesure bien ce que le psychologue a l'intention de mesurer. La validité suppose que le test soit déjà sensible et fidèle, mais cela ne suffit pas : on peut mesurer avec précision autre chose que ce que l'on croit. On parle de processus de validation parce que la validité n'est jamais acquise une fois pour toutes. Les preuves s'accumulent dans un aller-retour entre la théorie et les données, et les modèles évoluent, comme le montrent les versions successives de la WAIS.",
+          "La validité de contenu répond à la question : les items couvrent-ils le concept de façon représentative et exhaustive ? On sollicite des experts du domaine pendant la construction du test. Ils jugent chaque item, et l'on analyse leur accord pour garder, modifier ou retirer des items. Par exemple, pour une échelle de stress au travail, des experts pourraient remarquer qu'aucun item ne porte sur les relations avec les collègues.",
+          "La validité prédictive répond à une autre question : le test permet-il de faire un pronostic ? On fait passer le test à un groupe, puis on recueille plus tard, chez les mêmes personnes, un critère extérieur au test. On calcule la corrélation entre les deux. Stankov (2012) a par exemple trouvé une corrélation de 0,55 entre la confiance en soi et les résultats en mathématiques obtenus trois mois plus tard.",
+          "Ces deux formes se complètent. La première s'appuie sur un jugement, la seconde sur des données recueillies dans le temps. Aucune ne suffit à elle seule à établir la validité d'un test.",
         ],
         src: "CM4",
       },

@@ -37,8 +37,6 @@ const TABS = [
   { id: "programme", label: "Ce qui tombe" },
 ];
 
-const SEEDS = { ter: 11, sta: 23, mep: 37, cli: 41, neu: 53, ppo: 67, soc: 71, ang: 89 };
-
 const QUIZ_EXAMS = {
   neu: "QCM : 5 propositions, de 1 à 4 justes, points négatifs",
   sta: "QCM d'1 h : 4 propositions, une seule juste, pas de points négatifs",
@@ -74,51 +72,13 @@ function icon(name, className = "icon") {
   return svgEl("svg", { class: className, viewBox: "0 0 24 24", "aria-hidden": "true" }, svgEl("path", { d: ICONS[name] }));
 }
 
-// Each subject has its own ink blot, a mirrored random shape like a Rorschach card.
-const blotCache = new Map();
-
-function blotCircles(seed) {
-  if (blotCache.has(seed)) return blotCache.get(seed);
-  let a = seed;
-  const rand = () => {
-    a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const circles = [];
-  const mirror = (x, y, r) => circles.push([50 + x, y, r], [50 - x, y, r]);
-  const top = 16 + rand() * 10;
-  const bottom = 70 + rand() * 10;
-  for (let y = top; y <= bottom; y += 6) mirror(0, y, 5 + rand() * 4);
-  const lobes = 3 + Math.floor(rand() * 2);
-  for (let l = 0; l < lobes; l++) {
-    let x = 2;
-    let y = top + rand() * (bottom - top);
-    let r = 8 + rand() * 4;
-    const angle = -0.9 + rand() * 1.8;
-    const steps = 4 + Math.floor(rand() * 4);
-    for (let i = 0; i < steps; i++) {
-      if (x + r > 48 || y - r < 9 || y + r > 91) break;
-      mirror(x, y, r);
-      x += Math.cos(angle + (rand() - 0.5) * 0.8) * r * 0.9;
-      y += Math.sin(angle + (rand() - 0.5) * 0.8) * r * 0.9;
-      r *= 0.78 + rand() * 0.12;
-    }
-    if (rand() < 0.7 && y > 12 && y < 88) mirror(Math.min(x + 3, 45), y, 1.6 + rand() * 1.6);
-  }
-  for (let i = 0; i < 3; i++) mirror(20 + rand() * 24, 14 + rand() * 72, 1.4 + rand() * 1.8);
-  blotCache.set(seed, circles);
-  return circles;
-}
-
 function blot(subject, size, inked = true) {
-  const circles = blotCircles(SEEDS[subject]).map(([cx, cy, r]) => svgEl("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: r.toFixed(1) }));
-  return svgEl(
-    "svg",
-    { class: inked ? "blot ink" : "blot", width: size, height: Math.round(size * 0.88), viewBox: "0 6 100 88", "aria-hidden": "true" },
-    svgEl("g", { filter: "url(#goo)" }, ...circles),
-  );
+  const image = `url("blots/${subject}.png")`;
+  return el("span", {
+    class: inked ? "blot ink" : "blot",
+    "aria-hidden": "true",
+    style: `width: ${size}px; height: ${Math.round(size * 0.88)}px; -webkit-mask-image: ${image}; mask-image: ${image}`,
+  });
 }
 
 // ---------- Dates, as "YYYY-MM-DD" keys in local time

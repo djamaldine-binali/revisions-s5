@@ -51,6 +51,9 @@ export const DOCS = {
   "ppo-td11": { subject: "ppo", title: "PPO · Le Code à l'oral, le TD 11 et les groupes" },
   "ter-diapo": { subject: "ter", title: "TER · Le diaporama de l'oral (corrigé le 12/12)" },
   "ang-td1": { subject: "ang", title: "Anglais · TD1 et teste-toi" },
+  "ang-cm12": { subject: "ang", title: "Anglais · CM1 et CM2 · Articles, CBT, QALMRI" },
+  "ang-cm34": { subject: "ang", title: "Anglais · CM3 et CM4 · The Monster Study, la voix passive" },
+  "ang-cm5": { subject: "ang", title: "Anglais · CM5 et pédagogie active · Freud and Shakespeare" },
 };
 
 const neuroSlides = mod("resource", 5031985, "Diaporama complet");
@@ -126,7 +129,7 @@ export const PLAN = [
   ] },
   { date: "2026-12-28", tasks: [
     { s: "soc", text: "2e tour des trois cours de l'examen : CM1, CM2 et CM3", learn: "CM1 à CM3", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3"), quiz("soc-a", "Mini-examen, chapitre 1"), quiz("soc-b", "Mini-examen, chapitre 2"), quiz("soc-c", "Mini-examen, CM3")] },
-    { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2"), quiz("ang-a", "Mini-examen")] },
+    { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-cm12", "Fiche CM1 et CM2"), doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2"), quiz("ang-a", "Mini-examen")] },
   ] },
   { date: "2026-12-29", tasks: [
     { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, sans notes, puis les diapos des questions ratées", links: [quiz("neu", "Quiz complet")] },
@@ -134,7 +137,7 @@ export const PLAN = [
   ] },
   { date: "2026-12-30", tasks: [
     { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [doc("sta-cm3", "Fiche CM3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
-    { s: "ang", text: "CM3 + CM4 : le Monster Study, la voix passive", learn: "CM3 + CM4", links: [section(1447402, "CM 3"), section(1447403, "CM 4"), quiz("ang-b", "Mini-examen")] },
+    { s: "ang", text: "CM3 + CM4 : le Monster Study, la voix passive", learn: "CM3 + CM4", links: [doc("ang-cm34", "Fiche CM3 et CM4"), section(1447402, "CM 3"), section(1447403, "CM 4"), quiz("ang-b", "Mini-examen")] },
   ] },
   { date: "2026-12-31", note: "Une seule séance, c'est le réveillon.", tasks: [
     { s: "mep", text: "CM4 : la validité + TD6", learn: "CM4", links: [doc("mep-cm4", "Fiche CM4"), mod("resource", 5124020, "CM 4"), mod("resource", 5172111, "TD 6"), quiz("mep-d", "Mini-examen")] },
@@ -155,12 +158,12 @@ export const PLAN = [
   { date: "2027-01-07", tasks: [
     { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [doc("sta-cm4", "Fiche CM4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
     { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation + TD WAIS/WISC et TD4 cotation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), mod("resource", 5105260, "TD WAIS/WISC"), mod("resource", 5126417, "TD 4"), quiz("mep-e", "Mini-examen")] },
-    { s: "ang", text: "CM5 Freud et Shakespeare + pédagogie active 1 et 2", learn: "CM5 + PA1-2", links: [section(1447406, "CM 5"), section(1447394, "PA 1"), section(1447396, "PA 2"), quiz("ang-c", "Mini-examen")] },
+    { s: "ang", text: "CM5 Freud et Shakespeare + pédagogie active 1 et 2", learn: "CM5 + PA1-2", links: [doc("ang-cm5", "Fiche CM5"), section(1447406, "CM 5"), section(1447394, "PA 1"), section(1447396, "PA 2"), quiz("ang-c", "Mini-examen")] },
   ] },
   { date: "2027-01-08", tasks: [
     { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [doc("sta-cm5", "Fiche CM5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
     { s: "mep", tag: "format examen", text: "L'examen blanc posté par B. Dauvier le 7/12, en 1 h, puis la correction en TD", links: [mod("resource", 5176303, "Examen blanc"), section(1520155, "AMUquiz")] },
-    { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4"), quiz("ang-d", "Mini-examen")] },
+    { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-cm12", "Fiche QALMRI"), doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4"), quiz("ang-d", "Mini-examen")] },
   ] },
   { date: "2027-01-09", tasks: [
     { s: "sta", tag: "format examen", text: "Le quiz complet en 1 h, sans notes ni calculatrice, puis l'AMUQuiz (ignore les questions du CM6)", links: [quiz("sta", "Quiz complet"), mod("lti", 4746757, "AMUQuiz")] },

@@ -235,7 +235,7 @@ export const EXAMS = {
     kind: "40 vrai/faux et 1 question rédigée",
     duration: "2 h",
     parts: [
-      { format: "truefalse", from: ["mep-a", "mep-b", "mep-c", "mep-d"], draw: 40 },
+      { format: "truefalse", from: ["mep-a", "mep-b", "mep-c", "mep-d", "mep-e"], draw: 40 },
       { format: "written", from: ["mep-b", "mep-c", "mep-d"], draw: 1 },
     ],
   },

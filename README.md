@@ -16,11 +16,11 @@ Then open http://localhost:8765. ES modules and the service worker do not work f
 
 Everything the planning shows lives in `data.js` (`PLAN`, one entry per day). Links are `doc("id", "label")` for a sheet of `DOCS`, `quiz("id", "label")` for a quiz, or an AMeTICE link built with `mod()` / `section()` / `course()`.
 
-A task with a `learn` label is a first pass on new material: the app shows it again as a short recall 1, 3 and 7 days later (3 random questions of the task's quiz, or its sheet); a recall that falls on an exam or rest day moves to the next working day, and recalls stop at the subject's exam (the exam day that lists it in `subjects`).
+A task with a `learn` label is a first pass on new material: the app shows it again as a short recall 1, 3 and 7 days later (3 random questions of the task's first quiz link, so put the one with options before a written one); a recall that falls on an exam or rest day moves to the next working day, and recalls stop at the subject's exam (the exam day that lists it in `subjects`).
 
 ## Quizzes
 
-`quizzes.js` holds one entry per part of a course, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions.
+`quizzes.js` holds one short exam per revision session, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `written: [...]` adds one question to answer on paper at the end. `memo: true` marks a quiz that only helps to remember the course, for the subjects whose exam is an essay or a case. `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions.
 
 `exams.js` holds one mock exam (or more) per real exam, in its exact format and opened with the same `#quiz/<id>` links. An exam has `parts`, each drawing questions from its own list or from quizzes (`from`); without `parts`, it is the quiz of the same id, or the subject's full quiz. A written question can have a `context`, `steps`, a `plan` and a `model` answer, shown once the student has checked her paper.
 

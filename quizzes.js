@@ -6,6 +6,10 @@
 // single: one correct option, no negative marking.
 // truefalse: one statement, true or false.
 // written: a question to answer on paper, then checked against what is expected.
+//
+// Each revision session has its entry. `written` adds one question to answer on
+// paper after the others, for the exams that have both. `memo` marks a quiz that
+// only helps to remember the course, for the exams that are not a quiz.
 
 export const FORMATS = {
   multi: {
@@ -28,7 +32,622 @@ export const FORMATS = {
   },
 };
 
+const ESSAY_RULE = "Mini-dissertation en 30 min, sur papier, sans notes : rédige l'introduction complète, puis le plan détaillé avec les auteurs.";
+const CASE_RULE = "Mini-cas en 20 min, sur papier, sans document : une page rédigée. Le jour J, le cas est plus long et tu as 1h30.";
+const OPEN_RULE = "Rédige une réponse d'une quinzaine de lignes sur papier, sans notes : définis, cite les auteurs, donne un exemple.";
+export const CASE_QUESTION = "Quels questionnements professionnels cette situation soulève-t-elle ? Propose ensuite la démarche que tu suivrais pour les éclairer, en t'appuyant sur l'éthique, la posture et les méthodes du psychologue social.";
+
+const MEP_WRITTEN = {
+  scales: {
+    q: "Qu'est-ce qu'un étalonnage, et à quoi sert-il ? Présente deux méthodes d'étalonnage : leur principe, la forme de distribution à laquelle elles conviennent, comment le psychologue lit le résultat. Donne un exemple pour chacune.",
+    expect: [
+      "Définition : situer une personne par rapport à un échantillon de référence de personnes comparables (âge…) placées dans une situation comparable (standardisation).",
+      "Pourquoi : une note brute isolée ne s'interprète pas (il faut la moyenne et l'écart-type du groupe).",
+      "Méthode 1 décrite : principe, distribution adaptée (ex. rangs percentiles : rang ramené de 0 à 100, toute distribution).",
+      "Méthode 2 décrite : principe, distribution adaptée (ex. scores Z : (score − moyenne) / écart-type, distribution normale ; ou étalonnage normalisé, classes d'effectifs décroissants ; ou quantilage, classes d'effectif égal, distribution rectangulaire).",
+      "Lecture par le psychologue : ce que veut dire la position (% de l'échantillon en dessous et au-dessus).",
+      "Un exemple chiffré par méthode (ex. QI 85 = z de −1, environ 16 % en dessous).",
+      "Phrases rédigées, pas une liste de mots-clés.",
+    ],
+    model: [
+      "Une note brute ne dit presque rien à elle seule. Savoir qu'une personne a réussi 24 items ne permet pas de dire si c'est peu ou beaucoup : il faut la comparer à d'autres. L'étalonnage sert à cela. Il situe le résultat d'une personne par rapport à ceux d'un échantillon de référence, composé de personnes comparables, par exemple du même âge, et placées dans la même situation standardisée.",
+      "Une première méthode est celle des rangs percentiles. On classe les scores de l'échantillon et l'on ramène le rang de chacun à une échelle de 0 à 100. Cette méthode repose sur l'ordre des personnes : elle convient donc à toutes les formes de distribution. Si une personne obtient un rang percentile de 40, le psychologue en conclut qu'environ 40 % de l'échantillon a un score inférieur au sien, et 60 % un score supérieur.",
+      "Une seconde méthode est celle des scores z. On soustrait la moyenne de l'échantillon au score de la personne, puis on divise par l'écart-type. Le résultat indique à combien d'écarts-types de la moyenne elle se trouve. Cette méthode ne convient que si la distribution est normale : on peut alors traduire le score en pourcentage de personnes. Par exemple, un QI de 85, avec une moyenne de 100 et un écart-type de 15, correspond à un score z de −1 : environ 16 % des personnes ont un score inférieur.",
+      "Dans les deux cas, le résultat est relatif. Il dépend de la qualité de l'échantillon de référence, qui doit être représentatif de la population à laquelle la personne appartient.",
+    ],
+    src: "CM2",
+  },
+  reliability: {
+    q: "Définis la fidélité d'un test. Présente deux méthodes pour l'estimer : la procédure, le coefficient obtenu, et la source d'erreur qu'il permet d'appréhender. Illustre par un exemple.",
+    expect: [
+      "Définition : capacité à mesurer avec peu d'erreur de mesure ; X = V + e (théorie classique des scores) ; prérequis de la validité.",
+      "Méthode 1 : procédure (ex. test-retest : même test, deux passations espacées, même groupe), indice (corrélation, coefficient de constance), erreur visée (fluctuations temporelles).",
+      "Méthode 2 : procédure (ex. bissection ou alpha de Cronbach : une seule passation), indice (cohérence interne partielle ou générale), erreur visée (spécificité des items).",
+      "Une précision qui montre la compréhension : l'ordre des sujets compte plus que les scores identiques, ou la corrélation pair-impair sous-estime la fidélité (Spearman-Brown).",
+      "Un exemple (réel ou fictif), éventuellement l'usage pratique : erreur-type et intervalle de confiance (± 1,65 pour 90 %, ± 1,96 pour 95 %).",
+      "Phrases rédigées, pas une liste de mots-clés.",
+    ],
+    model: [
+      "La fidélité d'un test est sa capacité à mesurer avec peu d'erreur. Dans la théorie classique des scores, le score observé X est la somme du score vrai V et d'une erreur e. Plus la part d'erreur est faible, plus le test est fidèle. C'est une condition nécessaire de la validité : un test trop imprécis ne peut pas bien mesurer ce qu'il vise.",
+      "La méthode du test-retest consiste à faire passer le même test deux fois au même groupe, avec un intervalle de temps. On calcule ensuite la corrélation entre les deux séries de scores, appelée coefficient de constance. L'erreur visée est liée aux fluctuations dans le temps, comme la fatigue ou l'humeur. Par exemple, si l'on évalue l'anxiété de 100 étudiants à trois semaines d'intervalle, une corrélation élevée montre que les étudiants gardent à peu près le même ordre. Ils n'ont pas besoin d'obtenir exactement les mêmes scores.",
+      "L'alpha de Cronbach ne demande qu'une seule passation. Il estime la cohérence interne, c'est-à-dire le degré auquel les items varient ensemble. L'erreur visée est cette fois liée à la spécificité des items. Dans un questionnaire d'anxiété, si un item sur le goût du sport ne varie pas avec les autres, il fait baisser l'alpha.",
+      "Ces deux méthodes ne répondent donc pas à la même question : l'une porte sur la stabilité dans le temps, l'autre sur l'homogénéité des items. Un test peut être bon sur un point et moins bon sur l'autre. Dans la pratique, la fidélité permet de calculer un intervalle de confiance autour du score d'une personne, au lieu de le prendre pour une valeur exacte.",
+    ],
+    src: "CM3",
+  },
+  validity: {
+    q: "Définis la validité d'un test et explique pourquoi on parle de processus de validation. Choisis deux formes de validité : la question à laquelle chacune répond, la procédure (qui est sollicité, quelles données, quand, quelle analyse) et un exemple.",
+    expect: [
+      "Définition : le test mesure bien ce qu'il est censé mesurer (ce que le psychologue a l'intention de mesurer) ; elle suppose fidélité et sensibilité.",
+      "Processus : aller-retour entre théorie et données, jamais définitivement acquis (les modèles évoluent, ex. les versions de la WAIS).",
+      "Forme 1 : la question (ex. contenu : les items couvrent-ils le concept de façon représentative et exhaustive ?), la procédure (des experts jugent les items).",
+      "Forme 2 : la question (ex. prédictive : le test permet-il un pronostic ?), la procédure (corrélation avec un critère mesuré plus tard chez les mêmes personnes).",
+      "Un exemple pour chaque forme (ex. la confiance en soi de Stankov, 2012 : corrélation de 0,55 avec les résultats en mathématiques trois mois plus tard).",
+      "Phrases rédigées, pas une liste de mots-clés.",
+    ],
+    model: [
+      "Un test est valide s'il mesure bien ce que le psychologue a l'intention de mesurer. La validité suppose que le test soit déjà sensible et fidèle, mais cela ne suffit pas : on peut mesurer avec précision autre chose que ce que l'on croit. On parle de processus de validation parce que la validité n'est jamais acquise une fois pour toutes. Les preuves s'accumulent dans un aller-retour entre la théorie et les données, et les modèles évoluent, comme le montrent les versions successives de la WAIS.",
+      "La validité de contenu répond à la question : les items couvrent-ils le concept de façon représentative et exhaustive ? On sollicite des experts du domaine pendant la construction du test. Ils jugent chaque item, et l'on analyse leur accord pour garder, modifier ou retirer des items. Par exemple, pour une échelle de stress au travail, des experts pourraient remarquer qu'aucun item ne porte sur les relations avec les collègues.",
+      "La validité prédictive répond à une autre question : le test permet-il de faire un pronostic ? On fait passer le test à un groupe, puis on recueille plus tard, chez les mêmes personnes, un critère extérieur au test. On calcule la corrélation entre les deux. Stankov (2012) a par exemple trouvé une corrélation de 0,55 entre la confiance en soi et les résultats en mathématiques obtenus trois mois plus tard.",
+      "Ces deux formes se complètent. La première s'appuie sur un jugement, la seconde sur des données recueillies dans le temps. Aucune ne suffit à elle seule à établir la validité d'un test.",
+    ],
+    src: "CM4",
+  },
+};
+
 export const QUIZZES = {
+  "cli-a": {
+    subject: "cli",
+    format: "written",
+    title: "Mini-dissertation : le normal et le pathologique",
+    scope: "CM1",
+    time: "30 min",
+    questions: [{
+      rule: ESSAY_RULE,
+      q: "Établir un diagnostic, est-ce seulement reconnaître des signes ?",
+      expect: [
+        "Les termes sont définis : signe (observation objective), symptôme (expérience du patient), syndrome, sémiologie.",
+        "La problématique oppose deux démarches : repérer et classer, ou rencontrer un sujet.",
+        "Ey (1960) est cité : le diagnostic est inséparable de la prise de contact, c'est une « rencontre ».",
+        "Freud (1916-1917) est cité : la psychanalyse est à la psychiatrie ce que l'histologie est à l'anatomie.",
+        "Canguilhem (1943/1966) sert à dire ce qu'on diagnostique : une autre norme, pas une absence de norme.",
+        "Le plan répond à la question et ne récite pas le cours.",
+      ],
+      plan: [
+        { title: "I. Reconnaître des signes est indispensable", points: ["A. La sémiologie donne un vocabulaire commun (Kapsambelis, 2012)", "B. Signe, symptôme, syndrome : du repérage au diagnostic"] },
+        { title: "II. Mais un signe ne dit rien sans le sujet", points: ["A. Ey : comprendre la place du symptôme dans la vie psychique", "B. Canguilhem : le malade vit selon une autre norme"] },
+        { title: "III. Diagnostiquer engage une relation", points: ["A. Clinique du regard et clinique du transfert", "B. Psychiatrie et psychanalyse : deux niveaux d'étude, puis un rapport plus conflictuel"] },
+      ],
+      modelTitle: "Un exemple d'introduction",
+      model: [
+        "Poser un diagnostic semble d'abord une affaire d'observation : le clinicien repère des signes, les rapproche et leur donne un nom. La sémiologie, étude des signes des maladies, lui fournit pour cela un vocabulaire précis. Pourtant, Henri Ey écrit en 1960 que l'élaboration du diagnostic n'est pas séparable de la prise de contact avec le patient, et parle d'une « rencontre ». Si le diagnostic se joue dans une relation, le signe ne suffit plus : il faut encore comprendre ce qu'il signifie pour celui qui le présente.",
+        "Comment concilier la rigueur d'un repérage objectif et l'attention à un sujet singulier ? Nous verrons d'abord que la reconnaissance des signes fonde la démarche diagnostique. Nous montrerons ensuite, avec Ey et Canguilhem, qu'un signe isolé ne dit pas ce qui est pathologique. Nous verrons enfin que le diagnostic engage une relation, que la psychanalyse a placée au centre de sa clinique.",
+      ],
+      src: "CM1",
+    }],
+  },
+
+  "cli-b": {
+    subject: "cli",
+    format: "written",
+    title: "Mini-dissertation : les aliénistes",
+    scope: "CM2",
+    time: "30 min",
+    questions: [{
+      rule: ESSAY_RULE,
+      q: "Pour les aliénistes du XIXe siècle, le délire est-il un état ou une évolution ?",
+      expect: [
+        "Les termes sont définis : délire, aliénation, aliénistes.",
+        "Le délire comme état à classer : Pinel (manie, mélancolie), Esquirol (la chaîne qui se dissocie, la monomanie).",
+        "Le délire comme processus : Griesinger, puis Falret, Lasègue (1852) et Magnan.",
+        "Les étapes sont comparées, pas seulement énumérées : un début vague, puis une systématisation.",
+        "La nuance : Kraepelin classe en tenant compte de l'évolution.",
+        "La réponse montre ce que le changement apporte : le délire prend une fonction (expliquer, tenter de guérir).",
+      ],
+      plan: [
+        { title: "I. Un état que l'on observe et que l'on classe", points: ["A. Pinel : observer, nommer, comparer, classer", "B. Esquirol : le délire défini par la dissociation entre sensations, idées et volonté"] },
+        { title: "II. Un processus qui se transforme", points: ["A. Griesinger : une seule maladie qui change d'état", "B. Falret, Lasègue, Magnan : des phases, de l'inquiétude à la systématisation"] },
+        { title: "III. Ce que l'évolution révèle", points: ["A. Le délire explique et apaise : l'humeur se stabilise (Lasègue)", "B. Une tentative de guérison, mais aussi une chronicité : Griesinger, Magnan, Kraepelin"] },
+      ],
+      modelTitle: "Un exemple d'introduction",
+      model: [
+        "Lorsque Pinel observe, nomme, compare et classe les formes de la folie, il cherche des catégories stables : la manie, la mélancolie. Le délire y apparaît comme un état que le médecin reconnaît. Quelques décennies plus tard, Lasègue (1852) décrit au contraire le délire de persécution comme une histoire, qui commence par un malaise indéfinissable et s'organise peu à peu autour d'une idée. Entre ces deux approches, l'objet de la psychiatrie a changé.",
+        "Faut-il voir dans le délire un état que l'on classe, ou un processus que l'on suit ? Nous étudierons d'abord la démarche de classement de Pinel et d'Esquirol. Nous verrons ensuite comment Griesinger, puis Falret, Lasègue et Magnan introduisent l'idée d'une évolution. Nous montrerons enfin que ce changement de regard donne au délire une fonction pour le sujet, sans effacer le risque de chronicité.",
+      ],
+      src: "CM2",
+    }],
+  },
+
+  "cli-c": {
+    subject: "cli",
+    format: "written",
+    title: "Mini-dissertation : la folie et la normalité",
+    scope: "TD1",
+    time: "30 min",
+    questions: [{
+      rule: ESSAY_RULE,
+      context: ["Dans sa lettre au professeur Flechsig, Schreber attribue ses voix à des forces surnaturelles, là où ses médecins parlent d'hallucinations."],
+      q: "Que peut-on comprendre de la folie en écoutant celui qui la vit ?",
+      expect: [
+        "L'exemple est situé : Schreber, auteur des Mémoires d'un névropathe, écrit à son ancien médecin.",
+        "La problématique confronte deux points de vue : celui du médecin et celui du sujet.",
+        "Le regard du psychiatre : les signes (voix, idées d'influence, conviction inébranlable).",
+        "Le point de vue du sujet : une explication cohérente pour lui, adressée à quelqu'un.",
+        "Canguilhem : la maladie est une « vie rétrécie », un pathos, pas un simple écart à la norme.",
+        "Les limites : écouter ne veut pas dire adhérer au délire, ni nier la souffrance.",
+      ],
+      plan: [
+        { title: "I. Ce que le médecin voit", points: ["A. Des signes : voix, influence, certitude", "B. Une histoire des regards : les trois paradigmes de Lantéri-Laura"] },
+        { title: "II. Ce que le sujet dit", points: ["A. Schreber : expliquer, convaincre, s'adresser à Flechsig", "B. Canguilhem : des malades plutôt que des maladies"] },
+        { title: "III. Ce que l'écoute permet, et ses limites", points: ["A. Donner un sens au délire au lieu de n'y voir qu'une erreur", "B. Garder une position clinique : ni adhérer, ni disqualifier"] },
+      ],
+      modelTitle: "Un exemple d'introduction",
+      model: [
+        "Dans la lettre qu'il adresse au professeur Flechsig, son ancien médecin, Schreber affirme que des voix invoquent ce nom cent fois par jour. Ses médecins y voient de « banales hallucinations » ; il y voit l'action de forces surnaturelles. Le même phénomène reçoit ainsi deux explications : l'une le décrit de l'extérieur, comme un signe, l'autre le raconte de l'intérieur, comme une expérience.",
+        "Que peut apporter la parole de celui qui délire à la compréhension de la folie ? Nous verrons d'abord ce que repère le regard médical et comment ce regard a changé au cours de l'histoire. Nous étudierons ensuite ce que Schreber cherche à faire en écrivant, en nous appuyant sur Canguilhem. Nous nous demanderons enfin à quelles conditions cette écoute reste clinique.",
+      ],
+      src: "TD1 · lettre ouverte de Schreber",
+    }],
+  },
+
+  "cli-d": {
+    subject: "cli",
+    format: "written",
+    title: "Mini-dissertation : la phénoménologie",
+    scope: "CM3",
+    time: "30 min",
+    questions: [{
+      rule: ESSAY_RULE,
+      q: "Que gagne-t-on à décrire la schizophrénie « en première personne » ?",
+      expect: [
+        "Les termes sont définis : première personne, phénoménologie (description de l'expérience vécue, ni introspection ni explication).",
+        "Le point de départ : les critères décrivent la schizophrénie de l'extérieur (DSM-5, symptômes négatifs).",
+        "Deux auteurs au moins : Minkowski (contact vital), Blankenburg (1971, évidence naturelle).",
+        "Le trouble du soi est expliqué : soi minimal ou ipséité, hyperréflexivité.",
+        "L'échelle EASE (Parnas et al., 2005) montre qu'on peut étudier le vécu avec méthode.",
+        "Une limite est discutée : le vécu est difficile à dire, et des items séparés peuvent perdre la vue d'ensemble.",
+      ],
+      plan: [
+        { title: "I. Une description extérieure, utile mais incomplète", points: ["A. Les critères du DSM-5 et leur fonction", "B. Les symptômes négatifs : que vit le patient derrière ce qui manque ?"] },
+        { title: "II. Décrire l'expérience elle-même", points: ["A. Minkowski et Blankenburg : contact vital, évidence naturelle", "B. Un trouble du soi minimal, et l'hyperréflexivité"] },
+        { title: "III. Faire de cette description un outil", points: ["A. L'échelle EASE : cohérence, spécificité, stabilité", "B. Les limites : dire l'indicible, et garder la vue d'ensemble"] },
+      ],
+      modelTitle: "Un exemple d'introduction",
+      model: [
+        "Les classifications actuelles définissent la schizophrénie par des critères : idées délirantes, hallucinations, discours désorganisé, symptômes négatifs. Ces critères décrivent ce qu'un observateur constate. Ils ne disent pas ce que vit la personne. L'approche phénoménologique fait le choix inverse : elle décrit l'expérience en première personne, en mettant de côté les présupposés du clinicien.",
+        "Cette description apporte-t-elle une connaissance nouvelle, ou seulement une illustration des symptômes ? Nous rappellerons d'abord la fonction et les limites de la description par critères. Nous verrons ensuite, avec Minkowski et Blankenburg (1971), ce que le récit des patients révèle du rapport à soi et au monde. Nous montrerons enfin que cette approche peut devenir un outil de recherche, avec l'échelle EASE (Parnas et al., 2005), tout en gardant ses limites.",
+      ],
+      src: "CM3",
+    }],
+  },
+
+  "cli-a-quiz": {
+    subject: "cli",
+    format: "single",
+    memo: true,
+    title: "Quiz : le normal, le pathologique, le diagnostic",
+    scope: "CM1, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "Pour Canguilhem, le pathologique est…", options: ["la présence d'une autre norme", "l'absence de toute norme", "un écart à la moyenne", "une faute morale"], answer: 0, why: "Le malade n'est pas sans norme : il est devenu incapable d'en créer de nouvelles selon la situation.", src: "CM1" },
+      { q: "Pour Canguilhem, l'homme normal est celui qui…", options: ["obéit à des normes fixées", "est capable de créer de nouvelles normes", "se situe au milieu de la courbe de Gauss", "n'a jamais été malade"], answer: 1, why: "Il est « normatif ». Normal ne veut pas dire moyen.", src: "CM1" },
+      { q: "Qui écrit que la psychanalyse est à la psychiatrie ce que l'histologie est à l'anatomie ?", options: ["Ey", "Foucault", "Freud", "Bercherie"], answer: 2, why: "Freud (1916-1917). La psychiatrie, comme l'anatomie, étudie les formes extérieures ; la psychanalyse, comme l'histologie, les tissus dont elles sont faites.", src: "CM1" },
+      { q: "Pour Henri Ey (1960), le diagnostic est…", options: ["un catalogue de symptômes", "un calcul statistique", "réservé à la neurologie", "une « rencontre »"], answer: 3, why: "Il n'est pas séparable de la prise de contact avec le patient.", src: "CM1" },
+      { q: "En sémiologie médicale, le symptôme est…", options: ["une expérience subjective décrite par le patient", "une observation objective du clinicien", "un ensemble de signes formant une entité", "la cause de la maladie"], answer: 0, why: "L'observation objective, c'est le signe ; l'ensemble, c'est le syndrome.", src: "CM1" },
+      { q: "Les préfixes dys- et para- indiquent une fonction…", options: ["exagérée", "exécutée de façon étrange ou déformée", "diminuée", "absente"], answer: 1, why: "Hyper- et tachy- marquent l'exagération, hypo- et brady- la diminution (Kapsambelis, 2012).", src: "CM1" },
+      { q: "L'épistémologie est…", options: ["l'étude des signes des maladies", "l'histoire des hôpitaux", "l'étude critique des principes et des méthodes d'une science", "une technique d'entretien"], answer: 2, why: "Elle cherche à déterminer l'origine, la valeur et la portée d'une science.", src: "CM1" },
+      { q: "Quel apport de la psychanalyse à la psychiatrie le cours retient-il, entre 1900 et 1920 ?", options: ["L'hypothèse dopaminergique", "La classification par critères", "La courbe de Gauss", "L'idée que le délire est une tentative de guérison"], answer: 3, why: "Avec le sens singulier du symptôme, c'est un des apports du « partage premier ».", src: "CM1" },
+    ],
+  },
+
+  "cli-b-quiz": {
+    subject: "cli",
+    format: "single",
+    memo: true,
+    title: "Quiz : les conceptions aliénistes",
+    scope: "CM2, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "La démarche de Pinel tient en quatre verbes :", options: ["observer, nommer, comparer, classer", "écouter, interpréter, traduire, guérir", "mesurer, tester, valider, publier", "isoler, punir, surveiller, libérer"], answer: 0, why: "Cette démarche de classement participe à la naissance de la psychiatrie.", src: "CM2" },
+      { q: "Le « Grand Renfermement » est une expression de…", options: ["Pinel", "Foucault", "Morel", "Kraepelin"], answer: 1, why: "Elle désigne l'enfermement des insensés avec les criminels et d'autres marginaux.", src: "CM2" },
+      { q: "Pour Esquirol, dans le délire…", options: ["le crâne change de forme", "l'hérédité se dégrade", "la chaîne entre sensations, idées, jugements et volonté se dissocie", "les hallucinations visuelles dominent"], answer: 2, why: "Les déterminations deviennent indépendantes de la volonté.", src: "CM2" },
+      { q: "Qui prend du haschisch pour comprendre la folie de l'intérieur ?", options: ["Gall", "Falret", "Lasègue", "Moreau de Tours"], answer: 3, why: "En 1845, il y voit une folie passagère, qui guérit toute seule.", src: "CM2" },
+      { q: "Pour Griesinger, l'aliénation mentale est…", options: ["une seule maladie qui change d'état", "une série de maladies sans lien", "une dégénérescence héréditaire", "une simulation"], answer: 0, why: "Sa conception est dynamique et évolutive ; le délire peut y être une tentative de guérison.", src: "CM2" },
+      { q: "Les trois phases du délire chez Falret sont…", options: ["manie, mélancolie, démence", "incubation, systématisation, aboutissement", "inquiétude, persécution, grandeur", "sensation, idée, volonté"], answer: 1, why: "La dernière phase est un délire stéréotypé, chronique et incurable.", src: "CM2" },
+      { q: "Dans quel ordre Magnan décrit-il ses quatre périodes ?", options: ["Grandeur, inquiétude, démence, persécution", "Persécution, inquiétude, grandeur, démence", "Inquiétude, persécution, grandeur, démence", "Inquiétude, grandeur, persécution, démence"], answer: 2, why: "« Si on m'en veut à ce point, c'est que je suis important » : la persécution mène à la grandeur.", src: "CM2" },
+      { q: "La théorie de la dégénérescence (Morel) est aujourd'hui…", options: ["à la base du DSM-5", "validée par la génétique", "reprise par Freud", "abandonnée, et elle a nourri l'eugénisme"], answer: 3, why: "Elle supposait un type humain parfait, dont on s'éloignerait de génération en génération.", src: "CM2" },
+    ],
+  },
+
+  "cli-c-quiz": {
+    subject: "cli",
+    format: "single",
+    memo: true,
+    title: "Quiz : la folie et la normalité",
+    scope: "TD1, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "Les trois paradigmes de Lantéri-Laura sont, dans l'ordre…", options: ["aliénation mentale, maladies mentales, grandes structures", "névrose, psychose, perversion", "manie, mélancolie, démence", "signe, symptôme, syndrome"], answer: 0, why: "Ils décrivent l'histoire de la psychiatrie occidentale.", src: "TD1" },
+      { q: "« N'est pas fou qui veut » renvoie à l'idée de Lacan que…", options: ["la folie est une simulation", "on ne passe pas d'une structure psychique à une autre comme on veut", "tout le monde est fou", "la folie vient de la société"], answer: 1, why: "Les structures sont la névrose, la psychose et la perversion.", src: "TD1" },
+      { q: "Pour Oury, le trouble fondamental du psychotique est un trouble…", options: ["de la mémoire", "du langage", "de l'émergence", "de la perception"], answer: 2, why: "Une émergence impossible, ou une distorsion de l'émergence.", src: "TD1" },
+      { q: "À qui Schreber adresse-t-il sa lettre ouverte ?", options: ["À Freud", "À Lacan", "À sa famille", "Au professeur Flechsig, son ancien médecin"], answer: 3, why: "Il lui envoie ses Mémoires d'un névropathe et dit ne pas vouloir l'offenser.", src: "TD1" },
+      { q: "Comment Schreber explique-t-il les voix qu'il entend ?", options: ["Par des forces surnaturelles", "Par la fatigue", "Par un médicament", "Par un souvenir d'enfance"], answer: 0, why: "Ses médecins y voient de « banales hallucinations ».", src: "TD1" },
+      { q: "Pour Canguilhem, repris en TD, la maladie est…", options: ["le contraire exact de la santé", "une « vie rétrécie »", "un simple excès", "une erreur de jugement"], answer: 1, why: "C'est une différence de capacité, et un sentiment de vie contrariée, un pathos.", src: "TD1" },
+    ],
+  },
+
+  "cli-d-quiz": {
+    subject: "cli",
+    format: "single",
+    memo: true,
+    title: "Quiz : l'approche phénoménologique",
+    scope: "CM3, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "La phénoménologie, en psychiatrie, cherche d'abord à…", options: ["décrire l'expérience vécue", "expliquer les causes biologiques", "compter les symptômes", "interpréter les rêves"], answer: 0, why: "Ce n'est ni un modèle explicatif, ni une simple introspection.", src: "CM3" },
+      { q: "La « perte de l'évidence naturelle » est une notion de…", options: ["Minkowski", "Blankenburg", "Kraepelin", "Schneider"], answer: 1, why: "1971 : ce qui va de soi au quotidien ne va plus de soi.", src: "CM3" },
+      { q: "La « perte du contact vital avec la réalité » est une notion de…", options: ["Jaspers", "Bleuler", "Minkowski", "Parnas"], answer: 2, why: "Il parle aussi de rationalisme et de géométrisme morbides.", src: "CM3" },
+      { q: "Les « 4 A » de Bleuler sont…", options: ["alogie, avolition, apathie, anhédonie", "angoisse, agitation, amnésie, aphasie", "attention, action, affect, anxiété", "associations, affectivité, ambivalence, autisme"], answer: 3, why: "Alogie, avolition, apathie et anhédonie sont des symptômes négatifs.", src: "CM3" },
+      { q: "Le soi minimal, ou ipséité, désigne…", options: ["le sentiment tacite que mon expérience est la mienne", "l'image que les autres ont de moi", "l'estime de soi", "le récit que je fais de ma vie"], answer: 0, why: "Le récit et l'identité relèvent du soi réflexif, ou narratif.", src: "CM3" },
+      { q: "L'hyperréflexivité, c'est…", options: ["réagir trop vite", "s'observer et s'interroger sans cesse sur ce qui devrait aller de soi", "ne plus penser", "imiter les autres"], answer: 1, why: "Elle tente de compenser le trouble du soi minimal.", src: "CM3" },
+      { q: "L'échelle EASE (Parnas et al., 2005) comporte…", options: ["3 domaines et 20 items", "4 domaines et 28 items", "5 domaines et 57 items", "10 domaines et 100 items"], answer: 2, why: "C'est un entretien semi-structuré d'environ deux heures, qui demande une formation.", src: "CM3" },
+      { q: "Selon le DSM-5, les troubles de la schizophrénie doivent durer au moins…", options: ["une semaine", "un mois en tout", "deux ans", "six mois, dont un mois de symptômes caractéristiques"], answer: 3, why: "Il faut aussi un retentissement social et l'exclusion d'autres causes.", src: "CM3" },
+    ],
+  },
+
+  "soc-a": {
+    subject: "soc",
+    format: "single",
+    title: "Les facteurs généraux de la communication",
+    scope: "chapitre 1",
+    questions: [
+      { q: "Pour Moscovici, tout acte de communication est à la fois…", options: ["un transfert d'information et l'établissement d'une relation", "un codage et un décodage", "une émission suivie d'une réception", "une persuasion et une résistance"], answer: 0, why: "C'est la formule « information + relation ». Émettre puis recevoir, c'est le schéma de Shannon et Weaver (1949).", src: "CM1" },
+      { q: "Ce qui distingue Abric du schéma de Shannon et Weaver, c'est que…", options: ["le message passe par un seul canal", "les deux locuteurs sont émetteurs et récepteurs en même temps", "le récepteur reste passif", "seul le langage compte"], answer: 1, why: "Pour Abric, la communication est une interaction, une transaction où émission et réception sont simultanées, et qui produit une transformation.", src: "CM1" },
+      { q: "Chez Austin (1970), accomplir une action en disant quelque chose, c'est l'acte…", options: ["locutoire", "perlocutoire", "illocutoire", "paraverbal"], answer: 2, why: "Locutoire : produire un énoncé qui a un sens. Perlocutoire : produire un effet sur celui qui écoute.", src: "CM1" },
+      { q: "Lequel de ces éléments relève du paraverbal ?", options: ["une mimique", "la distance entre deux personnes", "le choix des mots", "le débit de la voix"], answer: 3, why: "Le paraverbal, c'est la voix : hauteur, intensité, timbre, débit, rythme.", src: "CM1" },
+      { q: "Donner à une information un autre sens, pour qu'elle colle à ses attitudes, c'est…", options: ["l'interprétation défensive", "la scotomisation", "la négation de l'autorité de la source", "un mécanisme projectif"], answer: 0, why: "La scotomisation consiste à « oublier » l'information ; nier l'autorité de la source, à dévaloriser celui qui parle.", src: "CM1" },
+      { q: "Prêter à l'autre une agressivité qu'il n'a pas, pour justifier son refus de communiquer, c'est…", options: ["un effet de statut", "un mécanisme projectif", "un style cognitif", "une résistance à la persuasion"], answer: 1, why: "Le mécanisme projectif consiste à prêter à l'autre ses propres sentiments.", src: "CM1" },
+      { q: "Pour Hall (1971), la distance entre deux personnes qui parlent…", options: ["varie selon les groupes sociaux et les cultures", "est la même dans toutes les cultures", "dépend seulement du bruit ambiant", "n'a pas de sens pour la communication"], answer: 0, why: "La distance est codifiée : intime, personnelle, sociale, publique.", src: "CM1" },
+      { q: "« Un silence ou un regard peut être lu comme un message » illustre l'idée que…", options: ["la communication est d'abord verbale", "on ne peut pas ne pas communiquer", "le récepteur invente toujours le message", "le paraverbal suffit à se comprendre"], answer: 1, why: "Même sans parler, on transmet quelque chose à l'autre.", src: "CM1" },
+      { q: "Pour Abric (1987), une représentation est…", options: ["une copie exacte du réel", "un trait de personnalité", "une reconstitution du réel, à laquelle on donne une signification", "un message non verbal"], answer: 2, why: "Un individu ou un groupe reconstitue le réel et lui attribue une signification spécifique : représentation de soi, de l'autre, de la tâche.", src: "CM1" },
+      { q: "Le statut et les rôles font partie des variables…", options: ["psychologiques", "cognitives", "contextuelles", "sociales"], answer: 3, why: "Le statut est une place dans un système social ; les rôles sont les comportements jugés adaptés à cette place.", src: "CM1" },
+      { q: "Pour Lewin, le champ social réunit…", options: ["les forces internes de la personne et les forces externes de la situation", "l'émetteur et le récepteur", "l'information et la relation", "les normes et les valeurs"], answer: 0, why: "Ces forces créent des besoins, puis des tensions, qui mènent au comportement.", src: "CM1" },
+    ],
+    written: [
+      {
+        rule: OPEN_RULE,
+        q: "Montre comment on passe d'une conception de la communication comme transmission à une conception de la communication comme interaction.",
+        expect: [
+          "Le schéma de Shannon et Weaver (1949) : un émetteur envoie un message à un récepteur.",
+          "Moscovici : information + relation.",
+          "Abric : une interaction entre deux locuteurs, en même temps émetteurs et récepteurs, qui produit une transformation.",
+          "Au moins un facteur qui joue sur la communication : statut, représentations, contexte, mécanismes de défense.",
+          "Un exemple concret, et une phrase de conclusion.",
+        ],
+        model: [
+          "Dans le schéma élémentaire de Shannon et Weaver (1949), communiquer consiste à transmettre : un émetteur envoie un message, un récepteur le reçoit. La communication y est linéaire, et chacun a un rôle fixe.",
+          "La psychologie sociale élargit cette vision. Pour Moscovici, tout acte de communication est à la fois un transfert d'information et l'établissement d'une relation. Abric va plus loin : la communication est une interaction qui produit une transformation. Il n'y a plus un émetteur et un récepteur, mais deux locuteurs qui émettent et reçoivent en même temps, dans une influence réciproque.",
+          "Prenons un entretien entre un médecin et son patient. Pendant que le médecin explique un traitement, le patient hoche la tête, fronce les sourcils ou se tait. Ces signes sont déjà des messages, qui amènent le médecin à reformuler. Le statut de chacun, l'image qu'il se fait de l'autre et le lieu de l'échange orientent aussi ce qui est dit et compris. On comprend alors la formule « on ne peut pas ne pas communiquer » : même un silence agit sur l'autre. Communiquer n'est donc pas seulement transmettre une information, c'est entrer dans une relation où chacun influence l'autre.",
+        ],
+        src: "CM1",
+      },
+      {
+        rule: OPEN_RULE,
+        q: "Comment les variables sociales et le contexte influencent-ils la communication entre deux personnes ? Illustre ta réponse par une situation.",
+        expect: [
+          "Le cadre est donné : les facteurs de la communication selon Abric.",
+          "Statut et rôles sont définis et distingués.",
+          "Préjugés et stéréotypes font partie de la représentation de l'autre et orientent l'échange (Razran, 1950).",
+          "Le contexte est précisé : matériel, social, culturel.",
+          "Une situation concrète relie plusieurs de ces facteurs.",
+        ],
+        model: [
+          "Pour Abric, une communication ne dépend pas seulement du message : elle est orientée par des variables psychologiques, cognitives et sociales, et par le contexte. Le statut est la place d'une personne dans un système social à un moment donné ; les rôles sont les comportements qui lui semblent adaptés à cette place. S'y ajoutent les stéréotypes et les préjugés, qui font partie de la représentation de l'autre et préparent l'échange avant même qu'il commence (Razran, 1950).",
+          "Prenons un entretien d'embauche. Le recruteur et le candidat n'ont pas le même statut : l'un pose les questions, l'autre surveille ses réponses. Si le recruteur a un préjugé sur l'âge du candidat, il retiendra surtout ce qui le confirme. Le contexte agit aussi. Un grand bureau entre eux marque la distance, alors qu'une table ronde favorise le dialogue. La présence d'un second recruteur ajoute un public, et les codes culturels orientent la lecture d'un silence ou d'un regard.",
+          "Communiquer, ce n'est donc pas transmettre un message neutre : chacun parle et comprend depuis sa place, dans une situation donnée.",
+        ],
+        src: "CM1",
+      },
+    ],
+  },
+
+  "soc-b": {
+    subject: "soc",
+    format: "single",
+    title: "Influence et communication persuasive",
+    scope: "chapitre 2",
+    questions: [
+      { q: "Dans le modèle tripartite de l'attitude, « j'aime ce cours » correspond à la dimension…", options: ["cognitive", "comportementale", "affective", "normative"], answer: 2, why: "Cognitive : je pense. Affective : je ressens. Comportementale : je fais.", src: "chapitre 2" },
+      { q: "Selon la théorie de la réponse cognitive (Greenwald, 1968), ce qui fait changer d'attitude, c'est surtout…", options: ["le nombre de répétitions du message", "la peur provoquée par le message", "la célébrité de la source", "les pensées que la personne produit face au message"], answer: 3, why: "Pensées favorables : changement. Pensées défavorables : résistance.", src: "chapitre 2" },
+      { q: "Dans le modèle ELM, on emprunte la voie centrale quand on est…", options: ["motivé et capable de traiter le message", "distrait mais curieux", "peu impliqué par le sujet", "convaincu par la source"], answer: 0, why: "Il faut les deux conditions. S'il en manque une, on passe par la voie périphérique.", src: "chapitre 2" },
+      { q: "Lequel est un indice périphérique ?", options: ["la solidité d'un argument", "la longueur du message", "la cohérence du raisonnement", "la précision des preuves"], answer: 1, why: "L'indice périphérique n'est pas dans l'argumentation : source, longueur, couleur du papier, débit de parole.", src: "chapitre 2" },
+      { q: "Chez Petty, Cacioppo et Goldman (1981), quand l'implication est faible, ce qui change l'attitude, c'est…", options: ["la force des arguments", "le besoin de cognition", "la crédibilité de la source", "la peur ressentie"], answer: 2, why: "Implication faible : voie périphérique, la source compte. Implication forte : voie centrale, les arguments comptent.", src: "chapitre 2" },
+      { q: "Dans l'expérience de Baker (1999), les personnes à faible besoin de cognition sont surtout persuadées par…", options: ["les statistiques", "les arguments détaillés", "les questions rhétoriques", "le dessin humoristique"], answer: 3, why: "À l'inverse, les personnes à fort besoin de cognition sont persuadées par les arguments.", src: "chapitre 2" },
+      { q: "Pour Eagly et Chaiken (1993), une attitude est…", options: ["une tendance à évaluer un objet avec plus ou moins de faveur", "un comportement observable", "une norme du groupe", "une émotion passagère"], answer: 0, why: "L'attitude est une évaluation ; le comportement en est seulement une des trois dimensions.", src: "chapitre 2" },
+      { q: "Face à des arguments faibles, une personne motivée et capable…", options: ["change durablement d'attitude", "résiste, et peut renforcer son attitude de départ", "se fie à la célébrité de la source", "ne produit aucune pensée"], answer: 1, why: "Elle traite les arguments par la voie centrale : s'ils sont faibles, ses pensées sont négatives.", src: "chapitre 2" },
+      { q: "Une attitude forte…", options: ["change au moindre message", "dépend de la longueur du message", "prédit mieux les comportements et résiste au temps", "n'est jamais consciente"], answer: 2, why: "Sa force tient à son importance, à sa certitude et à son accessibilité.", src: "chapitre 2" },
+      { q: "Le modèle de l'autovalidation (Briñol et Petty, 2009) ajoute l'idée que…", options: ["la confiance que l'on a dans ses propres pensées compte aussi", "seule la source du message compte", "la peur suffit à convaincre", "les attitudes ne changent jamais"], answer: 0, why: "Il complète l'ELM : il ne suffit pas de produire des pensées, il faut les juger valides.", src: "chapitre 2" },
+      { q: "L'école de Yale (Hovland, Janis et Kelley, 1953) cherche surtout…", options: ["à mesurer le besoin de cognition", "à décrire les émotions collectives", "à expliquer les mécanismes de défense", "à savoir quelles caractéristiques de la communication persuadent"], answer: 3, why: "La source, le message, le canal, la cible : qui dit quoi, à qui, avec quel effet.", src: "chapitre 2" },
+    ],
+    written: [
+      {
+        rule: OPEN_RULE,
+        q: "Pourquoi un même message peut-il convaincre une personne et pas une autre ? Réponds à l'aide du modèle ELM et d'une expérience du cours.",
+        expect: [
+          "Persuasion et attitude sont définies.",
+          "L'ELM est attribué à Petty et Cacioppo (1986), avec ses deux conditions : être motivé et être capable.",
+          "Voie centrale : examen des arguments, changement durable.",
+          "Voie périphérique : indices comme la source ou la longueur du message.",
+          "Une expérience décrite avec ses variables et son résultat : Petty, Cacioppo et Goldman (1981) ou Baker (1999).",
+          "La conclusion répond au « pourquoi ».",
+        ],
+        model: [
+          "La persuasion est un changement des croyances et des attitudes après une exposition à une communication (Petty et Cacioppo, 1986). L'attitude est la tendance à évaluer un objet de façon plus ou moins favorable (Eagly et Chaiken, 1993). Or un même message ne produit pas le même changement chez tous, car il n'est pas traité de la même façon.",
+          "Selon le modèle ELM (Petty et Cacioppo, 1986), une personne motivée et capable emprunte la voie centrale : elle examine les arguments. S'ils sont forts, son attitude change durablement ; s'ils sont faibles, elle résiste. Une personne peu impliquée, ou distraite, emprunte la voie périphérique : elle se fie à des indices extérieurs à l'argumentation, comme la crédibilité de la source ou la longueur du texte.",
+          "Petty, Cacioppo et Goldman (1981) le montrent avec un message sur la sélection à l'université. Ils font varier l'implication (la sélection aurait lieu dès la rentrée ou dans 5 ans), la crédibilité de la source et la force des arguments. Quand l'implication est forte, c'est la qualité des arguments qui compte. Quand elle est faible, c'est la source.",
+          "Un message convainc donc selon la rencontre entre ce qu'il contient et la façon dont la personne le traite. Pour persuader un public peu concerné, une source crédible peut suffire sur le moment, mais un changement durable demande de le rendre motivé et capable d'examiner les arguments.",
+        ],
+        src: "chapitre 2",
+      },
+      {
+        rule: OPEN_RULE,
+        q: "Qu'est-ce qu'une attitude ? Explique pourquoi certaines attitudes changent facilement et d'autres non.",
+        expect: [
+          "La définition d'Eagly et Chaiken (1993) : évaluer un objet avec plus ou moins de faveur.",
+          "Les trois dimensions : cognitive, affective, comportementale, avec un exemple.",
+          "La force de l'attitude : importance, certitude, accessibilité.",
+          "Le lien avec la persuasion : pensées favorables ou défavorables (Greenwald, 1968), voie centrale ou périphérique.",
+          "Une phrase qui répond au « pourquoi ».",
+        ],
+        model: [
+          "Une attitude est une tendance à évaluer un objet avec un certain degré de faveur ou de défaveur (Eagly et Chaiken, 1993). Le modèle tripartite lui donne trois dimensions. À propos du vélo en ville, par exemple : je pense que c'est écologique (cognitive), j'aime rouler (affective), je prends mon vélo pour aller en cours (comportementale).",
+          "Toutes les attitudes n'ont pas la même force. Une attitude est forte quand l'objet compte pour la personne, quand elle est sûre de son avis et quand cet avis lui vient tout de suite à l'esprit. Elle prédit alors mieux les comportements et résiste à la persuasion. Face à un message contraire, la personne produit des pensées défavorables et résiste (Greenwald, 1968) ; si les arguments sont faibles, son attitude peut même se renforcer (Petty et Cacioppo, 1986).",
+          "La façon dont l'attitude s'est formée compte aussi. Un changement obtenu par la voie centrale, après examen d'arguments solides, dure. Un changement dû à un indice périphérique, comme la célébrité de la source, reste fragile. Une attitude change donc facilement quand elle importe peu et repose sur un traitement superficiel.",
+        ],
+        src: "chapitre 2",
+      },
+    ],
+  },
+
+  "soc-c": {
+    subject: "soc",
+    format: "single",
+    title: "Heuristiques, normes et émotions partagées",
+    scope: "CM3 (partie faite le 2/10)",
+    questions: [
+      { q: "« On peut faire confiance aux avis des experts » est un exemple de…", options: ["traitement heuristique", "traitement systématique", "norme de réciprocité", "réponse cognitive défavorable"], answer: 0, why: "Le traitement heuristique applique des règles simples ; le traitement systématique prend en compte toute l'information utile (Chaiken, 1987).", src: "CM3" },
+      { q: "Ce qui distingue surtout le modèle heuristique-systématique de l'ELM, c'est que…", options: ["il ignore la source du message", "les deux traitements peuvent se combiner", "il porte seulement sur les publicités", "il n'y a qu'une voie de traitement"], answer: 1, why: "Le traitement systématique ressemble à la voie centrale, l'heuristique à la voie périphérique, mais ils peuvent agir ensemble.", src: "CM3" },
+      { q: "Qu'ajoutent Chaiken et Maheswaran (1994) à l'expérience de Petty, Cacioppo et Goldman (1981) ?", options: ["Une mesure de la peur", "Des images choquantes", "Un message aux arguments ambigus", "Un groupe sans message"], answer: 2, why: "Ils croisent l'implication, la crédibilité de la source et trois types d'arguments : forts, faibles, ambigus.", src: "CM3" },
+      { q: "Chez Chaiken et Maheswaran (1994), avec une forte implication et des arguments ambigus…", options: ["la source n'a aucun effet", "les participants refusent de répondre", "seule la longueur compte", "la crédibilité de la source oriente le jugement"], answer: 3, why: "On examine le message, et la source aide à interpréter ce qui reste ambigu : les deux traitements se combinent.", src: "CM3" },
+      { q: "La preuve sociale est la tendance à…", options: ["valider son comportement d'après celui des autres", "rendre ce que l'on a reçu", "rester cohérent avec soi-même", "parler de ses émotions"], answer: 0, why: "Pour Cialdini, c'est un raccourci : « si tout le monde fait ça, je fais ça aussi ».", src: "CM3" },
+      { q: "Chez Milgram, Bickman et Berkowitz (1969), quand 15 complices regardent le 6e étage, combien de passants s'arrêtent ?", options: ["45 %", "85 %", "15 %", "60 %"], answer: 1, why: "45 %, c'est le résultat avec un seul complice. 60, c'est la durée en secondes.", src: "CM3" },
+      { q: "Dans l'expérience de Regan (1971), le complice offre d'abord un Coca-Cola, puis…", options: ["demande l'heure", "critique le participant", "propose des billets de tombola", "quitte la salle"], answer: 2, why: "On mesure le nombre de billets achetés selon la faveur et la sympathie du complice.", src: "CM3" },
+      { q: "Que montre Regan (1971) ?", options: ["On n'achète qu'aux personnes sympathiques", "La faveur n'a aucun effet", "La faveur fait baisser les achats", "Après une faveur, on achète plus, même à un complice antipathique"], answer: 3, why: "1,50 billet pour le complice antipathique avec faveur, contre 1,05 pour le sympathique sans faveur.", src: "CM3" },
+      { q: "La norme de réciprocité consiste à…", options: ["retourner aux autres le comportement qu'ils ont eu envers nous", "imiter la majorité", "garder toujours la même opinion", "se fier aux experts"], answer: 0, why: "Imiter la majorité, c'est la preuve sociale.", src: "CM3" },
+      { q: "Les personnes à faible préférence pour la consistance…", options: ["sont les plus prévisibles", "aiment le changement, la spontanéité et la nouveauté", "ne changent jamais d'avis", "refusent toute influence"], answer: 1, why: "Les personnes à forte préférence sont plus stables dans leurs attitudes et leurs comportements.", src: "CM3" },
+      { q: "Le questionnaire de préférence pour la consistance vu en cours est celui de…", options: ["Petty et Cacioppo (1982)", "Regan (1971)", "Channouf et Mangard (1997)", "Eagly et Chaiken (1993)"], answer: 2, why: "Petty et Cacioppo (1982) ont créé l'échelle de besoin de cognition.", src: "CM3" },
+      { q: "Le partage social des émotions (Rimé) désigne…", options: ["le fait de cacher ce que l'on ressent", "une thérapie de groupe", "la contagion d'une maladie", "l'expression d'une expérience émotionnelle auprès des autres"], answer: 3, why: "C'est une conséquence typique de l'expérience émotionnelle, qui permet notamment de chercher du soutien.", src: "CM3, fin de la partie faite" },
+      { q: "Informer ou avertir les autres est un motif de partage des émotions dit…", options: ["prosocial", "intrapersonnel", "sociocognitif", "socioaffectif"], answer: 0, why: "Le motif socioaffectif vise le réconfort, le sociocognitif la clarification ou le conseil (Rimé et al., 2020).", src: "CM3, fin de la partie faite" },
+    ],
+    written: [
+      {
+        rule: OPEN_RULE,
+        q: "Comment le comportement des autres peut-il nous influencer sans qu'ils cherchent à nous convaincre avec des arguments ? Réponds avec les normes vues en cours.",
+        expect: [
+          "La question est cadrée : une influence par les normes, sans argumentation.",
+          "La preuve sociale est définie (Cialdini) et illustrée : Milgram, Bickman et Berkowitz (1969), 45 % puis 85 %.",
+          "La norme de réciprocité est définie et illustrée : Regan (1971).",
+          "La consistance : elle est valorisée, et la préférence varie selon les personnes (Channouf et Mangard, 1997).",
+          "Le lien avec la persuasion : des raccourcis proches du traitement heuristique.",
+          "Une conclusion qui répond à la question.",
+        ],
+        model: [
+          "Nous sommes influencés par des messages, mais aussi par ce que font les autres. Les normes sociales orientent nos conduites sans qu'aucun argument soit donné.",
+          "La première est la preuve sociale : la tendance à valider son comportement d'après celui d'autrui. Milgram, Bickman et Berkowitz (1969) demandent à des complices de fixer le sixième étage d'un immeuble à New York. Avec un seul complice, 45 % des passants s'arrêtent ; avec quinze, ils sont 85 %. Personne ne leur a rien dit. Pour Cialdini, ce raccourci économise du temps et de l'effort.",
+          "La deuxième est la réciprocité : nous nous sentons tenus de rendre ce que nous avons reçu. Chez Regan (1971), un complice offre ou non un Coca-Cola au participant, puis lui propose des billets de tombola. Ceux qui ont reçu la boisson en achètent davantage, même quand le complice est antipathique. Enfin, la consistance est valorisée : une personne cohérente paraît plus stable. Cette préférence varie toutefois d'un individu à l'autre (Channouf et Mangard, 1997).",
+          "Ces normes fonctionnent comme des règles simples, proches du traitement heuristique. Elles nous influencent d'autant plus facilement que nous n'y réfléchissons pas.",
+        ],
+        src: "CM3",
+      },
+      {
+        rule: OPEN_RULE,
+        q: "Compare le modèle ELM et le modèle heuristique-systématique. Qu'apporte le second ?",
+        expect: [
+          "Les auteurs sont cités : Petty et Cacioppo (1986), Chaiken (1987).",
+          "Le point commun : un traitement approfondi et un traitement superficiel du message.",
+          "Les correspondances : voie centrale et systématique, voie périphérique et heuristique.",
+          "L'apport : les deux traitements peuvent se combiner.",
+          "La preuve : Chaiken et Maheswaran (1994), avec les arguments ambigus.",
+          "Un exemple de règle heuristique.",
+        ],
+        model: [
+          "Les deux modèles expliquent comment une personne traite un message persuasif. Dans l'ELM (Petty et Cacioppo, 1986), elle emprunte la voie centrale si elle est motivée et capable : elle examine les arguments. Sinon, elle passe par la voie périphérique et se fie à des indices comme la source. Le modèle de Chaiken (1987) distingue de la même façon un traitement systématique, qui prend en compte toute l'information utile, et un traitement heuristique, qui applique des règles simples, par exemple « on peut faire confiance aux experts ».",
+          "Son apport est de montrer que ces deux traitements peuvent se combiner. Chaiken et Maheswaran (1994) reprennent l'expérience de Petty, Cacioppo et Goldman (1981) en ajoutant des arguments ambigus. Quand l'implication est forte et que les arguments sont clairement forts ou faibles, ce sont eux qui décident. Quand ils sont ambigus, les participants les examinent, mais s'appuient aussi sur la crédibilité de la source pour les interpréter.",
+          "Le second modèle paraît donc plus réaliste : une personne attentive ne cesse pas pour autant de regarder qui lui parle.",
+        ],
+        src: "chapitre 2 et CM3",
+      },
+    ],
+  },
+
+  "ppo-a": {
+    subject: "ppo",
+    format: "written",
+    title: "Mini-cas : analyser une demande",
+    scope: "CM1 + TD1",
+    time: "20 min",
+    questions: [{
+      rule: CASE_RULE,
+      context: ["Une mairie te contacte. Les habitants d'un quartier trient peu leurs déchets malgré une campagne d'affichage. L'élu te demande « une affiche plus convaincante » et pense que « les gens s'en fichent »."],
+      q: CASE_QUESTION,
+      expect: [
+        "La demande est analysée : qui demande, pourquoi, est-ce le vrai problème ?",
+        "« Les gens s'en fichent » est repéré comme une attribution interne, qui oublie la situation (bacs, consignes, place).",
+        "Une ou deux notions éclairent le cas : représentations sociales, identité sociale, comparaison sociale.",
+        "Un diagnostic précède l'action : entretiens, observation, questionnaire.",
+        "Le biais de désirabilité sociale est cité : on déclare trier plus qu'on ne le fait.",
+        "L'effet de l'intervention est évalué (recherche-action de Lewin).",
+      ],
+      model: [
+        "L'élu demande une affiche, mais cette demande contient déjà une explication : les habitants manqueraient de volonté. C'est une attribution interne. Avant d'y répondre, je chercherais à savoir si le problème vient des personnes ou de la situation : les bacs sont-ils proches, les consignes comprises, les logements adaptés ? Je me demanderais aussi ce que l'élu attend de moi, et si les habitants ont été consultés.",
+        "Je proposerais donc un diagnostic psychosocial. J'observerais les points de tri, puis je mènerais des entretiens avec des habitants et des agents, pour comprendre leurs représentations du tri. Un questionnaire anonyme pourrait suivre. Comme trier est bien vu, beaucoup risquent de déclarer un comportement qu'ils n'ont pas : je comparerais donc leurs réponses avec les quantités réellement triées.",
+        "L'action dépendrait des résultats. Elle pourrait changer l'emplacement des bacs ou s'appuyer sur un groupe d'habitants, et pas seulement sur une affiche. Dans l'esprit de la recherche-action de Lewin, je mesurerais ensuite les effets pour ajuster l'intervention, en informant les participants et en respectant leur anonymat.",
+      ],
+      src: "CM1",
+    }],
+  },
+
+  "ppo-b": {
+    subject: "ppo",
+    format: "written",
+    title: "Mini-cas : observer, rester à sa place",
+    scope: "CM2 + TD2",
+    time: "20 min",
+    questions: [{
+      rule: CASE_RULE,
+      context: ["Tu es en stage dans un service d'accueil d'urgence. L'équipe appelle certaines personnes « les habitués » et les fait souvent attendre plus longtemps. Débordée, ta tutrice te propose de mener seul·e un premier entretien avec l'une d'elles."],
+      q: CASE_QUESTION,
+      expect: [
+        "Le mot « habitués » est interrogé : ce qu'il dit des normes de l'équipe, sans la juger.",
+        "La réflexivité : d'où je parle, mes a priori, l'effet de ma présence.",
+        "La place de stagiaire : revenir à ce qui a été convenu, ne pas mener seul·e un entretien pour lequel on n'est pas formé·e, demander une supervision.",
+        "L'observation est décrite : participante, avec un carnet de terrain et trois types de notes.",
+        "Les quatre niveaux de Doise (1982) organisent l'analyse.",
+        "La personne accueillie est informée et libre d'accepter ma présence.",
+      ],
+      model: [
+        "Deux questions se posent. La première concerne le terrain : que produit le mot « habitués » ? Il classe des personnes avant de les écouter et peut justifier une attente plus longue. La seconde concerne ma place : puis-je mener seul·e un entretien ?",
+        "Sur ce second point, je reviendrais à ce qui a été fixé au début du stage. Mon rôle est d'apprendre, avec une supervision. Je proposerais donc à ma tutrice d'assister à l'entretien, ou de le préparer et de le reprendre avec elle, après avoir expliqué qui je suis à la personne et recueilli son accord.",
+        "Pour comprendre la situation, je ferais une observation participante. Dans mon carnet de terrain, je séparerais ce que je vois et entends, ce que je ressens et ce que je dois vérifier. J'analyserais ensuite à plusieurs niveaux, avec Doise : la façon dont chacun perçoit l'autre, les échanges à l'accueil, l'écart de statut entre soignants et personnes accueillies, et les normes sur le « bon » usage des urgences.",
+        "Je présenterais ces observations comme des hypothèses, sans accuser l'équipe, dont les conditions de travail font aussi partie du problème.",
+      ],
+      src: "CM2",
+    }],
+  },
+
+  "ppo-c": {
+    subject: "ppo",
+    format: "written",
+    title: "Mini-cas : un écrit qu'on te demande",
+    scope: "CM3 + TD3",
+    time: "20 min",
+    questions: [{
+      rule: CASE_RULE,
+      context: ["Tu es psychologue dans un centre social. Une mère que tu suis depuis trois mois se sépare. Elle te demande une attestation pour le juge, qui dirait que « le père est manipulateur et dangereux pour les enfants ». Tu n'as jamais rencontré le père ni les enfants."],
+      q: CASE_QUESTION,
+      expect: [
+        "L'article 13 : on n'évalue que les personnes qu'on a soi-même rencontrées. Un avis prudent reste possible, sans valeur d'évaluation.",
+        "Les articles 15 et 18 : des conclusions prudentes, un écrit daté, signé, avec un destinataire et un objet.",
+        "Le principe 3 : anticiper l'usage que des tiers feront de l'écrit.",
+        "L'article 17 et la loi : si les enfants semblent en danger, évaluer la conduite à tenir, sans attendre le juge.",
+        "La demande est entendue : ce qu'elle dit de l'inquiétude de cette mère, sans la disqualifier.",
+        "Une démarche concrète : explorer, prendre conseil, expliquer ce que l'on peut écrire ou non.",
+        "Un plus : l'avis 22-32 de la CNCDP vu en TD3, sur une attestation écrite pendant un divorce.",
+      ],
+      model: [
+        "Cette mère me demande de confirmer par écrit ce qu'elle vit. Sa demande mérite d'être entendue, mais je ne peux pas y répondre telle quelle. L'article 13 du Code de déontologie (2021) réserve l'évaluation aux personnes que le psychologue a lui-même rencontrées. Je ne peux donc pas qualifier le père, ni affirmer un danger que je n'ai pas évalué. Le principe 3 me demande aussi de penser à l'usage que le juge et les avocats feraient de cet écrit.",
+        "Je commencerais par explorer avec elle ce qui l'inquiète : des faits, des paroles des enfants, une peur. Si ces éléments faisaient craindre un danger pour eux, l'article 17 m'imposerait d'évaluer avec discernement la conduite à tenir, dans le respect du secret et des règles de signalement. Je prendrais conseil auprès de collègues expérimentés.",
+        "Je lui expliquerais ensuite ce que je peux écrire : les dates de nos rencontres et, avec son accord, ce que j'ai observé de son propre état, en citant ses paroles comme les siennes. Le document serait daté, signé, avec un objet et un destinataire (article 18). Je pourrais enfin l'orienter vers un avocat ou une association, car l'évaluation de la situation familiale relève d'une expertise demandée par le juge.",
+      ],
+      src: "CM3 · Code de déontologie (2021)",
+    }],
+  },
+
+  "ppo-d": {
+    subject: "ppo",
+    format: "written",
+    title: "Mini-cas : une enquête dans les règles",
+    scope: "les articles clés du Code",
+    time: "20 min",
+    questions: [{
+      rule: CASE_RULE,
+      context: ["Une université te demande une enquête sur la consommation d'alcool des étudiants de première année. Pour aller vite, elle propose de faire remplir le questionnaire en amphi, avec le numéro d'étudiant, et d'en faire une condition pour valider un module."],
+      q: CASE_QUESTION,
+      expect: [
+        "Le consentement : libre, éclairé, explicite et écrit (article 46). Une participation obligatoire ne l'est pas.",
+        "Le droit d'arrêter ou de refuser sans conséquence, et une information claire (article 48).",
+        "La confidentialité des données (article 51) : pas de numéro d'étudiant.",
+        "Le biais de désirabilité sociale, plus fort si l'on est identifiable.",
+        "Le but de la demande est interrogé : prévenir, contrôler, sanctionner ?",
+        "Une démarche valide : s'appuyer sur la littérature (article 47), croiser les méthodes, restituer des résultats collectifs.",
+      ],
+      model: [
+        "L'université veut des résultats rapides, mais sa méthode pose un problème éthique et un problème scientifique. Sur le plan éthique, l'article 46 du Code de déontologie demande un consentement éclairé, explicite et écrit. Si l'enquête conditionne la validation d'un module, les étudiants ne sont plus libres de refuser, alors que l'article 48 garantit cette liberté sans conséquence. Le numéro d'étudiant permettrait de les identifier, ce qui contredit la confidentialité due aux participants (article 51).",
+        "Sur le plan scientifique, la méthode fausserait les réponses. L'alcool est un sujet sensible : un étudiant identifiable répondra ce qui lui semble acceptable. C'est la désirabilité sociale.",
+        "Je demanderais d'abord à l'université ce qu'elle compte faire des résultats, car prévenir et contrôler ne conduisent pas à la même enquête. Je proposerais ensuite un questionnaire anonyme et facultatif, construit à partir de la littérature et de quelques entretiens, avec une information claire et les coordonnées d'un service d'aide. Je soumettrais le projet à un comité d'éthique, et je restituerais des résultats collectifs, aux étudiants comme à l'université.",
+      ],
+      src: "CM3 · Code de déontologie (2021)",
+    }],
+  },
+
+  "ppo-a-quiz": {
+    subject: "ppo",
+    format: "single",
+    memo: true,
+    title: "Quiz : la psychologie sociale appliquée",
+    scope: "CM1 + TD1, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "« Il est en retard parce qu'il est paresseux » est une attribution…", options: ["interne", "externe", "sociale", "collective"], answer: 0, why: "Elle explique le comportement par la personne. « À cause des bouchons » serait externe.", src: "CM1" },
+      { q: "Répondre ce qui paraît acceptable plutôt que ce que l'on pense, c'est…", options: ["l'identité sociale", "la désirabilité sociale", "la comparaison sociale", "une attribution causale"], answer: 1, why: "C'est un biais à prévoir dans un questionnaire ou un entretien.", src: "CM1" },
+      { q: "Les représentations sociales sont…", options: ["des photos de groupes", "des statuts professionnels", "des idées et des croyances partagées par un groupe", "des tests de personnalité"], answer: 2, why: "Elles orientent la façon dont le groupe comprend la réalité.", src: "CM1" },
+      { q: "La recherche-action est liée à…", options: ["Moscovici", "Doise", "Bourdieu", "Kurt Lewin"], answer: 3, why: "C'est un aller-retour entre science et terrain : comprendre, intervenir, observer les effets.", src: "CM1" },
+      { q: "Que fait le psychologue avant d'intervenir ?", options: ["Il analyse la demande", "Il rédige le rapport final", "Il forme l'équipe", "Il applique la solution demandée"], answer: 0, why: "Qui demande, pourquoi, qu'attend-on vraiment, est-ce le vrai problème ?", src: "CM1" },
+      { q: "Un diagnostic psychosocial porte sur…", options: ["une maladie", "une situation, pas seulement une personne", "le budget d'une organisation", "le quotient intellectuel"], answer: 1, why: "On recueille des informations par entretiens, questionnaires, observation et données.", src: "CM1" },
+      { q: "RPS signifie…", options: ["relations publiques et sociales", "recherche en psychologie sociale", "risques psychosociaux", "règles professionnelles du secteur"], answer: 2, why: "QVCT : qualité de vie et des conditions de travail.", src: "CM1" },
+      { q: "Après une intervention, il faut toujours…", options: ["passer à une autre demande", "garder les résultats pour soi", "désigner un responsable", "évaluer ses effets"], answer: 3, why: "Agir ne suffit pas : on vérifie les connaissances, le ressenti et les pratiques.", src: "CM1" },
+    ],
+  },
+
+  "ppo-b-quiz": {
+    subject: "ppo",
+    format: "single",
+    memo: true,
+    title: "Quiz : préparer et observer son stage",
+    scope: "CM2 + TD2, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "La réflexivité consiste à…", options: ["analyser de façon critique sa propre position", "répondre le plus vite possible", "recopier les documents de l'institution", "rester parfaitement neutre"], answer: 0, why: "D'où je parle, avec quels a priori, quel effet a ma présence (Bourdieu, 1992) ?", src: "CM2" },
+      { q: "Contractualiser son stage, c'est surtout…", options: ["négocier un salaire", "rendre explicite l'implicite", "choisir son sujet de mémoire", "signer une charte anti-plagiat"], answer: 1, why: "Ce que je pourrai faire, mon autonomie, ma place dans l'équipe, ma supervision.", src: "CM2" },
+      { q: "Les trois types de notes du carnet de terrain sont…", options: ["longues, courtes, moyennes", "orales, écrites, filmées", "descriptives, réflexions personnelles, prospectives", "publiques, privées, secrètes"], answer: 2, why: "Les notes prospectives portent sur ce qu'il reste à vérifier.", src: "CM2" },
+      { q: "Le regard psychosocial de Moscovici (1984) relie…", options: ["un émetteur, un canal, un récepteur", "un stimulus et une réponse", "le ça, le moi et le surmoi", "un sujet, autrui et un objet"], answer: 3, why: "On étudie toujours une relation, jamais l'individu seul.", src: "CM2" },
+      { q: "Chez Doise (1982), le niveau positionnel concerne…", options: ["les statuts occupés par les personnes", "les processus internes de chacun", "les croyances de la société", "la place des meubles"], answer: 0, why: "Les quatre niveaux : intra-individuel, interindividuel, positionnel, idéologique.", src: "CM2" },
+      { q: "Dans l'observation participante, la neutralité est…", options: ["obligatoire", "un « mythe »", "garantie par le carnet", "assurée par l'anonymat"], answer: 1, why: "Comprendre passe par l'engagement. On analyse donc aussi ses impressions.", src: "CM2" },
+      { q: "Face au discours de l'équipe (« des familles intrusives »), il faut…", options: ["le reprendre tel quel", "le dénoncer publiquement", "l'interroger", "l'ignorer"], answer: 2, why: "Ce discours dit quelque chose des normes et de la place de chacun.", src: "CM2" },
+      { q: "Dans le rapport de stage, on va…", options: ["de la théorie vers l'expérience", "du plan vers le titre", "du général vers l'anecdote", "de l'expérience vers la théorie"], answer: 3, why: "On part d'une situation, on la problématise, puis on l'éclaire. Le rapport est noté au S6.", src: "CM2" },
+    ],
+  },
+
+  "ppo-c-quiz": {
+    subject: "ppo",
+    format: "single",
+    memo: true,
+    title: "Quiz : le Code de déontologie",
+    scope: "CM3 + TD3, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "Le Code de déontologie de référence date de…", options: ["1996, actualisé en 2012 et en 2021", "1961, jamais modifié", "1985, avec la loi sur le titre", "2021, pour la première fois"], answer: 0, why: "Celui de 1961 était un code court de la SFP.", src: "CM3" },
+      { q: "Le Code a-t-il une valeur légale ?", options: ["Oui, depuis 1996", "Non, il n'est pas réglementé", "Oui, mais à l'hôpital seulement", "Seulement pour les étudiants"], answer: 1, why: "Son statut reste en débat. Le titre de psychologue, lui, est protégé par la loi.", src: "CM3" },
+      { q: "Que dit l'article 13 ?", options: ["Les honoraires sont libres", "Le psychologue date ses écrits", "On n'évalue que des personnes qu'on a soi-même rencontrées", "La recherche est confidentielle"], answer: 2, why: "Il permet un avis prudent dans certains cas, qui n'a pas valeur d'évaluation.", src: "Code de 2021" },
+      { q: "Quel article aide à décider quand l'intégrité d'une personne est menacée ?", options: ["L'article 2", "L'article 20", "L'article 35", "L'article 17"], answer: 3, why: "Évaluer avec discernement, dans le respect du secret et de la loi, et prendre conseil.", src: "CM3" },
+      { q: "L'article 226-14 du code pénal permet…", options: ["de lever le secret pour signaler certains sévices", "de publier un cas sans accord", "de refuser un patient", "d'exercer sans titre"], answer: 0, why: "L'article 226-13, lui, punit la révélation d'un secret.", src: "CM3" },
+      { q: "La CNCDP…", options: ["juge et sanctionne les psychologues", "rend des avis consultatifs", "délivre le titre de psychologue", "note les rapports de stage"], answer: 1, why: "Ses avis éclairent les pratiques ; ce ne sont ni des arbitrages ni des jugements.", src: "TD3" },
+      { q: "Le principe 2 concerne…", options: ["la compétence", "l'intégrité et la probité", "la vie privée, le secret et la confidentialité", "la rigueur du cadre"], answer: 2, why: "Intégrité et probité : principe 3. Compétence : principe 4. Rigueur : principe 6.", src: "CM3" },
+      { q: "Quelle est la différence entre éthique et déontologie ?", options: ["Aucune, les deux mots ont exactement le même sens", "L'éthique est écrite dans la loi, la déontologie est facultative", "La déontologie concerne la recherche, l'éthique concerne le soin", "L'éthique pose des valeurs, la déontologie en tire des règles pour une profession"], answer: 3, why: "Bourguignon (2005).", src: "CM3" },
+    ],
+  },
+
+  "ppo-d-quiz": {
+    subject: "ppo",
+    format: "single",
+    memo: true,
+    title: "Quiz : les articles clés du Code",
+    scope: "2e tour du Code, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "Le secret professionnel (article 7) couvre…", options: ["tout ce que le psychologue apprend, voit, entend ou comprend", "seulement ce qui est écrit dans le dossier", "seulement ce que le patient demande de taire", "seulement les situations qui concernent un mineur"], answer: 0, why: "Ce qu'on lui confie, et aussi ce qu'il comprend par lui-même.", src: "Code de 2021" },
+      { q: "L'article 9 porte sur…", options: ["les honoraires", "le consentement libre et éclairé", "la publicité", "les archives"], answer: 1, why: "Les objectifs, les modalités et les limites de l'intervention sont expliqués clairement.", src: "Code de 2021" },
+      { q: "Entre professionnels (article 8), on partage…", options: ["tout le dossier, pour gagner du temps", "rien, dans aucun cas", "seulement les informations strictement nécessaires", "toutes les informations que demande la hiérarchie"], answer: 2, why: "Et on s'efforce d'en informer la personne au préalable.", src: "Code de 2021" },
+      { q: "Selon l'article 20, la pratique du psychologue…", options: ["se réduit à ses techniques", "dépend de l'employeur", "suit toujours le même protocole", "demande une réflexion critique sur ses choix"], answer: 3, why: "Elle demande une mise en perspective théorique et éthique.", src: "Code de 2021" },
+      { q: "En recherche (article 46), le consentement doit être…", options: ["éclairé, explicite et écrit", "oral et rapide", "donné par l'employeur", "supposé si la personne vient"], answer: 0, why: "La personne peut aussi arrêter à tout moment, sans conséquence (article 48).", src: "Code de 2021" },
+      { q: "Un écrit de psychologue (article 18) comporte notamment…", options: ["l'avis du médecin, le diagnostic et le traitement", "la date, la signature, le destinataire et l'objet", "le dossier complet du patient et son adresse", "le nom et l'avis des collègues consultés"], answer: 1, why: "Seul son auteur peut le signer, le modifier ou l'annuler.", src: "Code de 2021" },
+      { q: "Pour un stagiaire, qui veille au respect du secret et du consentement (article 41) ?", options: ["Personne, il n'est pas concerné", "Le patient", "Ceux qui encadrent le stage", "La CNCDP"], answer: 2, why: "Le Code engage aussi les étudiants, notamment pendant leurs stages.", src: "Code de 2021" },
+      { q: "Le principe 5 défend…", options: ["la gratuité des soins", "l'obéissance à la direction", "le secret des tests", "la responsabilité et l'autonomie professionnelle"], answer: 3, why: "Le psychologue choisit ses méthodes et répond de ses avis, y compris face à un donneur d'ordre.", src: "Code de 2021" },
+    ],
+  },
+
   "neu-a": {
     subject: "neu",
     format: "multi",
@@ -1129,6 +1748,7 @@ export const QUIZZES = {
       { q: "Le score Z s'utilise quelle que soit la forme de la distribution.", answer: false, why: "Il suppose une distribution normale. Ce sont les rangs percentiles qui marchent avec toutes les distributions.", src: "CM2" },
       { q: "Dans une distribution normale, un QI de 85 correspond environ au rang percentile 16.", answer: true, why: "13,59 + 2,14 + 0,13 ≈ 16 % de la population a un score inférieur.", src: "CM2" },
     ],
+    written: [MEP_WRITTEN.scales],
   },
 
   "mep-c": {
@@ -1148,6 +1768,7 @@ export const QUIZZES = {
       { q: "L'alpha de Cronbach se calcule sur une seule passation et porte sur la spécificité des items.", answer: true, why: "C'est un coefficient de cohérence interne générale, le plus rapporté dans les manuels.", src: "CM3" },
       { q: "L'intervalle de confiance à 95 % correspond au score observé ± 1,65 erreur-type de mesure.", answer: false, why: "± 1,65 donne 90 % ; 95 %, c'est ± 1,96.", src: "CM3" },
     ],
+    written: [MEP_WRITTEN.reliability],
   },
 
   "mep-d": {
@@ -1167,6 +1788,7 @@ export const QUIZZES = {
       { q: "Dans la procédure de MacKenzie et al. (2011), l'établissement des normes est la dernière étape.", answer: true, why: "Conceptualisation, développement de la mesure, spécification du modèle, évaluation et amélioration, validation, normes.", src: "partie 2 (N. Prudhomme)" },
       { q: "Sans étalonnage, le score à une échelle peut quand même servir à interpréter le cas d'une personne en clinique.", answer: false, why: "Sans normes, un score ne s'interprète que par rapport à l'échantillon de recherche : c'est un outil de recherche (exemple de l'échelle ATC).", src: "partie 2 (N. Prudhomme)" },
     ],
+    written: [MEP_WRITTEN.validity],
   },
 
   "mep-redac": {
@@ -1174,62 +1796,82 @@ export const QUIZZES = {
     format: "written",
     title: "La question rédigée",
     scope: "étalonnages, fidélité ou validité",
+    questions: Object.values(MEP_WRITTEN),
+  },
+
+  "ang-a": {
+    subject: "ang",
+    format: "english",
+    title: "Peer review, CBT, QALMRI",
+    scope: "CM1 + CM2",
     questions: [
-      {
-        q: "Qu'est-ce qu'un étalonnage, et à quoi sert-il ? Présente deux méthodes d'étalonnage : leur principe, la forme de distribution à laquelle elles conviennent, comment le psychologue lit le résultat. Donne un exemple pour chacune.",
-        expect: [
-          "Définition : situer une personne par rapport à un échantillon de référence de personnes comparables (âge…) placées dans une situation comparable (standardisation).",
-          "Pourquoi : une note brute isolée ne s'interprète pas (il faut la moyenne et l'écart-type du groupe).",
-          "Méthode 1 décrite : principe, distribution adaptée (ex. rangs percentiles : rang ramené de 0 à 100, toute distribution).",
-          "Méthode 2 décrite : principe, distribution adaptée (ex. scores Z : (score − moyenne) / écart-type, distribution normale ; ou étalonnage normalisé, classes d'effectifs décroissants ; ou quantilage, classes d'effectif égal, distribution rectangulaire).",
-          "Lecture par le psychologue : ce que veut dire la position (% de l'échantillon en dessous et au-dessus).",
-          "Un exemple chiffré par méthode (ex. QI 85 = z de −1, environ 16 % en dessous).",
-          "Phrases rédigées, pas une liste de mots-clés.",
-        ],
-        model: [
-          "Une note brute ne dit presque rien à elle seule. Savoir qu'une personne a réussi 24 items ne permet pas de dire si c'est peu ou beaucoup : il faut la comparer à d'autres. L'étalonnage sert à cela. Il situe le résultat d'une personne par rapport à ceux d'un échantillon de référence, composé de personnes comparables, par exemple du même âge, et placées dans la même situation standardisée.",
-          "Une première méthode est celle des rangs percentiles. On classe les scores de l'échantillon et l'on ramène le rang de chacun à une échelle de 0 à 100. Cette méthode repose sur l'ordre des personnes : elle convient donc à toutes les formes de distribution. Si une personne obtient un rang percentile de 40, le psychologue en conclut qu'environ 40 % de l'échantillon a un score inférieur au sien, et 60 % un score supérieur.",
-          "Une seconde méthode est celle des scores z. On soustrait la moyenne de l'échantillon au score de la personne, puis on divise par l'écart-type. Le résultat indique à combien d'écarts-types de la moyenne elle se trouve. Cette méthode ne convient que si la distribution est normale : on peut alors traduire le score en pourcentage de personnes. Par exemple, un QI de 85, avec une moyenne de 100 et un écart-type de 15, correspond à un score z de −1 : environ 16 % des personnes ont un score inférieur.",
-          "Dans les deux cas, le résultat est relatif. Il dépend de la qualité de l'échantillon de référence, qui doit être représentatif de la population à laquelle la personne appartient.",
-        ],
-        src: "CM2",
-      },
-      {
-        q: "Définis la fidélité d'un test. Présente deux méthodes pour l'estimer : la procédure, le coefficient obtenu, et la source d'erreur qu'il permet d'appréhender. Illustre par un exemple.",
-        expect: [
-          "Définition : capacité à mesurer avec peu d'erreur de mesure ; X = V + e (théorie classique des scores) ; prérequis de la validité.",
-          "Méthode 1 : procédure (ex. test-retest : même test, deux passations espacées, même groupe), indice (corrélation, coefficient de constance), erreur visée (fluctuations temporelles).",
-          "Méthode 2 : procédure (ex. bissection ou alpha de Cronbach : une seule passation), indice (cohérence interne partielle ou générale), erreur visée (spécificité des items).",
-          "Une précision qui montre la compréhension : l'ordre des sujets compte plus que les scores identiques, ou la corrélation pair-impair sous-estime la fidélité (Spearman-Brown).",
-          "Un exemple (réel ou fictif), éventuellement l'usage pratique : erreur-type et intervalle de confiance (± 1,65 pour 90 %, ± 1,96 pour 95 %).",
-          "Phrases rédigées, pas une liste de mots-clés.",
-        ],
-        model: [
-          "La fidélité d'un test est sa capacité à mesurer avec peu d'erreur. Dans la théorie classique des scores, le score observé X est la somme du score vrai V et d'une erreur e. Plus la part d'erreur est faible, plus le test est fidèle. C'est une condition nécessaire de la validité : un test trop imprécis ne peut pas bien mesurer ce qu'il vise.",
-          "La méthode du test-retest consiste à faire passer le même test deux fois au même groupe, avec un intervalle de temps. On calcule ensuite la corrélation entre les deux séries de scores, appelée coefficient de constance. L'erreur visée est liée aux fluctuations dans le temps, comme la fatigue ou l'humeur. Par exemple, si l'on évalue l'anxiété de 100 étudiants à trois semaines d'intervalle, une corrélation élevée montre que les étudiants gardent à peu près le même ordre. Ils n'ont pas besoin d'obtenir exactement les mêmes scores.",
-          "L'alpha de Cronbach ne demande qu'une seule passation. Il estime la cohérence interne, c'est-à-dire le degré auquel les items varient ensemble. L'erreur visée est cette fois liée à la spécificité des items. Dans un questionnaire d'anxiété, si un item sur le goût du sport ne varie pas avec les autres, il fait baisser l'alpha.",
-          "Ces deux méthodes ne répondent donc pas à la même question : l'une porte sur la stabilité dans le temps, l'autre sur l'homogénéité des items. Un test peut être bon sur un point et moins bon sur l'autre. Dans la pratique, la fidélité permet de calculer un intervalle de confiance autour du score d'une personne, au lieu de le prendre pour une valeur exacte.",
-        ],
-        src: "CM3",
-      },
-      {
-        q: "Définis la validité d'un test et explique pourquoi on parle de processus de validation. Choisis deux formes de validité : la question à laquelle chacune répond, la procédure (qui est sollicité, quelles données, quand, quelle analyse) et un exemple.",
-        expect: [
-          "Définition : le test mesure bien ce qu'il est censé mesurer (ce que le psychologue a l'intention de mesurer) ; elle suppose fidélité et sensibilité.",
-          "Processus : aller-retour entre théorie et données, jamais définitivement acquis (les modèles évoluent, ex. les versions de la WAIS).",
-          "Forme 1 : la question (ex. contenu : les items couvrent-ils le concept de façon représentative et exhaustive ?), la procédure (des experts jugent les items).",
-          "Forme 2 : la question (ex. prédictive : le test permet-il un pronostic ?), la procédure (corrélation avec un critère mesuré plus tard chez les mêmes personnes).",
-          "Un exemple pour chaque forme (ex. la confiance en soi de Stankov, 2012 : corrélation de 0,55 avec les résultats en mathématiques trois mois plus tard).",
-          "Phrases rédigées, pas une liste de mots-clés.",
-        ],
-        model: [
-          "Un test est valide s'il mesure bien ce que le psychologue a l'intention de mesurer. La validité suppose que le test soit déjà sensible et fidèle, mais cela ne suffit pas : on peut mesurer avec précision autre chose que ce que l'on croit. On parle de processus de validation parce que la validité n'est jamais acquise une fois pour toutes. Les preuves s'accumulent dans un aller-retour entre la théorie et les données, et les modèles évoluent, comme le montrent les versions successives de la WAIS.",
-          "La validité de contenu répond à la question : les items couvrent-ils le concept de façon représentative et exhaustive ? On sollicite des experts du domaine pendant la construction du test. Ils jugent chaque item, et l'on analyse leur accord pour garder, modifier ou retirer des items. Par exemple, pour une échelle de stress au travail, des experts pourraient remarquer qu'aucun item ne porte sur les relations avec les collègues.",
-          "La validité prédictive répond à une autre question : le test permet-il de faire un pronostic ? On fait passer le test à un groupe, puis on recueille plus tard, chez les mêmes personnes, un critère extérieur au test. On calcule la corrélation entre les deux. Stankov (2012) a par exemple trouvé une corrélation de 0,55 entre la confiance en soi et les résultats en mathématiques obtenus trois mois plus tard.",
-          "Ces deux formes se complètent. La première s'appuie sur un jugement, la seconde sur des données recueillies dans le temps. Aucune ne suffit à elle seule à établir la validité d'un test.",
-        ],
-        src: "CM4",
-      },
+      { group: "Questions on classes", q: "In the mnemonic IMRAD, the “D” stands for…", options: ["Discussion", "Data", "Design", "Definition"], answer: 0, why: "Introduction, Method, Results, And Discussion.", src: "CM1" },
+      { group: "Questions on classes", q: "An efficient title for a research paper…", options: ["asks a joke question", "is concise and presents the main variables", "gives the full results", "never mentions the participants"], answer: 1, why: "It is descriptive, and can even name the participants or the method.", src: "CM1" },
+      { group: "Questions on classes", q: "The independent variable is the one that is…", options: ["measured", "ignored", "manipulated", "published"], answer: 2, why: "The independent variable is manipulated; the dependent variable is measured.", src: "CM1" },
+      { group: "Grammar & vocabulary", q: "“The reviewers found the methodology sound.” They think it is…", options: ["noisy", "too long", "unusual", "solid"], answer: 3, why: "Sound (adjective) = solide.", src: "CM1" },
+      { group: "Grammar & vocabulary", q: "“She sent the first draft to her supervisor.” A draft is…", options: ["un brouillon", "un courant d'air", "une version finale", "un résumé"], answer: 0, why: "A draft = un brouillon, a first version.", src: "CM1" },
+      { group: "Questions on classes", q: "The core principle of CBT is that…", options: ["dreams reveal hidden conflicts", "thoughts, feelings and behaviours influence one another", "only medication changes behaviour", "emotions cannot change"], answer: 1, why: "Changing one can influence the others.", src: "CM2" },
+      { group: "Questions on classes", q: "A patient thinks “I failed once, so I will always fail.” In CBT, the therapist would help him or her to…", options: ["ignore the thought", "explore early childhood only", "question this thinking pattern and find a more realistic one", "avoid every exam"], answer: 2, why: "CBT identifies and modifies maladaptive thoughts.", src: "CM2" },
+      { group: "Questions on classes", q: "In QALMRI, an “if… then…” statement expresses the…", options: ["Question", "Method", "Results", "Logic"], answer: 3, why: "Logic: if the hypothesis is correct, then we predict a specific change.", src: "CM2" },
+      { group: "Questions on classes", q: "In QALMRI, the broad question is…", options: ["too general to be answered by a single experiment", "the title of the article", "the same as the hypothesis", "always answered in the abstract"], answer: 0, why: "The specific question is the one the study can answer.", src: "CM2" },
+      { group: "Grammar & vocabulary", q: "“OCD” means…", options: ["trouble du spectre de l'autisme", "trouble obsessionnel compulsif", "état de stress post-traumatique", "trouble de l'attention"], answer: 1, why: "Obsessive-compulsive disorder. PTSD = posttraumatic stress disorder.", src: "CM2" },
+    ],
+  },
+
+  "ang-b": {
+    subject: "ang",
+    format: "english",
+    title: "The Monster Study, the passive voice",
+    scope: "CM3 + CM4",
+    questions: [
+      { group: "Questions on classes", q: "Wendell Johnson believed that stuttering was mainly…", options: ["learned", "genetic", "caused by an injury", "impossible to study"], answer: 0, why: "Nurture, not nature: that was his hunch.", src: "CM3" },
+      { group: "Questions on classes", q: "Johnson was interested in stuttering because…", options: ["his patients asked him to", "he stuttered himself when he was growing up", "he ran an orphanage", "King George VI wrote to him"], answer: 1, why: "His speech impediment encouraged him to become a speech pathologist.", src: "CM3" },
+      { group: "Questions on classes", q: "Among the six fluent children who were told that they stuttered…", options: ["all became stutterers", "all improved", "the ratings went up for two, down for two and stayed the same for two", "none was rated"], answer: 2, why: "That is why the results did not prove Johnson's theory.", src: "CM3" },
+      { group: "Questions on classes", q: "After the study, some fluent children who had received negative therapy…", options: ["became speech therapists", "left the country", "asked to continue", "became self-conscious or refused to speak"], answer: 3, why: "They behaved like stutterers even though they spoke fine.", src: "CM4" },
+      { group: "Grammar & vocabulary", q: "“I had a hunch that he was right.” A hunch is…", options: ["une intuition", "une preuve", "une bosse", "un doute"], answer: 0, why: "A hunch = une intuition.", src: "CM3" },
+      { group: "Grammar & vocabulary", q: "“His self-confidence plummeted.” This means that it…", options: ["grew slowly", "fell sharply", "stayed stable", "came back"], answer: 1, why: "To plummet = chuter, s'effondrer.", src: "CM3" },
+      { group: "Grammar & vocabulary", q: "Choose the passive form of “They are testing a new therapy.”", options: ["A new therapy is tested by it.", "A new therapy has tested.", "A new therapy is being tested.", "A new therapy was being test."], answer: 2, why: "Present continuous passive: is / are being + past participle.", src: "CM4" },
+      { group: "Grammar & vocabulary", q: "Choose the passive form of “Nobody has explained the results.”", options: ["The results have explained nobody.", "The results were not explain.", "The results are not explaining.", "The results have not been explained."], answer: 3, why: "Present perfect passive: have / has been + past participle.", src: "CM4" },
+      { group: "Questions on classes", q: "In APA style, the passive voice is most useful when…", options: ["the focus is on what was done, as in an experimental setup", "the author wants longer sentences", "the sentence is about the author's opinion", "the active voice is forbidden"], answer: 0, why: "Both voices are permitted; the active voice is preferred when the writer describes people's actions.", src: "CM4" },
+      { group: "Grammar & vocabulary", q: "Complete: “The children ____ into four groups in 1939.”", options: ["are divided", "were divided", "have divided", "was divided"], answer: 1, why: "Past date, plural subject: were + past participle.", src: "CM4" },
+    ],
+  },
+
+  "ang-c": {
+    subject: "ang",
+    format: "english",
+    title: "Freud and Shakespeare, autism on screen",
+    scope: "CM5 + pédagogie active 1 et 2",
+    questions: [
+      { group: "Questions on classes", q: "Freud first proposed the Oedipus complex in…", options: ["The Interpretation of Dreams", "Hamlet", "Psychopathic Characters on the Stage", "Oedipus Rex"], answer: 0, why: "He named it after the character in Sophocles' play Oedipus Rex.", src: "CM5" },
+      { group: "Questions on classes", q: "In Sophocles' play, Oedipus kills his father…", options: ["out of revenge", "without knowing who he is", "because a ghost asks him to", "to become a doctor"], answer: 1, why: "He was abandoned at birth and learns the truth later.", src: "CM5" },
+      { group: "Questions on classes", q: "According to Freud, spectators are fascinated by “crazy” characters because…", options: ["they feel superior to them", "they want to become actors", "these characters help them express their own repressed impulses", "the plays are short"], answer: 2, why: "This is the idea of “Psychopathic Characters on the Stage”.", src: "CM5" },
+      { group: "Questions on classes", q: "For Freud, Hamlet seems to be about revenge, but it is really about…", options: ["money", "politics", "friendship", "desire"], answer: 3, why: "The real engine of the play is Oedipal.", src: "CM5" },
+      { group: "Grammar & vocabulary", q: "“He was full of angst before the exam.” He felt…", options: ["anxious", "angry", "joyful", "bored"], answer: 0, why: "Angst is a feeling of anxiety. Do not confuse it with anger.", src: "CM5" },
+      { group: "Questions on classes", q: "Compared with a general dictionary, the APA Dictionary of Psychology is…", options: ["written for children", "more specialised and precise", "only a translation tool", "shorter and less technical"], answer: 1, why: "It is intended for students and professionals in psychology.", src: "PA1" },
+      { group: "Questions on classes", q: "Since 2013, the DSM-5 has…", options: ["removed autism", "kept Asperger syndrome as a separate diagnosis", "grouped these conditions under “autism spectrum disorder”", "defined autism by intelligence"], answer: 2, why: "The separate diagnoses of the DSM-IV disappeared.", src: "PA2" },
+      { group: "Questions on classes", q: "According to the article on The Good Doctor, a single broad word for autism is a problem because…", options: ["it is hard to pronounce", "it makes TV shows too long", "it was invented by doctors", "it tells us little about the treatment a person needs"], answer: 3, why: "The author asks for more specific terms for the subtypes.", src: "PA2" },
+      { group: "Grammar & vocabulary", q: "“He is a far cry from most adults with autism.” This means that he…", options: ["is very different from them", "cries a lot", "lives far away", "is their best example"], answer: 0, why: "A far cry from = très loin de, très différent de.", src: "PA2" },
+      { group: "Grammar & vocabulary", q: "Pick the best translation: “Il est psychologue depuis dix ans.”", options: ["He is psychologist since ten years.", "He has been a psychologist for ten years.", "He was a psychologist ten years ago.", "He is a psychologist for ten years."], answer: 1, why: "Present perfect + for for a duration, and “a” before a job in English.", src: "PA1" },
+    ],
+  },
+
+  "ang-d": {
+    subject: "ang",
+    format: "english",
+    title: "QALMRI in practice, the glossary",
+    scope: "pédagogie active 3 et lexique",
+    questions: [
+      { group: "Questions on classes", q: "The music therapy study (Boso et al., 2007) was about…", options: ["young adults with severe autism", "children who stutter", "elderly musicians", "students with insomnia"], answer: 0, why: "Eight young adults, with no previous musical training.", src: "PA3" },
+      { group: "Questions on classes", q: "In this study, the independent variable was…", options: ["the behavioural profile", "the music sessions", "the musical skills", "the age of the participants"], answer: 1, why: "The behavioural profile and the musical skills were measured: they are the dependent variables.", src: "PA3" },
+      { group: "Questions on classes", q: "When did most of the improvement appear?", options: ["only after one year", "before the first session", "during the first six months", "never"], answer: 2, why: "From baseline to the 6-month assessment. After that, only complex rhythmic patterns kept improving.", src: "PA3" },
+      { group: "Questions on classes", q: "“Standing breaks may also have no effect on students’ concentration.” In QALMRI, this belongs to…", options: ["Question", "Method", "Inferences", "Alternatives"], answer: 3, why: "The alternatives are the possible answers, i.e. the hypotheses.", src: "PA3" },
+      { group: "Grammar & vocabulary", q: "“Baseline” ratings are taken…", options: ["before the programme starts", "at the end of the programme", "by the participants' parents", "only in the control group"], answer: 0, why: "They are the starting point used for comparison.", src: "PA3" },
+      { group: "Grammar & vocabulary", q: "In an experiment, a “confederate” is…", options: ["un témoin", "un complice", "un rival", "un sujet naïf"], answer: 1, why: "Confederate = complice, collaborateur de l'expérimentateur.", src: "lexique" },
+      { group: "Grammar & vocabulary", q: "“Sample” is the translation of…", options: ["simple", "échelle", "échantillon", "exemple"], answer: 2, why: "Échelle = scale.", src: "lexique" },
+      { group: "Grammar & vocabulary", q: "“Estime de soi” is…", options: ["selfishness", "self-healing", "self-consciousness", "self-esteem"], answer: 3, why: "Selfish = égoïste ; self-healing = auto-guérison.", src: "lexique" },
+      { group: "Grammar & vocabulary", q: "“Withdrawal symptoms” appear when a person…", options: ["stops taking a substance", "falls asleep", "meets new people", "starts a therapy"], answer: 0, why: "Withdrawal = état de manque.", src: "lexique" },
+      { group: "Grammar & vocabulary", q: "“Inné” and “acquis” are translated as…", options: ["inner and required", "innate and acquired", "native and learning", "inborn and inquired"], answer: 1, why: "Innate / acquired: the nature and nurture debate.", src: "lexique" },
     ],
   },
 

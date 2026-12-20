@@ -2,14 +2,14 @@
 // cases and model answers are written for this app from the course content.
 //
 // An entry without `parts` opens the quiz of the same id, or the subject's full quiz.
-// A part draws `draw` questions from its own `questions`, or from the quizzes
+// A part draws `draw` questions from its own `questions`, or from the sessions
 // named in `from`.
+
+import { CASE_QUESTION } from "./quizzes.js";
 
 const ESSAY_RULE = "Dissertation en 2 h, sur papier, sans notes : environ 30 min pour l'analyse et le plan, 1h20 pour rédiger, 10 min pour relire.";
 const ESSAY_STEPS = "Procède en deux temps : explique la citation et situe-la, puis discute-la avec les approches vues en cours. Donne tes références (auteur, œuvre, date).";
 const CASE_RULE = "Une seule réponse longue, en 1h30, sur papier, sans document : environ 20 min pour analyser le cas, 1 h pour rédiger, 10 min pour relire.";
-const CASE_QUESTION = "Quels questionnements professionnels cette situation soulève-t-elle ? Propose ensuite la démarche que tu suivrais pour les éclairer, en t'appuyant sur l'éthique, la posture et les méthodes du psychologue social.";
-const OPEN_RULE = "Rédige une réponse d'une quinzaine de lignes sur papier, sans notes : définis, cite les auteurs, donne un exemple.";
 
 export const EXAMS = {
   "cli-examen-1": {
@@ -130,93 +130,12 @@ export const EXAMS = {
   "soc-examen": {
     subject: "soc",
     title: "Examen blanc",
-    kind: "12 questions de QCM et 2 questions à rédiger",
+    kind: "18 questions de QCM et 1 question à rédiger",
     duration: "1h30",
-    note: "Le format n'est pas encore annoncé : QCM ou questions ouvertes. Cet examen blanc entraîne aux deux.",
+    note: "Format annoncé le 12 décembre : 18 questions de type QCM et une question ouverte, sur les trois premiers cours. Le nombre de réponses justes par question n'est pas précisé : ici, une seule.",
     parts: [
-      {
-        format: "single",
-        draw: 12,
-        questions: [
-          { q: "Pour Moscovici, tout acte de communication est à la fois…", options: ["un transfert d'information et l'établissement d'une relation", "un codage et un décodage", "une émission suivie d'une réception", "une persuasion et une résistance"], answer: 0, why: "C'est la formule « information + relation ». Émettre puis recevoir, c'est le schéma de Shannon et Weaver (1949).", src: "CM1" },
-          { q: "Ce qui distingue Abric du schéma de Shannon et Weaver, c'est que…", options: ["le message passe par un seul canal", "les deux locuteurs sont émetteurs et récepteurs en même temps", "le récepteur reste passif", "seul le langage compte"], answer: 1, why: "Pour Abric, la communication est une interaction, une transaction où émission et réception sont simultanées, et qui produit une transformation.", src: "CM1" },
-          { q: "Chez Austin (1970), accomplir une action en disant quelque chose, c'est l'acte…", options: ["locutoire", "perlocutoire", "illocutoire", "paraverbal"], answer: 2, why: "Locutoire : produire un énoncé qui a un sens. Perlocutoire : produire un effet sur celui qui écoute.", src: "CM1" },
-          { q: "Lequel de ces éléments relève du paraverbal ?", options: ["une mimique", "la distance entre deux personnes", "le choix des mots", "le débit de la voix"], answer: 3, why: "Le paraverbal, c'est la voix : hauteur, intensité, timbre, débit, rythme.", src: "CM1" },
-          { q: "Donner à une information un autre sens, pour qu'elle colle à ses attitudes, c'est…", options: ["l'interprétation défensive", "la scotomisation", "la négation de l'autorité de la source", "un mécanisme projectif"], answer: 0, why: "La scotomisation consiste à « oublier » l'information ; nier l'autorité de la source, à dévaloriser celui qui parle.", src: "CM1" },
-          { q: "Prêter à l'autre une agressivité qu'il n'a pas, pour justifier son refus de communiquer, c'est…", options: ["un effet de statut", "un mécanisme projectif", "un style cognitif", "une résistance à la persuasion"], answer: 1, why: "Le mécanisme projectif consiste à prêter à l'autre ses propres sentiments.", src: "CM1" },
-          { q: "Dans le modèle tripartite de l'attitude, « j'aime ce cours » correspond à la dimension…", options: ["cognitive", "comportementale", "affective", "normative"], answer: 2, why: "Cognitive : je pense. Affective : je ressens. Comportementale : je fais.", src: "chapitre 2" },
-          { q: "Selon la théorie de la réponse cognitive (Greenwald, 1968), ce qui fait changer d'attitude, c'est surtout…", options: ["le nombre de répétitions du message", "la peur provoquée par le message", "la célébrité de la source", "les pensées que la personne produit face au message"], answer: 3, why: "Pensées favorables : changement. Pensées défavorables : résistance.", src: "chapitre 2" },
-          { q: "Dans le modèle ELM, on emprunte la voie centrale quand on est…", options: ["motivé et capable de traiter le message", "distrait mais curieux", "peu impliqué par le sujet", "convaincu par la source"], answer: 0, why: "Il faut les deux conditions. S'il en manque une, on passe par la voie périphérique.", src: "chapitre 2" },
-          { q: "Lequel est un indice périphérique ?", options: ["la solidité d'un argument", "la longueur du message", "la cohérence du raisonnement", "la précision des preuves"], answer: 1, why: "L'indice périphérique n'est pas dans l'argumentation : source, longueur, couleur du papier, débit de parole.", src: "chapitre 2" },
-          { q: "Chez Petty, Cacioppo et Goldman (1981), quand l'implication est faible, ce qui change l'attitude, c'est…", options: ["la force des arguments", "le besoin de cognition", "la crédibilité de la source", "la peur ressentie"], answer: 2, why: "Implication faible : voie périphérique, la source compte. Implication forte : voie centrale, les arguments comptent.", src: "chapitre 2" },
-          { q: "Dans l'expérience de Baker (1999), les personnes à faible besoin de cognition sont surtout persuadées par…", options: ["les statistiques", "les arguments détaillés", "les questions rhétoriques", "le dessin humoristique"], answer: 3, why: "À l'inverse, les personnes à fort besoin de cognition sont persuadées par les arguments.", src: "chapitre 2" },
-          { q: "« On peut faire confiance aux avis des experts » est un exemple de…", options: ["traitement heuristique", "traitement systématique", "contrôle du danger", "réponse cognitive défavorable"], answer: 0, why: "Le traitement heuristique applique des règles simples ; le traitement systématique prend en compte toute l'information utile (Chaiken, 1987).", src: "CM3, première partie" },
-          { q: "Dans le modèle de Witte (1992), le contrôle du danger…", options: ["consiste à nier sa peur", "mène à accepter le message et à se protéger", "apparaît quand on se sent incapable d'agir", "est un processus émotionnel"], answer: 1, why: "C'est un processus cognitif : on se sent capable de faire face. Nier sa peur, c'est le contrôle de la peur.", src: "TD1" },
-          { q: "Que montrent Janis et Feshbach (1953) avec le brossage des dents ?", options: ["plus la peur est forte, plus on est persuadé", "la peur n'a aucun effet", "la peur faible persuade mieux que la peur forte", "seule la source compte"], answer: 2, why: "Une peur forte peut provoquer du rejet. Ces résultats n'ont pas été répliqués ensuite.", src: "TD1" },
-          { q: "La menace perçue, chez Witte, réunit…", options: ["l'efficacité et l'auto-efficacité", "la source et le message", "la tension et la dissonance", "la vulnérabilité et la sévérité"], answer: 3, why: "Se sentir vulnérable et trouver la menace sévère. L'efficacité perçue est l'autre versant du modèle.", src: "TD1" },
-        ],
-      },
-      {
-        format: "written",
-        draw: 2,
-        questions: [
-          {
-            rule: OPEN_RULE,
-            q: "Montre comment on passe d'une conception de la communication comme transmission à une conception de la communication comme interaction.",
-            expect: [
-              "Le schéma de Shannon et Weaver (1949) : un émetteur envoie un message à un récepteur.",
-              "Moscovici : information + relation.",
-              "Abric : une interaction entre deux locuteurs, en même temps émetteurs et récepteurs, qui produit une transformation.",
-              "Au moins un facteur qui joue sur la communication : statut, représentations, contexte, mécanismes de défense.",
-              "Un exemple concret, et une phrase de conclusion.",
-            ],
-            model: [
-              "Dans le schéma élémentaire de Shannon et Weaver (1949), communiquer consiste à transmettre : un émetteur envoie un message, un récepteur le reçoit. La communication y est linéaire, et chacun a un rôle fixe.",
-              "La psychologie sociale élargit cette vision. Pour Moscovici, tout acte de communication est à la fois un transfert d'information et l'établissement d'une relation. Abric va plus loin : la communication est une interaction qui produit une transformation. Il n'y a plus un émetteur et un récepteur, mais deux locuteurs qui émettent et reçoivent en même temps, dans une influence réciproque.",
-              "Prenons un entretien entre un médecin et son patient. Pendant que le médecin explique un traitement, le patient hoche la tête, fronce les sourcils ou se tait. Ces signes sont déjà des messages, qui amènent le médecin à reformuler. Le statut de chacun, l'image qu'il se fait de l'autre et le lieu de l'échange orientent aussi ce qui est dit et compris. On comprend alors la formule « on ne peut pas ne pas communiquer » : même un silence agit sur l'autre. Communiquer n'est donc pas seulement transmettre une information, c'est entrer dans une relation où chacun influence l'autre.",
-            ],
-            src: "CM1",
-          },
-          {
-            rule: OPEN_RULE,
-            q: "Pourquoi un même message peut-il convaincre une personne et pas une autre ? Réponds à l'aide du modèle ELM et d'une expérience du cours.",
-            expect: [
-              "Persuasion et attitude sont définies.",
-              "L'ELM est attribué à Petty et Cacioppo (1986), avec ses deux conditions : être motivé et être capable.",
-              "Voie centrale : examen des arguments, changement durable.",
-              "Voie périphérique : indices comme la source ou la longueur du message.",
-              "Une expérience décrite avec ses variables et son résultat : Petty, Cacioppo et Goldman (1981) ou Baker (1999).",
-              "La conclusion répond au « pourquoi ».",
-            ],
-            model: [
-              "La persuasion est un changement des croyances et des attitudes après une exposition à une communication (Petty et Cacioppo, 1986). L'attitude est la tendance à évaluer un objet de façon plus ou moins favorable (Eagly et Chaiken, 1993). Or un même message ne produit pas le même changement chez tous, car il n'est pas traité de la même façon.",
-              "Selon le modèle ELM (Petty et Cacioppo, 1986), une personne motivée et capable emprunte la voie centrale : elle examine les arguments. S'ils sont forts, son attitude change durablement ; s'ils sont faibles, elle résiste. Une personne peu impliquée, ou distraite, emprunte la voie périphérique : elle se fie à des indices extérieurs à l'argumentation, comme la crédibilité de la source ou la longueur du texte.",
-              "Petty, Cacioppo et Goldman (1981) le montrent avec un message sur la sélection à l'université. Ils font varier l'implication (la sélection aurait lieu dès la rentrée ou dans 5 ans), la crédibilité de la source et la force des arguments. Quand l'implication est forte, c'est la qualité des arguments qui compte. Quand elle est faible, c'est la source.",
-              "Un message convainc donc selon la rencontre entre ce qu'il contient et la façon dont la personne le traite. Pour persuader un public peu concerné, une source crédible peut suffire sur le moment, mais un changement durable demande de le rendre motivé et capable d'examiner les arguments.",
-            ],
-            src: "chapitre 2",
-          },
-          {
-            rule: OPEN_RULE,
-            q: "On te demande ton avis sur une campagne de prévention qui ne montre que des images choquantes. Que réponds-tu, à partir des travaux sur l'appel à la peur ?",
-            expect: [
-              "L'appel à la peur est défini (Witte, 1992).",
-              "Le risque d'une peur seule : déni, évitement, rejet du message.",
-              "Le modèle de Witte : menace perçue et efficacité perçue.",
-              "La différence entre contrôle du danger et contrôle de la peur.",
-              "Un appui sur une expérience : Witte (1994) ou Janis et Feshbach (1953).",
-              "Une recommandation concrète pour améliorer la campagne.",
-            ],
-            model: [
-              "L'appel à la peur est une stratégie persuasive qui cherche à effrayer pour faire changer les attitudes et adopter les comportements recommandés (Witte, 1992). Une campagne qui ne montre que des images choquantes repose sur cette seule idée : plus on a peur, plus on change. Les recherches invitent à la prudence.",
-              "Janis et Feshbach (1953), sur le brossage des dents, trouvaient déjà qu'une peur forte persuadait moins qu'une peur faible, même si ce résultat n'a pas été répliqué. Le modèle de Witte permet de comprendre pourquoi la peur peut échouer. Face au message, la personne évalue la menace (suis-je vulnérable, est-ce grave ?) et l'efficacité (la solution marche-t-elle, suis-je capable de l'appliquer ?). Si elle se sent capable, elle contrôle le danger : elle se protège. Si elle se sent plus menacée que capable, elle contrôle seulement sa peur, par le déni ou l'évitement, et rejette le message.",
-              "Dans son expérience de 1994 sur l'usage du préservatif, les meilleurs résultats apparaissent quand la menace et l'efficacité sont toutes les deux fortes.",
-              "Je conseillerais donc de garder une menace claire, mais d'y ajouter une recommandation précise et réalisable : un geste simple, un numéro à appeler, un exemple de personne qui y est arrivée. Il faudrait aussi tester la campagne auprès du public visé, car elle fonctionne moins bien chez les personnes déjà très exposées, comme les gros fumeurs.",
-            ],
-            src: "TD1",
-          },
-        ],
-      },
+      { format: "single", from: ["soc-a", "soc-b", "soc-c"], draw: 18 },
+      { format: "written", from: ["soc-a", "soc-b", "soc-c"], draw: 1 },
     ],
   },
 
@@ -317,7 +236,7 @@ export const EXAMS = {
     duration: "2 h",
     parts: [
       { format: "truefalse", from: ["mep-a", "mep-b", "mep-c", "mep-d"], draw: 40 },
-      { format: "written", from: ["mep-redac"], draw: 1 },
+      { format: "written", from: ["mep-b", "mep-c", "mep-d"], draw: 1 },
     ],
   },
 

@@ -61,7 +61,7 @@ export const PROGRAMME = [
         line("Références majeures du CM 1 : Kapsambelis (2012), Bercherie (2004), Canguilhem."),
         line("Le TD 1 (folie et normalité, lettre de Schreber), qui fait écho au CM 1. Le TD de révision du 10/12 portait sur « les trois premiers CM et le TD 1 ».", { src: "F. Gourdin, 8/12" }),
       ] },
-      { title: "L'épreuve", lines: [
+      { title: "L'épreuve", links: [{ quiz: "cli-examen-1", label: "Examen blanc 1" }, { quiz: "cli-examen-2", label: "Examen blanc 2" }, { quiz: "cli-examen-3", label: "Examen blanc 3" }], lines: [
         line("Une seule épreuve : une dissertation de 2 h. Le contrôle en TD est annulé."),
       ] },
       { title: "Pas obligatoire", lines: [
@@ -84,7 +84,7 @@ export const PROGRAMME = [
         line("Peut-être le CM du 4/12, fait sur Zoom par V. Fointiat, sans support en ligne.", { unsure: true }),
         line("Le CM du 11/12 a été annulé.", { src: "F. Girandola, 10/12" }),
       ] },
-      { title: "L'épreuve", lines: [
+      { title: "L'épreuve", links: [{ quiz: "soc-examen", label: "Examen blanc" }], lines: [
         line("QCM ou questions ouvertes, pas de points négatifs, d'après les notes d'une camarade au CM 1.", { unsure: true }),
       ] },
       { title: "Pas au programme", lines: [
@@ -111,7 +111,7 @@ export const PROGRAMME = [
         line("Les cours de décembre (2/12 et 3/12, sur Zoom). Aucun support n'est sur AMeTICE, et la règle de l'UFR ne compte que le présentiel ou ce qui est mis en ligne.", { unsure: true }),
         line("Le cours du 9/12 portait sur le stage du S6, pas sur l'examen."),
       ] },
-      { title: "L'épreuve", lines: [
+      { title: "L'épreuve", links: [{ quiz: "ppo-examen-1", label: "Examen blanc 1" }, { quiz: "ppo-examen-2", label: "Examen blanc 2" }], lines: [
         line("Écrit d'1h30, sans document : une question longue sur un cas professionnel."),
       ] },
       { title: "Pas au programme", lines: [
@@ -157,7 +157,7 @@ export const PROGRAMME = [
         line("Tout le cours qui est sur AMeTICE : CM 1 introduction, CM 2 sensibilité et étalonnages, CM 3 fidélité, CM 4 validité, et la partie 2 « développement d'une mesure »."),
         line("Les TD en autonomie : WAIS/WISC, étalonnages, cotation WAIS, fidélité, validité."),
       ] },
-      { title: "L'épreuve", lines: [
+      { title: "L'épreuve", links: [{ quiz: "mep-examen", label: "Examen blanc" }], lines: [
         line("40 affirmations vrai/faux, comme dans les AMUquiz."),
         line("1 question de cours rédigée sur les étalonnages, la fidélité ou la validité : définir, décrire les procédures, donner des exemples. Une liste de mots-clés ne suffit pas."),
         line("Un examen blanc (20 vrai/faux et une question sur la validité, 1 h) a été posté le 7/12 avec le TD de révision.", { src: "B. Dauvier, 7/12" }),

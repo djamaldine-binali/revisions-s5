@@ -1,8 +1,8 @@
-// What each exam covers, as announced by each course leader (updated 11/12),
+// What each exam covers, as announced by each course leader (updated 20/12),
 // with the dates of the official exam calendar (15/12).
 // `unsure` marks what is not settled yet; `src` says who announced it, and when.
 
-export const UPDATED = "15 décembre";
+export const UPDATED = "20 décembre";
 
 export const RULE = "Avec les fermetures du campus, le conseil de l'UFR du 19 novembre a réduit le programme (règle rappelée par mail le 4 décembre) : les cours faits en présentiel du 14/09 au 02/10, et ceux faits en présentiel ou mis en ligne du 23/11 au 11/12, dernier jour du semestre. C'est l'annonce de chaque responsable d'UE qui compte.";
 
@@ -22,8 +22,7 @@ export const TODO = [
   { id: "neu-sondage", text: "Répondre au sondage de F. Chaillan pour la séance de révision de neuro sur Zoom (lien en haut de la page du cours).", until: "2026-12-12" },
   { id: "ter-creneau", text: "Inscrire le groupe au créneau de l'oral du TER, si ce n'est pas fait." },
   { id: "sta-forum", text: "Une question sur le cours de stats : la poser sur le forum avant le 20/12.", until: "2026-12-20" },
-  { id: "soc-programme", text: "Demander à F. Girandola le programme de Sociale A : le CM du 20/11, où s'arrête le CM3, le format." },
-  { id: "ppo-zoom", text: "Demander à V. Fointiat si les cours de PPO faits sur Zoom comptent." },
+  { id: "ppo-notes", text: "Récupérer des notes du CM 11 de PPO, « méthodes des groupes » (2/12) : il est au programme et rien n'est sur AMeTICE." },
 ];
 
 const line = (t, extra = {}) => ({ t, ...extra });
@@ -76,40 +75,37 @@ export const PROGRAMME = [
   },
   {
     s: "soc", name: "Sociale A", full: "Sociale A · communication", code: "HPS5U39",
-    exam: "QCM ou questions ouvertes", dateShort: "mar. 05/01", date: "Mardi 5 janvier, 11h-12h30, au gymnase, CSU C",
-    src: "F. Girandola, 21/10 et 10/12", unsure: true,
+    exam: "18 QCM + 1 question ouverte, 1h30", dateShort: "mar. 05/01", date: "Mardi 5 janvier, 11h-12h30, au gymnase, CSU C",
+    src: "F. Girandola, 12/12",
     sections: [
       { title: "À réviser", lines: [
-        line("Toujours pas d'annonce sur le programme (vérifié le 11/12). Avec la règle de l'UFR : CM 1, CM 2, CM 3 (seulement la partie faite) et TD 1.", { unsure: true }),
-        line("Peut-être le CM du 4/12, fait sur Zoom par V. Fointiat, sans support en ligne.", { unsure: true }),
-        line("Le CM du 11/12 a été annulé.", { src: "F. Girandola, 10/12" }),
+        line("Les trois premiers cours : CM 1 (18/09), CM 2 (25/09) et CM 3 (2/10).", { sure: true, src: "F. Girandola, 12/12" }),
+        line("CM 1 : les facteurs généraux de la communication. CM 2 : influence et communication persuasive."),
+        line("CM 3 : traitement heuristique et systématique, preuve sociale, réciprocité, consistance, début du partage des émotions. Le cours a été coupé : les notes de deux étudiants s'arrêtent avant les réseaux sociaux et les foules.", { unsure: true }),
       ] },
       { title: "L'épreuve", links: [{ quiz: "soc-examen", label: "Examen blanc" }], lines: [
-        line("QCM ou questions ouvertes, pas de points négatifs, d'après les notes d'une camarade au CM 1.", { unsure: true }),
+        line("Un seul sujet : 18 questions de type QCM et 1 question ouverte.", { sure: true, src: "F. Girandola, 12/12" }),
+        line("Pas de points négatifs, d'après les notes d'une camarade au CM 1.", { unsure: true }),
       ] },
       { title: "Pas au programme", lines: [
-        line("Le TD 2 et le TD 3.", { sure: true, src: "F. Girandola, 21/10" }),
-      ] },
-      { title: "À demander", lines: [
-        line("Le CM de T. Apostolidis du 20/11 (approche non directive) : d'après la règle de l'UFR, il est hors période (entre le 2/10 et le 23/11).", { unsure: true }),
-        line("Où s'est arrêté le CM 3, et quel format d'examen."),
+        line("Les TD, l'approche non directive (20/11) et le cours sur les groupes (4/12)."),
       ] },
       { title: "Devant l'examen", lines: [
         line("J-3 : CM 1 et CM 2."),
-        line("J-2 : CM 3 (la partie faite) et TD 1."),
-        line("J-1 : les définitions et les expériences de tes fiches."),
+        line("J-2 : CM 3, avec les expériences et leurs chiffres."),
+        line("J-1 : l'examen blanc, puis les définitions ratées."),
       ] },
     ],
   },
   {
     s: "ppo", name: "PPO", full: "Sociale PPO", code: "HPS5U33",
     exam: "Question longue sur un cas, 1h30", dateShort: "mer. 06/01", date: "Mercredi 6 janvier, 13h30-15h, au gymnase, CSU B",
-    src: "V. Fointiat, 25/11 et 27/11", unsure: true,
+    src: "V. Fointiat, 27/11 et 16/12",
     sections: [
       { title: "À réviser", lines: [
         line("Les trois premières semaines : CM 1 + TD 1 (le stage, ses objectifs), CM 2 + TD 2 (préparer et observer son stage), CM 3 + TD 3 (code de déontologie, avis de la CNCDP).", { sure: true }),
-        line("Les cours de décembre (2/12 et 3/12, sur Zoom). Aucun support n'est sur AMeTICE, et la règle de l'UFR ne compte que le présentiel ou ce qui est mis en ligne.", { unsure: true }),
-        line("Le cours du 9/12 portait sur le stage du S6, pas sur l'examen."),
+        line("Les CM et TD 11 et 12 de décembre : méthodes des groupes (2/12 et 3/12), puis analyse de pratiques de stage (9/12).", { sure: true, src: "V. Fointiat, 16/12" }),
+        line("Aucun support de ces cours n'est sur AMeTICE (vérifié le 20/12) : récupérer des notes."),
       ] },
       { title: "L'épreuve", links: [{ quiz: "ppo-examen-1", label: "Examen blanc 1" }, { quiz: "ppo-examen-2", label: "Examen blanc 2" }], lines: [
         line("Écrit d'1h30, sans document : une question longue sur un cas professionnel."),
@@ -154,7 +150,9 @@ export const PROGRAMME = [
     src: "B. Dauvier, 30/11 et 7/12",
     sections: [
       { title: "À réviser", lines: [
-        line("Tout le cours qui est sur AMeTICE : CM 1 introduction, CM 2 sensibilité et étalonnages, CM 3 fidélité, CM 4 validité, et la partie 2 « développement d'une mesure »."),
+        line("Tout le cours qui est sur AMeTICE : CM 1 introduction, CM 2 sensibilité et étalonnages, CM 3 fidélité, CM 4 validité, et la partie 2 (deux cours)."),
+        line("Partie 2, développement d'une mesure : seulement la procédure de Mackenzie et al. (2011), ses 6 étapes, à quoi elles servent et comment les mettre en œuvre. L'échelle prise en exemple n'est pas à connaître.", { sure: true, src: "page du cours" }),
+        line("Partie 2, l'autoévaluation : cours ajouté sur AMeTICE le 11/12."),
         line("Les TD en autonomie : WAIS/WISC, étalonnages, cotation WAIS, fidélité, validité."),
       ] },
       { title: "L'épreuve", links: [{ quiz: "mep-examen", label: "Examen blanc" }], lines: [

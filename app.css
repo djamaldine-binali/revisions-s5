@@ -309,7 +309,7 @@ body.focus main { margin-left: 0; }
 .page-wrap { position: relative; width: 100%; max-width: 1100px; }
 .pages img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 18px rgba(0, 0, 0, .12); background: #fff; }
 /* a word's box runs down to the descenders: draw the line just under the baseline instead of at the bottom */
-.gloss-spot { position: absolute; padding: 0; border: 0; background: linear-gradient(rgba(69, 54, 125, .5), rgba(69, 54, 125, .5)) 0 80% / 100% 1px no-repeat; cursor: pointer; }
+.gloss-spot { position: absolute; padding: 0; border: 0; background: linear-gradient(rgba(69, 54, 125, .5), rgba(69, 54, 125, .5)) 0 86% / 100% 1px no-repeat; cursor: pointer; }
 .gloss-spot::after { content: ""; position: absolute; inset: -3px -2px; }
 .gloss-spot[aria-expanded="true"] { background-color: rgba(69, 54, 125, .16); }
 .gloss-spot:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }

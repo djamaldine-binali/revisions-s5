@@ -35,7 +35,7 @@ export const FORMATS = {
 const ESSAY_RULE = "Mini-dissertation en 30 min, sur papier, sans notes : rédige l'introduction complète, puis le plan détaillé avec les auteurs.";
 // Wording of the 2025-2026 Clinique exam, the latest past paper: a quotation from a required reading
 const ESSAY_TASK = "Votre travail devra : expliquer et contextualiser la citation ; mobiliser les concepts de façon précise ; citer explicitement vos références théoriques et bibliographiques à chaque utilisation ; structurer l'ensemble de manière argumentative (introduction, développement, conclusion).";
-const essaySubject = (approach, opening) => `À partir de la citation donnée, vous rédigerez une dissertation en la problématisant rigoureusement, en vous appuyant principalement sur ${approach}. Dans votre conclusion, vous pourrez ouvrir la réflexion en mobilisant, de façon mesurée, ${opening}.`;
+const essaySubject = (approach, opening) => `À partir de la citation donnée, vous rédigerez une dissertation en la problématisant rigoureusement en vous appuyant principalement sur ${approach}. Dans votre conclusion, vous pourrez ouvrir la réflexion en mobilisant, de façon mesurée, ${opening}.`;
 const CASE_RULE = "Mini-cas en 20 min, sur papier, sans document : une page rédigée. Le jour J, le cas est plus long et tu as 1h30.";
 const OPEN_RULE = "Rédige une réponse d'une quinzaine de lignes sur papier, sans notes : définis, cite les auteurs, donne un exemple.";
 export const CASE_QUESTION = "Quels questionnements professionnels cette situation soulève-t-elle ? Propose ensuite la démarche que tu suivrais pour les éclairer, en t'appuyant sur l'éthique, la posture et les méthodes du psychologue social.";
@@ -111,7 +111,7 @@ export const QUIZZES = {
         "« Le malade est malade pour ne pouvoir admettre qu'une norme. Pour employer une expression qui nous a déjà beaucoup servi, le malade n'est pas anormal par absence de norme, mais par incapacité d'être normatif. »",
         "CANGUILHEM, G. (1943/1966). Le normal et le pathologique, chapitre 4 « Maladie, guérison, santé ». Paris, PUF, 2023, p. 160.",
       ],
-      q: essaySubject("la conception du normal et du pathologique présentée au CM1", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
+      q: essaySubject("l'approche de Canguilhem", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
       steps: ESSAY_TASK,
       expect: {
         pass: [
@@ -167,7 +167,7 @@ export const QUIZZES = {
         "« La clinique psychiatrique représente en quelque sorte la sublimation épistémologique de cette intuition du sens commun, en tant que la grille nosologique sur laquelle elle débouche s'organise essentiellement sur ce qu'on pourrait appeler l'indice de non-compréhension de l'observateur. Ce qui est compréhensible, réductible, du discours et du comportement du patient se situe hors du champ de pertinence du discours psychiatrique, du côté de la psychologie, au sens commun ou au sens technique, et de la sociologie […]. »",
         "BERCHERIE, P. (2004). « Postface : Freud dans le champ psychiatrique ». Dans Histoire et structure du savoir psychiatrique. Les fondements de la clinique 1. Paris, L'Harmattan, pp. 223-233.",
       ],
-      q: essaySubject("les conceptions aliénistes présentées au CM2", "une autre approche étudiée en cours (psychanalytique ou phénoménologique)"),
+      q: essaySubject("l'approche aliéniste", "une autre approche étudiée en cours (psychanalytique ou phénoménologique)"),
       steps: ESSAY_TASK,
       expect: {
         pass: [
@@ -223,7 +223,7 @@ export const QUIZZES = {
         "« Comme j'en fais la remarque à la fin du chapitre IV et au début du chapitre V des Mémoires, nul doute pour moi que le primum movens de ce qui a toujours été considéré par mes médecins comme de banales « hallucinations », et qui en revanche a pour moi la signification d'une relation avec des forces surnaturelles, consistât en une commande exercée par votre système nerveux sur mon système nerveux. »",
         "SCHREBER, D. P. (1903). Mémoires d'un névropathe, « Lettre ouverte à M. le professeur Flechsig », pp. 20-21. Texte du TD1.",
       ],
-      q: essaySubject("les approches de la folie et de la normalité travaillées au TD1 et au CM1", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
+      q: essaySubject("les approches psychiatrique et épistémologique de la folie", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
       steps: ESSAY_TASK,
       expect: {
         pass: [

@@ -961,7 +961,7 @@ function renderDoc(main, id, quizId) {
   } }, "J'ai fini");
 
   main.replaceChildren(
-    topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer${GLOSSARY[id] ? " · touche un mot souligné pour sa définition" : ""}`),
+    topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer${GLOSSARY[id] ? " · touche un mot important pour voir sa définition" : ""}`),
     el("div", { class: "pages" }, docPage(id, page, pages, `${info.title}, page ${page + 1} sur ${pages.count}`)),
     el("div", { class: "bar" }, el("div", { class: "bar-in" },
       el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", "data-focus": "doc-prev", disabled: page === 0, onclick: () => go(-1) }, icon("back")),

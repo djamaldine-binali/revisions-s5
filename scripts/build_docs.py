@@ -2,15 +2,19 @@
 
 Usage: python3 scripts/build_docs.py <path to the S5 course folder>
 
-Requires PyMuPDF (pip install pymupdf). Writes docs/<id>/<n>.jpg, docs/pages.js and docs/files.json.
+Requires PyMuPDF (pip install pymupdf). Writes docs/<id>/<n>.jpg, docs/pages.js, docs/files.json
+and docs/glossary.js (the glossary of each sheet in GLOSSARY_DOCS, and where its words sit on the pages).
 Every line of MASK_FILE (kept in the course folder, out of this public repository)
 is blanked out of the pages before they are rendered.
 """
 
+import html
 import json
+import re
 import shutil
 import sys
 import time
+import unicodedata
 from pathlib import Path
 
 import fitz
@@ -61,8 +65,98 @@ SOURCES = {
 
 MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"
 
+# Sheets rewritten with a full glossary: its words become tappable in the app
+GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2"}
+# header and footer bands, left out so the running titles are not tappable
+MARGIN = 0.035
+ELISION = re.compile(r"^(l|d|qu|j|n|s|c|m|t)'")
+
 TARGET_WIDTH = 1600
 JPEG_QUALITY = 72
+
+
+def sheet_sections(pdf_path: Path) -> list[str]:
+    """The <section class="sheet"> blocks of the sheet's HTML source, one per PDF page."""
+    source = pdf_path.parent / "_source" / (pdf_path.stem + ".html")
+    text = source.read_text(encoding="utf-8")
+    return re.findall(r'^<section class="sheet[^>]*>.*?^</section>', text, flags=re.M | re.S)
+
+
+def plain(fragment: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", fragment))).strip()
+
+
+def glossary_entries(sections: list[str]) -> list[dict]:
+    entries = []
+    for section in sections:
+        for block in re.findall(r'<div class="lexlist"[^>]*>(.*?)</div>', section, flags=re.S):
+            for item in re.findall(r"<p>(.*?)</p>", block, flags=re.S):
+                text = plain(item)
+                title, _, definition = text.partition(" — ")
+                # "Délire exclusif, ou mélancolie" is one entry with two words to find
+                keys = [key.strip() for bold in re.findall(r"<b>(.*?)</b>", item, flags=re.S) for key in plain(bold).split(", ou ")]
+                entries.append({"term": title, "text": definition, "keys": keys})
+    return entries
+
+
+def normalize(word: str) -> str:
+    word = unicodedata.normalize("NFC", word).replace("’", "'").lower()
+    return ELISION.sub("", word).strip("«»()[]{},.;:!?…\"“”'")
+
+
+def variants(token: str) -> set[str]:
+    forms = {token, token + "s", token + "x", token + "e", token + "es"}
+    if token.endswith(("s", "x")):
+        forms.add(token[:-1])
+    return forms
+
+
+def glossary_spots(page, entries: list[dict]) -> list[list[float]]:
+    """Rectangles (as fractions of the page) of every glossary word on the page, with its entry index."""
+    width, height = page.rect.width, page.rect.height
+    words = []
+    # the faux bold draws each word twice, a fraction of a point apart: keep one
+    for w in page.get_text("words"):
+        if w[1] <= height * MARGIN or w[3] >= height * (1 - MARGIN):
+            continue
+        cx, cy = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
+        if any(k[4] == w[4] and abs((k[0] + k[2]) / 2 - cx) < 2 and abs((k[1] + k[3]) / 2 - cy) < 2 for k in words):
+            continue
+        words.append(w)
+    norms = [normalize(w[4]) for w in words]
+    keys = []
+    for index, entry in enumerate(entries):
+        for key in entry["keys"]:
+            tokens = [normalize(part) for part in key.split()]
+            # short words like "Moi" only match with their capital, or "moins" would light up
+            keys.append((tokens, index, key if len(key) <= 3 else None))
+    keys.sort(key=lambda item: (-len(item[0]), -sum(map(len, item[0]))))
+    used = set()
+    spots = []
+    for start in range(len(words)):
+        for tokens, index, exact in keys:
+            span = range(start, start + len(tokens))
+            if span.stop > len(words) or any(i in used for i in span):
+                continue
+            if exact and ELISION.sub("", words[start][4].replace("’", "'")).strip("«»(),.;:!?") != exact:
+                continue
+            if all(norms[i] in variants(token) for i, token in zip(span, tokens)):
+                used.update(span)
+                lines = {}
+                for i in span:
+                    lines.setdefault((words[i][5], words[i][6]), []).append(words[i])
+                for line in lines.values():
+                    x0, y0 = min(w[0] for w in line), min(w[1] for w in line)
+                    x1, y1 = max(w[2] for w in line), max(w[3] for w in line)
+                    spots.append([round(x0 / width, 4), round(y0 / height, 4), round((x1 - x0) / width, 4), round((y1 - y0) / height, 4), index])
+                break
+    # bold words are drawn twice further apart: drop a spot that mostly covers one already kept
+    kept = []
+    for spot in spots:
+        x, y, w, h, index = spot
+        if not any(k[4] == index and min(x + w, k[0] + k[2]) - max(x, k[0]) > 0.5 * w and min(y + h, k[1] + k[3]) - max(y, k[1]) > 0.5 * h for k in kept):
+            kept.append(spot)
+    return kept
 
 
 def main() -> None:
@@ -79,10 +173,18 @@ def main() -> None:
         masked = [line.strip() for line in mask_path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
     pages = {}
+    glossary = {}
     for doc_id, (relative, first, last) in SOURCES.items():
         pdf = fitz.open(s5 / relative)
         first = first or 1
         last = last or pdf.page_count
+        entries = []
+        if doc_id in GLOSSARY_DOCS:
+            sections = sheet_sections(s5 / relative)
+            if len(sections) != pdf.page_count:
+                sys.exit(f"{doc_id}: {len(sections)} sheets in the HTML source but {pdf.page_count} PDF pages")
+            entries = glossary_entries(sections[first - 1:last])
+            glossary[doc_id] = {"entries": [{"term": e["term"], "text": e["text"]} for e in entries], "pages": []}
         folder = out / doc_id
         folder.mkdir(parents=True)
         for number, index in enumerate(range(first - 1, last), start=1):
@@ -91,6 +193,8 @@ def main() -> None:
                 for area in page.search_for(term):
                     page.add_redact_annot(area, fill=False)
             page.apply_redactions(images=fitz.PDF_REDACT_IMAGE_NONE, graphics=fitz.PDF_REDACT_LINE_ART_NONE)
+            if entries:
+                glossary[doc_id]["pages"].append(glossary_spots(page, entries))
             zoom = TARGET_WIDTH / page.rect.width
             pixmap = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom))
             (folder / f"{number}.jpg").write_bytes(pixmap.tobytes("jpeg", jpg_quality=JPEG_QUALITY))
@@ -101,6 +205,10 @@ def main() -> None:
     (out / "pages.js").write_text(
         f"export const DOC_VERSION = {version};\n"
         "export const DOC_PAGES = " + json.dumps(pages, indent=2) + ";\n",
+        encoding="utf-8",
+    )
+    (out / "glossary.js").write_text(
+        "export const GLOSSARY = " + json.dumps(glossary, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8",
     )
     # every image the service worker keeps on the tablet for offline reading

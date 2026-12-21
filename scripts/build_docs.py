@@ -32,6 +32,7 @@ SOURCES = {
     "cli-cm2": ("Clinique A/" + FICHES.format("Clinique A"), 5, 8),
     "cli-cm3": ("Clinique A/" + FICHES.format("Clinique A"), 9, 12),
     "cli-oral": ("Clinique A/" + FICHES.format("Clinique A"), 27, 28),
+    "cli-textes": ("Clinique A/" + FICHES.format("Clinique A"), 29, 30),
     "neu-cm1": ("Neurosciences 5/" + FICHES.format("Neurosciences 5"), 1, 2),
     "neu-cm2": ("Neurosciences 5/" + FICHES.format("Neurosciences 5"), 3, 4),
     "neu-vid1": ("Neurosciences 5/" + FICHES.format("Neurosciences 5"), 5, 6),

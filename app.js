@@ -218,15 +218,17 @@ function recallWhen(days) {
   return `vu il y a ${days} jours`;
 }
 
-// From 22/12, a day with three sessions is full enough: no recall on it.
-const FULL_DAYS_FROM = "2026-12-22";
+// The plan restarted on 21/12: what was planned before is learnt again, so it
+// has no recall of its own.
+const RESTART = "2026-12-21";
 
 function recallsFor(day) {
   if (day.kind) return [];
-  if (day.date >= FULL_DAYS_FROM && (day.tasks?.length ?? 0) >= 3) return [];
   const recalls = [];
   for (let back = 1; back <= RECALL_LOOKBACK; back++) {
-    const earlier = planByDate.get(addDays(day.date, -back));
+    const earlierKey = addDays(day.date, -back);
+    if (earlierKey < RESTART) break;
+    const earlier = planByDate.get(earlierKey);
     for (const task of earlier?.tasks ?? []) {
       if (task.learn && recallDates(task, earlier.date).includes(day.date)) {
         recalls.push({ task, when: recallWhen(back), learnDate: earlier.date });

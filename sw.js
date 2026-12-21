@@ -4,6 +4,7 @@ const SHELL = [
   "index.html",
   "app.css",
   "app.js",
+  "cheer.js",
   "data.js",
   "quizzes.js",
   "exams.js",

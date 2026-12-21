@@ -1,4 +1,5 @@
 import { SUBJECTS, DOCS, PLAN, STAGE } from "./data.js";
+import { cheer, cheerText } from "./cheer.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { EXAMS } from "./exams.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
@@ -217,8 +218,12 @@ function recallWhen(days) {
   return `vu il y a ${days} jours`;
 }
 
+// From 22/12, a day with three sessions is full enough: no recall on it.
+const FULL_DAYS_FROM = "2026-12-22";
+
 function recallsFor(day) {
   if (day.kind) return [];
+  if (day.date >= FULL_DAYS_FROM && (day.tasks?.length ?? 0) >= 3) return [];
   const recalls = [];
   for (let back = 1; back <= RECALL_LOOKBACK; back++) {
     const earlier = planByDate.get(addDays(day.date, -back));
@@ -636,7 +641,7 @@ function renderPlanning(main, param) {
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead(`Du ${dayMonth(PLAN[0].date)} au ${dayMonth(PLAN[PLAN.length - 1].date)}`, "Planning", seg),
     el("div", { class: "cols" }, calendar, dayDetail(planningDay)),
-    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 ou 3 séances d'1h30. Chaque jour, un rappel de 20 à 30 min de ce qui a été vu la veille, 3 jours avant et une semaine avant. `, DATES_NOTE),
+    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 ou 3 séances d'1h30. Un rappel de 20 à 30 min de ce qui a été vu la veille, 3 jours avant et une semaine avant, sauf à partir du 22/12 les jours à 3 séances. `, DATES_NOTE),
   ));
 }
 
@@ -876,7 +881,11 @@ function renderDoc(main, id, quizId) {
   let end;
   if (!last) end = el("button", { type: "button", class: "btn square", "aria-label": "Page suivante", "data-focus": "doc-next", onclick: () => go(1) }, icon("chevron"));
   else if (quizId && QUIZZES[quizId]) end = el("a", { class: "btn", "data-focus": "doc-next", href: `#quiz/${quizId}` }, `Faire ${quizName(quizId)}`);
-  else end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => (cameFromApp ? history.back() : location.replace("#aujourdhui")) }, "J'ai fini");
+  else end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => {
+    cheer(cheerText("doc"));
+    if (cameFromApp) history.back();
+    else location.replace("#aujourdhui");
+  } }, "J'ai fini");
 
   main.replaceChildren(
     topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer`),
@@ -1138,6 +1147,12 @@ function quizResult() {
   if (scored.length) note = misses ? "Reprends la fiche sur les questions marquées « à revoir »." : "Tout juste.";
   const points = scored[0]?.format === "multi" ? "points" : "bonnes réponses";
   const unit = scored.length < run.results.length ? `${points}, sans compter la partie rédigée` : points;
+  if (!run.cheered) {
+    run.cheered = true;
+    const exam = Boolean(EXAMS[run.id]);
+    const score = scored.length ? `${formatPoints(sum)} sur ${scored.length}` : undefined;
+    cheer(cheerText(exam ? "exam" : "quiz", score, scored.length ? sum / scored.length : undefined), exam ? "full" : "bubble");
+  }
   return el("div", { class: "wrap narrow quiz-wrap" },
     el("div", { class: "stat score" },
       blot(run.quiz.subject, 64),

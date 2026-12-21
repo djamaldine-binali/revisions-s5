@@ -36,7 +36,7 @@ SOURCES = {
     "cli-cm2": ("Clinique A/" + FICHES.format("Clinique A"), 9, 13),
     "cli-cm3": ("Clinique A/" + FICHES.format("Clinique A"), 15, 18),
     "cli-oral": ("Clinique A/" + FICHES.format("Clinique A"), 33, 34),
-    "cli-textes": ("Clinique A/" + FICHES.format("Clinique A"), 35, 36),
+    "cli-textes": ("Clinique A/" + FICHES.format("Clinique A"), 35, 37),
     "neu-cm1": ("Neurosciences 5/" + FICHES.format("Neurosciences 5"), 1, 2),
     "neu-cm2": ("Neurosciences 5/" + FICHES.format("Neurosciences 5"), 3, 4),
     "neu-vid1": ("Neurosciences 5/" + FICHES.format("Neurosciences 5"), 5, 6),
@@ -66,7 +66,7 @@ SOURCES = {
 MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"
 
 # Sheets rewritten with a full glossary: its words become tappable in the app
-GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2"}
+GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-textes"}
 # header and footer bands, left out so the running titles are not tappable
 MARGIN = 0.035
 ELISION = re.compile(r"^(l|d|qu|j|n|s|c|m|t)'")

@@ -385,3 +385,6 @@ body.focus .cheer-bubble { bottom: calc(104px + env(safe-area-inset-bottom)); }
 @keyframes fade { from { opacity: 0; } }
 html.night .cheer-card { color: #3a1028; }
 @media (prefers-reduced-motion: reduce) { .cheer, .cheer-card, .cheer-glitter i { animation: none; } }
+.cheer-actions { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cheer-actions .btn, .cheer-actions .btn2 { flex: 1 1 auto; justify-content: center; text-decoration: none; }
+.cheer-go { background: var(--green); }

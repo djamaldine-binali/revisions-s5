@@ -880,7 +880,12 @@ function renderDoc(main, id, quizId) {
   };
   let end;
   if (!last) end = el("button", { type: "button", class: "btn square", "aria-label": "Page suivante", "data-focus": "doc-next", onclick: () => go(1) }, icon("chevron"));
-  else if (quizId && QUIZZES[quizId]) end = el("a", { class: "btn", "data-focus": "doc-next", href: `#quiz/${quizId}` }, `Faire ${quizName(quizId)}`);
+  else if (quizId && QUIZZES[quizId]) end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => {
+    cheer(cheerText("doc"), "bubble", [
+      { label: `Faire ${quizName(quizId)}`, href: `#quiz/${quizId}` },
+      { label: "Plus tard", onclick: () => (cameFromApp ? history.back() : location.replace("#aujourdhui")) },
+    ]);
+  } }, "J'ai fini");
   else end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => {
     cheer(cheerText("doc"));
     if (cameFromApp) history.back();

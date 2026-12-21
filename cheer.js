@@ -47,8 +47,9 @@ export function cheerText(kind, score, ratio) {
 
 const SPARKLES = Array.from({ length: 14 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--y:${(i * 53) % 100}%;--d:${(i % 5) * 0.18}s;--s:${6 + (i % 4) * 3}px"></i>`).join("");
 
-// "bubble" goes away by itself; "full" waits for a tap.
-export function cheer(text, style = "bubble") {
+// "bubble" goes away by itself, unless it offers actions; "full" waits for a tap.
+// actions: [{ label, href }] links, the first one is the main one; "Plus tard" just closes.
+export function cheer(text, style = "bubble", actions = []) {
   document.querySelector(".cheer")?.remove();
   const box = document.createElement("div");
   box.className = `cheer cheer-${style}`;
@@ -56,7 +57,22 @@ export function cheer(text, style = "bubble") {
   box.innerHTML = `<div class="cheer-card"><span class="cheer-glitter" aria-hidden="true">${SPARKLES}</span><p></p>${style === "full" ? '<button type="button" class="btn cheer-ok">Merci !</button>' : ""}</div>`;
   box.querySelector("p").textContent = text;
   box.querySelector(".cheer-ok")?.addEventListener("click", () => box.remove());
+  if (actions.length) {
+    const row = document.createElement("div");
+    row.className = "cheer-actions";
+    for (const [i, action] of actions.entries()) {
+      const link = document.createElement(action.href ? "a" : "button");
+      link.className = i === 0 ? "btn cheer-go" : "btn2";
+      link.textContent = action.label;
+      if (action.href) link.href = action.href;
+      else link.type = "button";
+      link.addEventListener("click", () => { box.remove(); action.onclick?.(); });
+      row.append(link);
+    }
+    box.querySelector(".cheer-card").append(row);
+    addEventListener("hashchange", () => box.remove(), { once: true });
+  }
   document.body.append(box);
-  if (style === "bubble") setTimeout(() => box.remove(), 4500);
+  if (style === "bubble" && !actions.length) setTimeout(() => box.remove(), 4500);
   return box;
 }

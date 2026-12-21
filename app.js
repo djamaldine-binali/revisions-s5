@@ -1070,19 +1070,37 @@ function renderQuiz(main, id, count, recallKey) {
   ));
 
   if (format === "written" && run.checked) {
-    blocks.push(fold("expect", "Ce qui est attendu", `${run.expectDone.size} sur ${question.expect.length} cochés`, [
-      ...question.expect.map((item, i) => el(
-        "button",
-        { type: "button", class: "li top", "aria-pressed": String(run.expectDone.has(i)), "data-focus": `expect-${i}`, onclick: () => {
-          if (run.expectDone.has(i)) run.expectDone.delete(i);
-          else run.expectDone.add(i);
-          route();
-        } },
-        checkbox(run.expectDone.has(i)),
-        el("span", { class: "txt" }, el("span", { class: "t2" }, item)),
-      )),
+    // Grading split like the Clinique correction lines: what a 10/20 needs, then what raises the mark
+    const expectGroups = Array.isArray(question.expect)
+      ? [{ items: question.expect }]
+      : [{ title: "Pour avoir la moyenne (10/20)", items: question.expect.pass }, { title: "Pour monter au-dessus de 10", items: question.expect.more }];
+    const expectCount = expectGroups.reduce((sum, group) => sum + group.items.length, 0);
+    let offset = 0;
+    const expectRows = expectGroups.flatMap((group) => {
+      const start = offset;
+      offset += group.items.length;
+      return [
+        group.title ? el("h3", { class: "expect-h" }, group.title) : null,
+        ...group.items.map((item, n) => {
+          const i = start + n;
+          return el(
+            "button",
+            { type: "button", class: "li top", "aria-pressed": String(run.expectDone.has(i)), "data-focus": `expect-${i}`, onclick: () => {
+              if (run.expectDone.has(i)) run.expectDone.delete(i);
+              else run.expectDone.add(i);
+              route();
+            } },
+            checkbox(run.expectDone.has(i)),
+            el("span", { class: "txt" }, el("span", { class: "t2" }, item)),
+          );
+        }),
+      ];
+    });
+    blocks.push(fold("expect", "Ce qui est attendu", `${run.expectDone.size} sur ${expectCount} cochés`, [
+      ...expectRows,
       question.src ? kvRow("Source", question.src, true) : null,
     ]));
+    if (question.errors) blocks.push(fold("errors", "Les erreurs qui font perdre des points", "", question.errors.map((item) => el("div", { class: "li top" }, el("span", { class: "txt" }, el("span", { class: "t2" }, item))))));
     if (question.plan) blocks.push(fold("plan", "Un plan possible", "", question.plan.map((part) => el("div", { class: "plan-part" }, el("h3", {}, part.title), part.points.map((point) => el("p", {}, point))))));
     if (question.model) blocks.push(fold("model", question.modelTitle ?? "Un exemple rédigé", "À lire après avoir écrit ta réponse", el("div", { class: "exam-text" }, question.model.map((paragraph) => el("p", {}, paragraph)))));
   }
@@ -1134,9 +1152,9 @@ function renderQuiz(main, id, count, recallKey) {
   );
 }
 
-// The parts of a written answer's correction: what is expected and the plan
+// The parts of a written answer's correction: what is expected, the usual mistakes and the plan
 // start open, the written example starts closed. Each one can be folded.
-const FOLDS_OPEN = { expect: true, plan: true, model: false };
+const FOLDS_OPEN = { expect: true, errors: true, plan: true, model: false };
 
 function fold(key, title, sub, content) {
   const open = run.folds[key];

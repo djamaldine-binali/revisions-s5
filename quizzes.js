@@ -33,6 +33,9 @@ export const FORMATS = {
 };
 
 const ESSAY_RULE = "Mini-dissertation en 30 min, sur papier, sans notes : rédige l'introduction complète, puis le plan détaillé avec les auteurs.";
+// Wording of the 2025-2026 Clinique exam, the latest past paper: a quotation from a required reading
+const ESSAY_TASK = "Votre travail devra : expliquer et contextualiser la citation ; mobiliser les concepts de façon précise ; citer explicitement vos références théoriques et bibliographiques à chaque utilisation ; structurer l'ensemble de manière argumentative (introduction, développement, conclusion).";
+const essaySubject = (approach, opening) => `À partir de la citation donnée, vous rédigerez une dissertation en la problématisant rigoureusement, en vous appuyant principalement sur ${approach}. Dans votre conclusion, vous pourrez ouvrir la réflexion en mobilisant, de façon mesurée, ${opening}.`;
 const CASE_RULE = "Mini-cas en 20 min, sur papier, sans document : une page rédigée. Le jour J, le cas est plus long et tu as 1h30.";
 const OPEN_RULE = "Rédige une réponse d'une quinzaine de lignes sur papier, sans notes : définis, cite les auteurs, donne un exemple.";
 export const CASE_QUESTION = "Quels questionnements professionnels cette situation soulève-t-elle ? Propose ensuite la démarche que tu suivrais pour les éclairer, en t'appuyant sur l'éthique, la posture et les méthodes du psychologue social.";
@@ -104,26 +107,51 @@ export const QUIZZES = {
     time: "30 min",
     questions: [{
       rule: ESSAY_RULE,
-      q: "Établir un diagnostic, est-ce seulement reconnaître des signes ?",
-      expect: [
-        "Les termes sont définis : signe (observation objective), symptôme (expérience du patient), syndrome, sémiologie.",
-        "La problématique oppose deux démarches : repérer et classer, ou rencontrer un sujet.",
-        "Ey (1960) est cité : le diagnostic est inséparable de la prise de contact, c'est une « rencontre ».",
-        "Freud (1916-1917) est cité : la psychanalyse est à la psychiatrie ce que l'histologie est à l'anatomie.",
-        "Canguilhem (1943/1966) sert à dire ce qu'on diagnostique : une autre norme, pas une absence de norme.",
-        "Le plan répond à la question et ne récite pas le cours.",
+      context: [
+        "« Le malade est malade pour ne pouvoir admettre qu'une norme. Pour employer une expression qui nous a déjà beaucoup servi, le malade n'est pas anormal par absence de norme, mais par incapacité d'être normatif. »",
+        "CANGUILHEM, G. (1943/1966). Le normal et le pathologique, chapitre 4 « Maladie, guérison, santé ». Paris, PUF, 2023, p. 160.",
+      ],
+      q: essaySubject("la conception du normal et du pathologique présentée au CM1", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
+      steps: ESSAY_TASK,
+      expect: {
+        pass: [
+          "L'introduction situe la citation dans son texte, une lecture obligatoire : Canguilhem, Le normal et le pathologique (1943/1966), chapitre 4, où il s'appuie sur les malades cérébraux étudiés par Goldstein.",
+          "La problématique naît des mots de la citation au lieu d'être plaquée, par exemple : si le malade n'est pas sans norme, qu'est-ce qui le distingue de l'homme sain ? Le plan annoncé y répond.",
+          "Les trois idées de la citation sont dans l'argumentation : le malade n'admet plus qu'une seule norme ; il n'est pas « sans norme » ; ce qu'il a perdu, c'est la capacité d'être normatif, de créer de nouvelles normes.",
+          "Les notions sont définies à chaque usage, avec au moins l'auteur et la date : norme, normatif, normal (qui ne veut pas dire moyen), pathologique.",
+          "La conception quantitative ou déficitaire de la maladie, un plus ou un moins de santé, est discutée : pour Canguilhem, la maladie est « une nouvelle dimension de la vie ».",
+          "Le lien est fait avec les psychoses, objet du cours : une approche non déficitaire de la psychose (CM1), la maladie comme « vie rétrécie » (TD1).",
+          "Le style est universitaire : on argumente au lieu de paraphraser ou d'énumérer, sans avis personnel ni expression familière.",
+          "Le plan prévoit une conclusion qui fait la synthèse, et une ouverture développée en quelques phrases, pas un simple nom d'auteur.",
+        ],
+        more: [
+          "Goldstein, cité par Canguilhem : le malade se protège dans un milieu rétréci pour éviter la réaction catastrophique, d'où son goût de l'ordre et de la monotonie.",
+          "Le normal se juge pour chaque individu, pas avec une moyenne : la frontière est imprécise entre plusieurs individus, mais précise pour un même individu au fil du temps.",
+          "« Ce sont les malades qui appellent le médecin » : la clinique précède la physiologie, et c'est l'individu qui juge de son état (le pathos, une vie contrariée).",
+          "Une lecture critique de la sémiologie : décrire des troubles en plus ou en moins (hyper-, hypo-, a- ; Kapsambelis, 2012) reste une logique quantitative.",
+        ],
+      },
+      errors: [
+        "Faire dire à Canguilhem que le malade n'a plus de norme, alors que la citation dit l'inverse.",
+        "Confondre normal et moyen.",
+        "Réciter le CM1 sans partir des mots de la citation.",
+        "Parler de la maladie en général sans revenir à la psychose.",
+        "Une problématique sans rapport direct avec la citation.",
+        "Une ouverture réduite au nom d'un auteur en une ou deux lignes.",
       ],
       plan: [
-        { title: "I. Reconnaître des signes est indispensable", points: ["A. La sémiologie donne un vocabulaire commun (Kapsambelis, 2012)", "B. Signe, symptôme, syndrome : du repérage au diagnostic"] },
-        { title: "II. Mais un signe ne dit rien sans le sujet", points: ["A. Ey : comprendre la place du symptôme dans la vie psychique", "B. Canguilhem : le malade vit selon une autre norme"] },
-        { title: "III. Diagnostiquer engage une relation", points: ["A. Clinique du regard et clinique du transfert", "B. Psychiatrie et psychanalyse : deux niveaux d'étude, puis un rapport plus conflictuel"] },
+        { title: "Introduction", points: ["Situer : Canguilhem (1943/1966), chapitre « Maladie, guérison, santé », à partir des malades de Goldstein", "Définir norme, normatif, pathologique", "Problématique : si le malade a une norme, en quoi est-il malade ? Annonce du plan"] },
+        { title: "I. Le malade n'est pas sans norme", points: ["A. Contre la maladie comme simple variation de la santé (Comte, Claude Bernard)", "B. Une norme unique et rigide : le milieu rétréci, la réaction catastrophique (Goldstein)"] },
+        { title: "II. Être sain, c'est pouvoir changer de norme", points: ["A. Normal ne veut pas dire moyen : un jugement sur un individu", "B. Le malade juge de son état : « ce sont les malades qui appellent le médecin », le pathos"] },
+        { title: "III. Ce que cette idée change pour penser la psychose", points: ["A. Une approche non déficitaire, que le cours rattache à Freud (CM1)", "B. Les limites d'une sémiologie du plus et du moins (Kapsambelis, 2012) ; le diagnostic comme rencontre (Ey, 1960)"] },
+        { title: "Conclusion", points: ["Synthèse : la maladie est une autre allure de la vie, plus pauvre, pas un vide", "Ouverture mesurée : la perte de l'évidence naturelle chez Blankenburg (phénoménologie, CM3)"] },
       ],
       modelTitle: "Un exemple d'introduction",
       model: [
-        "Poser un diagnostic semble d'abord une affaire d'observation : le clinicien repère des signes, les rapproche et leur donne un nom. La sémiologie, étude des signes des maladies, lui fournit pour cela un vocabulaire précis. Pourtant, Henri Ey écrit en 1960 que l'élaboration du diagnostic n'est pas séparable de la prise de contact avec le patient, et parle d'une « rencontre ». Si le diagnostic se joue dans une relation, le signe ne suffit plus : il faut encore comprendre ce qu'il signifie pour celui qui le présente.",
-        "Comment concilier la rigueur d'un repérage objectif et l'attention à un sujet singulier ? Nous verrons d'abord que la reconnaissance des signes fonde la démarche diagnostique. Nous montrerons ensuite, avec Ey et Canguilhem, qu'un signe isolé ne dit pas ce qui est pathologique. Nous verrons enfin que le diagnostic engage une relation, que la psychanalyse a placée au centre de sa clinique.",
+        "Dans le chapitre « Maladie, guérison, santé » du Normal et le pathologique (1943, rééd. 1966), Georges Canguilhem, philosophe et médecin, s'appuie sur les travaux de Kurt Goldstein sur les malades cérébraux. Ces malades organisent leur vie autour d'un ordre strict : ils évitent tout changement qui risquerait de déclencher une « réaction catastrophique ». Canguilhem en tire une formule : « le malade n'est pas anormal par absence de norme, mais par incapacité d'être normatif ». Une norme est une règle qui oriente la vie ; être normatif, c'est pouvoir instituer de nouvelles normes quand le milieu change. La citation renverse donc une idée courante : la maladie ne serait pas un manque de règle, mais une règle unique, devenue impossible à modifier.",
+        "Si le malade n'est pas privé de norme, qu'est-ce qui le distingue de l'homme sain, et que change cette conception pour penser la psychose, souvent décrite comme un déficit ? Nous verrons d'abord que, pour Canguilhem, la maladie est une norme à part entière, mais rétrécie. Nous montrerons ensuite que la santé se définit comme une capacité de changer de norme, que seul l'individu peut juger. Nous verrons enfin ce que cette approche apporte, et ce qu'elle laisse ouvert, pour une clinique non déficitaire des psychoses.",
       ],
-      src: "CM1",
+      src: "CM1 · Canguilhem (1943/1966), lecture obligatoire · sur le modèle du sujet et des lignes de correction 2025-2026",
     }],
   },
 
@@ -135,26 +163,51 @@ export const QUIZZES = {
     time: "30 min",
     questions: [{
       rule: ESSAY_RULE,
-      q: "Pour les aliénistes du XIXe siècle, le délire est-il un état ou une évolution ?",
-      expect: [
-        "Les termes sont définis : délire, aliénation, aliénistes.",
-        "Le délire comme état à classer : Pinel (manie, mélancolie), Esquirol (la chaîne qui se dissocie, la monomanie).",
-        "Le délire comme processus : Griesinger, puis Falret, Lasègue (1852) et Magnan.",
-        "Les étapes sont comparées, pas seulement énumérées : un début vague, puis une systématisation.",
-        "La nuance : Kraepelin classe en tenant compte de l'évolution.",
-        "La réponse montre ce que le changement apporte : le délire prend une fonction (expliquer, tenter de guérir).",
+      context: [
+        "« La clinique psychiatrique représente en quelque sorte la sublimation épistémologique de cette intuition du sens commun, en tant que la grille nosologique sur laquelle elle débouche s'organise essentiellement sur ce qu'on pourrait appeler l'indice de non-compréhension de l'observateur. Ce qui est compréhensible, réductible, du discours et du comportement du patient se situe hors du champ de pertinence du discours psychiatrique, du côté de la psychologie, au sens commun ou au sens technique, et de la sociologie […]. »",
+        "BERCHERIE, P. (2004). « Postface : Freud dans le champ psychiatrique ». Dans Histoire et structure du savoir psychiatrique. Les fondements de la clinique 1. Paris, L'Harmattan, pp. 223-233.",
+      ],
+      q: essaySubject("les conceptions aliénistes présentées au CM2", "une autre approche étudiée en cours (psychanalytique ou phénoménologique)"),
+      steps: ESSAY_TASK,
+      expect: {
+        pass: [
+          "L'introduction situe la citation : Bercherie (2004), postface d'Histoire et structure du savoir psychiatrique, lecture obligatoire du CM2. L'« intuition du sens commun », c'est la désignation, parmi les déviants de l'Hôpital Général, d'un groupe ressenti comme incompréhensible : les fous.",
+          "La problématique naît de la citation, par exemple : la psychiatrie aliéniste définit-elle la folie par ce qu'elle est, ou par ce que le médecin n'en comprend pas ? Le plan annoncé y répond.",
+          "Les trois idées de la citation sont dans l'argumentation : la clinique psychiatrique prolonge une intuition du sens commun ; sa classification repose sur ce que l'observateur ne comprend pas ; ce qui se comprend est renvoyé à la psychologie et à la sociologie.",
+          "Les aliénistes servent l'argumentation, avec au moins l'auteur et la date, au lieu d'être énumérés : Pinel (observer, nommer, comparer, classer ; le traitement moral), Esquirol (la chaîne du délire qui se dissocie, la monomanie), Griesinger (1845).",
+          "Les notions sont définies à chaque usage : aliénation, nosologie, sémiologie, délire.",
+          "La naissance de l'asile est située : le démembrement de l'Hôpital Général après la Révolution, une institution pour chaque déviance (Bercherie ; le Grand Renfermement chez Foucault).",
+          "Le style est universitaire : on argumente au lieu de paraphraser ou d'énumérer, sans avis personnel ni expression familière.",
+          "Le plan prévoit une conclusion qui fait la synthèse, et une ouverture développée en quelques phrases, pas un simple nom d'auteur.",
+        ],
+        more: [
+          "Le délire devient un processus avec Griesinger, puis Falret, Lasègue (1852) et Magnan : en le suivant dans le temps, le médecin y retrouve une logique (expliquer, apaiser), ce qui déplace l'indice de non-compréhension.",
+          "Freud brouille cet indice : en découvrant le sens du symptôme, il rend compréhensible ce que la psychiatrie rangeait dans l'incompréhensible (Bercherie ; l'histologie et l'anatomie chez Freud, 1916-1917).",
+          "Morel et la dégénérescence héréditaire : quand le sens échappe, on cherche une cause dans l'hérédité. Théorie abandonnée, qui a nourri l'eugénisme.",
+          "Le « trouble générateur » de Minkowski, que Bercherie cite juste après : ce qui reste irréductible organise la nosologie.",
+        ],
+      },
+      errors: [
+        "Lire « non-compréhension » comme l'incompréhension du patient : c'est celle de l'observateur.",
+        "Dérouler les aliénistes dans l'ordre chronologique sans les relier à la citation.",
+        "Attribuer la citation à Foucault ou à Minkowski.",
+        "Confondre sémiologie (l'étude des signes) et nosologie (le classement des maladies).",
+        "Une problématique sans rapport direct avec la citation.",
+        "Une ouverture réduite au nom d'un auteur en une ou deux lignes.",
       ],
       plan: [
-        { title: "I. Un état que l'on observe et que l'on classe", points: ["A. Pinel : observer, nommer, comparer, classer", "B. Esquirol : le délire défini par la dissociation entre sensations, idées et volonté"] },
-        { title: "II. Un processus qui se transforme", points: ["A. Griesinger : une seule maladie qui change d'état", "B. Falret, Lasègue, Magnan : des phases, de l'inquiétude à la systématisation"] },
-        { title: "III. Ce que l'évolution révèle", points: ["A. Le délire explique et apaise : l'humeur se stabilise (Lasègue)", "B. Une tentative de guérison, mais aussi une chronicité : Griesinger, Magnan, Kraepelin"] },
+        { title: "Introduction", points: ["Situer : Bercherie (2004) retrace la naissance de la psychiatrie, de l'Hôpital Général à Freud", "Définir sens commun, nosologie, compréhension", "Problématique et annonce du plan"] },
+        { title: "I. Une clinique née d'un tri social", points: ["A. Le démembrement de l'Hôpital Général : à chaque déviance son institution, l'asile pour les fous", "B. Pinel : observer, nommer, comparer, classer ; le traitement moral"] },
+        { title: "II. Classer ce que l'on ne comprend pas", points: ["A. Esquirol : le délire comme chaîne qui se dissocie, la monomanie", "B. Morel : chercher une cause dans l'hérédité quand le sens échappe"] },
+        { title: "III. Quand l'incompréhensible commence à se comprendre", points: ["A. Griesinger, Falret, Lasègue, Magnan : le délire a une évolution et une logique", "B. Freud : le symptôme a un sens, ce qui brouille l'indice de non-compréhension"] },
+        { title: "Conclusion", points: ["Synthèse : la frontière du pathologique dépend aussi du regard de l'observateur", "Ouverture mesurée : Jaspers et la compréhension, ou le vécu en première personne (phénoménologie, CM3)"] },
       ],
       modelTitle: "Un exemple d'introduction",
       model: [
-        "Lorsque Pinel observe, nomme, compare et classe les formes de la folie, il cherche des catégories stables : la manie, la mélancolie. Le délire y apparaît comme un état que le médecin reconnaît. Quelques décennies plus tard, Lasègue (1852) décrit au contraire le délire de persécution comme une histoire, qui commence par un malaise indéfinissable et s'organise peu à peu autour d'une idée. Entre ces deux approches, l'objet de la psychiatrie a changé.",
-        "Faut-il voir dans le délire un état que l'on classe, ou un processus que l'on suit ? Nous étudierons d'abord la démarche de classement de Pinel et d'Esquirol. Nous verrons ensuite comment Griesinger, puis Falret, Lasègue et Magnan introduisent l'idée d'une évolution. Nous montrerons enfin que ce changement de regard donne au délire une fonction pour le sujet, sans effacer le risque de chronicité.",
+        "Pour Paul Bercherie, la psychiatrie naît à la Révolution, lorsque l'Hôpital Général, où la monarchie enfermait pêle-mêle délinquants, vagabonds, indigents, malades et fous, est démembré : chaque groupe de déviants reçoit son institution, et les fous l'asile. Ce tri repose sur une intuition du sens commun : parmi les déviants, certains paraissent foncièrement incompréhensibles. Dans la postface de son Histoire et structure du savoir psychiatrique (2004), Bercherie montre que la clinique psychiatrique a fait de cette intuition une méthode : sa nosologie, c'est-à-dire sa classification des maladies, « s'organise essentiellement sur ce qu'on pourrait appeler l'indice de non-compréhension de l'observateur ». Ce qui se comprend dans le discours du patient est laissé à la psychologie et à la sociologie ; seul l'incompréhensible devient objet psychiatrique.",
+        "La psychiatrie aliéniste définit-elle alors la folie par ce qu'elle est, ou par ce que le médecin n'en comprend pas ? Nous verrons d'abord que la clinique naît d'un tri social que Pinel transforme en méthode d'observation et de classement. Nous montrerons ensuite que les aliénistes, d'Esquirol à Morel, classent et cherchent des causes là où le sens leur échappe. Nous verrons enfin comment l'étude de l'évolution du délire, puis la découverte freudienne du sens du symptôme, déplacent cette frontière.",
       ],
-      src: "CM2",
+      src: "CM2 · Bercherie (2004), lecture obligatoire · sur le modèle du sujet et des lignes de correction 2025-2026",
     }],
   },
 
@@ -166,27 +219,50 @@ export const QUIZZES = {
     time: "30 min",
     questions: [{
       rule: ESSAY_RULE,
-      context: ["Dans sa lettre au professeur Flechsig, Schreber attribue ses voix à des forces surnaturelles, là où ses médecins parlent d'hallucinations."],
-      q: "Que peut-on comprendre de la folie en écoutant celui qui la vit ?",
-      expect: [
-        "L'exemple est situé : Schreber, auteur des Mémoires d'un névropathe, écrit à son ancien médecin.",
-        "La problématique confronte deux points de vue : celui du médecin et celui du sujet.",
-        "Le regard du psychiatre : les signes (voix, idées d'influence, conviction inébranlable).",
-        "Le point de vue du sujet : une explication cohérente pour lui, adressée à quelqu'un.",
-        "Canguilhem : la maladie est une « vie rétrécie », un pathos, pas un simple écart à la norme.",
-        "Les limites : écouter ne veut pas dire adhérer au délire, ni nier la souffrance.",
+      context: [
+        "« Comme j'en fais la remarque à la fin du chapitre IV et au début du chapitre V des Mémoires, nul doute pour moi que le primum movens de ce qui a toujours été considéré par mes médecins comme de banales « hallucinations », et qui en revanche a pour moi la signification d'une relation avec des forces surnaturelles, consistât en une commande exercée par votre système nerveux sur mon système nerveux. »",
+        "SCHREBER, D. P. (1903). Mémoires d'un névropathe, « Lettre ouverte à M. le professeur Flechsig », pp. 20-21. Texte du TD1.",
+      ],
+      q: essaySubject("les approches de la folie et de la normalité travaillées au TD1 et au CM1", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
+      steps: ESSAY_TASK,
+      expect: {
+        pass: [
+          "L'introduction situe la citation : la lettre ouverte qui ouvre les Mémoires d'un névropathe (1903), adressée par Schreber à son ancien médecin, le professeur Flechsig.",
+          "La problématique naît de la citation, par exemple : la même expérience est « hallucination » pour les médecins et « relation avec des forces surnaturelles » pour Schreber ; qui peut dire ce qu'est la folie ? Le plan annoncé y répond.",
+          "Les trois idées de la citation sont dans l'argumentation : le désaccord entre le regard des médecins et celui du sujet ; la signification que l'expérience a pour Schreber ; l'explication qu'il construit (le primum movens, une commande d'un système nerveux sur l'autre).",
+          "Le regard psychiatrique est décrit avec précision : l'hallucination, « perception sans objet » (Brierre de Boismont) que Ey complète par « sans objet à percevoir », les idées d'influence, la conviction (Kapsambelis, 2012).",
+          "Folie et normalité sont pensées avec les auteurs du TD1 et du CM1, avec au moins l'auteur et la date : Canguilhem (une autre norme, une « vie rétrécie »), les trois paradigmes de Lantéri-Laura.",
+          "La qualification d'« insensé » est interrogée au-delà d'une conception déficitaire : Schreber raisonne, argumente, cherche à concilier les faits avec le respect de Flechsig.",
+          "Le style est universitaire : on argumente au lieu de paraphraser ou d'énumérer, sans avis personnel ni expression familière.",
+          "Le plan prévoit une conclusion qui fait la synthèse, et une ouverture développée en quelques phrases, pas un simple nom d'auteur.",
+        ],
+        more: [
+          "Schreber s'adresse à quelqu'un : écrire à Flechsig et publier ses Mémoires, c'est chercher à être compris et à « faire avancer la connaissance de la vérité ».",
+          "« N'est pas fou qui veut » (Lacan) et le trouble de l'émergence (Oury) : la folie n'est ni un choix ni un simple écart.",
+          "Une lecture critique des catégories : « hallucination » est le mot des médecins, et les paradigmes de Lantéri-Laura montrent que ce qu'on appelle folie a une histoire.",
+          "Le délire construit une explication : Griesinger y voit une tentative de guérison (CM2).",
+        ],
+      },
+      errors: [
+        "Se contenter de dire que Schreber « délire » ou « hallucine » sans expliquer ce que la citation montre.",
+        "Reprendre le point de vue de Schreber comme s'il était vrai, ou au contraire le disqualifier sans l'écouter.",
+        "Plaquer la lecture freudienne du cas (TD3, hors du programme de l'examen) sans la définir ni la situer.",
+        "Une problématique sans rapport direct avec la citation.",
+        "Une ouverture réduite au nom d'un auteur en une ou deux lignes.",
       ],
       plan: [
-        { title: "I. Ce que le médecin voit", points: ["A. Des signes : voix, influence, certitude", "B. Une histoire des regards : les trois paradigmes de Lantéri-Laura"] },
-        { title: "II. Ce que le sujet dit", points: ["A. Schreber : expliquer, convaincre, s'adresser à Flechsig", "B. Canguilhem : des malades plutôt que des maladies"] },
-        { title: "III. Ce que l'écoute permet, et ses limites", points: ["A. Donner un sens au délire au lieu de n'y voir qu'une erreur", "B. Garder une position clinique : ni adhérer, ni disqualifier"] },
+        { title: "Introduction", points: ["Situer : la lettre ouverte à Flechsig en tête des Mémoires d'un névropathe (1903)", "Définir hallucination, délire, folie, normalité", "Problématique et annonce du plan"] },
+        { title: "I. Pour les médecins : des signes à reconnaître", points: ["A. Hallucinations, idées d'influence, conviction : la sémiologie (Kapsambelis, 2012)", "B. Un regard qui a une histoire : les trois paradigmes de Lantéri-Laura"] },
+        { title: "II. Pour Schreber : une expérience qui a un sens", points: ["A. Une explication construite et argumentée, adressée à son médecin", "B. Canguilhem : une autre norme, une « vie rétrécie », pas une absence de raison"] },
+        { title: "III. Penser la folie entre ces deux regards", points: ["A. Ni adhérer au délire, ni le réduire à une erreur", "B. La folie n'est pas un choix : « n'est pas fou qui veut » (Lacan), le trouble de l'émergence (Oury)"] },
+        { title: "Conclusion", points: ["Synthèse : la folie se décrit de l'extérieur et se comprend aussi à partir de ce que le sujet en dit", "Ouverture mesurée : Griesinger et le délire comme tentative de guérison (CM2)"] },
       ],
       modelTitle: "Un exemple d'introduction",
       model: [
-        "Dans la lettre qu'il adresse au professeur Flechsig, son ancien médecin, Schreber affirme que des voix invoquent ce nom cent fois par jour. Ses médecins y voient de « banales hallucinations » ; il y voit l'action de forces surnaturelles. Le même phénomène reçoit ainsi deux explications : l'une le décrit de l'extérieur, comme un signe, l'autre le raconte de l'intérieur, comme une expérience.",
-        "Que peut apporter la parole de celui qui délire à la compréhension de la folie ? Nous verrons d'abord ce que repère le regard médical et comment ce regard a changé au cours de l'histoire. Nous étudierons ensuite ce que Schreber cherche à faire en écrivant, en nous appuyant sur Canguilhem. Nous nous demanderons enfin à quelles conditions cette écoute reste clinique.",
+        "En 1903, Daniel Paul Schreber publie ses Mémoires d'un névropathe. Il les ouvre par une lettre au professeur Flechsig, le psychiatre qui l'a soigné. Il y écrit que ce que ses médecins ont toujours tenu pour de banales « hallucinations » a pour lui « la signification d'une relation avec des forces surnaturelles », dont la cause première serait une « commande » exercée par le système nerveux de Flechsig sur le sien. En sémiologie psychiatrique, l'hallucination désigne une perception sans objet à percevoir, et le délire une conviction que rien n'entame. Schreber ne nie pas l'expérience : il en conteste le nom.",
+        "Une même expérience reçoit donc deux noms. Qui peut dire ce qu'elle est, et que nous apprend ce désaccord sur la frontière entre folie et normalité ? Nous verrons d'abord ce que le regard médical reconnaît dans cette lettre, et comment ce regard s'est construit au cours de l'histoire. Nous montrerons ensuite que Schreber construit une explication cohérente pour lui, qui invite à penser le pathologique comme une autre norme plutôt que comme une absence de raison. Nous verrons enfin comment le clinicien peut tenir ensemble ces deux points de vue.",
       ],
-      src: "TD1 · lettre ouverte de Schreber",
+      src: "TD1 · lettre ouverte de Schreber · sur le modèle du sujet et des lignes de correction 2025-2026",
     }],
   },
 

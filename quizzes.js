@@ -111,7 +111,7 @@ export const QUIZZES = {
         "« Le malade est malade pour ne pouvoir admettre qu'une norme. Pour employer une expression qui nous a déjà beaucoup servi, le malade n'est pas anormal par absence de norme, mais par incapacité d'être normatif. »",
         "CANGUILHEM, G. (1943/1966). Le normal et le pathologique, chapitre 4 « Maladie, guérison, santé ». Paris, PUF, 2023, p. 160.",
       ],
-      q: essaySubject("l'approche de Canguilhem", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
+      q: essaySubject("l'approche de Canguilhem", "une approche phénoménologique étudiée en cours (Jaspers, Minkowski ou Blankenburg)"),
       steps: ESSAY_TASK,
       expect: {
         pass: [
@@ -167,7 +167,7 @@ export const QUIZZES = {
         "« La clinique psychiatrique représente en quelque sorte la sublimation épistémologique de cette intuition du sens commun, en tant que la grille nosologique sur laquelle elle débouche s'organise essentiellement sur ce qu'on pourrait appeler l'indice de non-compréhension de l'observateur. Ce qui est compréhensible, réductible, du discours et du comportement du patient se situe hors du champ de pertinence du discours psychiatrique, du côté de la psychologie, au sens commun ou au sens technique, et de la sociologie […]. »",
         "BERCHERIE, P. (2004). « Postface : Freud dans le champ psychiatrique ». Dans Histoire et structure du savoir psychiatrique. Les fondements de la clinique 1. Paris, L'Harmattan, pp. 223-233.",
       ],
-      q: essaySubject("l'approche aliéniste", "une autre approche étudiée en cours (psychanalytique ou phénoménologique)"),
+      q: essaySubject("l'approche aliéniste", "une approche phénoménologique étudiée en cours (Jaspers, Minkowski ou Blankenburg)"),
       steps: ESSAY_TASK,
       expect: {
         pass: [
@@ -223,7 +223,7 @@ export const QUIZZES = {
         "« Comme j'en fais la remarque à la fin du chapitre IV et au début du chapitre V des Mémoires, nul doute pour moi que le primum movens de ce qui a toujours été considéré par mes médecins comme de banales « hallucinations », et qui en revanche a pour moi la signification d'une relation avec des forces surnaturelles, consistât en une commande exercée par votre système nerveux sur mon système nerveux. »",
         "SCHREBER, D. P. (1903). Mémoires d'un névropathe, « Lettre ouverte à M. le professeur Flechsig », pp. 20-21. Texte du TD1.",
       ],
-      q: essaySubject("les approches psychiatrique et épistémologique de la folie", "une autre approche étudiée en cours (aliéniste ou phénoménologique)"),
+      q: essaySubject("les approches psychiatrique et épistémologique de la folie", "une approche aliéniste étudiée en cours (Esquirol, Griesinger ou Lasègue)"),
       steps: ESSAY_TASK,
       expect: {
         pass: [

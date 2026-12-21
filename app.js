@@ -3,6 +3,7 @@ import { cheer, cheerText } from "./cheer.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { EXAMS } from "./exams.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
+import { GLOSSARY } from "./docs/glossary.js";
 import { ME, OPENING, CLOSING, PARTS } from "./trame.js";
 import { PROGRAMME, KEY_DATES, TODO, RULE, UPDATED, DATES_NOTE } from "./programme.js";
 
@@ -865,7 +866,72 @@ function segments(count, stateOf) {
   return el("div", { class: "segs", "aria-hidden": "true" }, spans);
 }
 
+// ---------- Tappable glossary words on a sheet
+
+let closeDefinition = () => {};
+
+function showDefinition(spot, entry) {
+  const wasOpen = spot.getAttribute("aria-expanded") === "true";
+  closeDefinition();
+  if (wasOpen) return;
+  const wrap = spot.parentElement;
+  const pop = el("div", { class: "gloss-pop", id: "gloss-pop", role: "tooltip" }, el("b", {}, entry.term), entry.text);
+  spot.after(pop);
+  spot.setAttribute("aria-expanded", "true");
+  spot.setAttribute("aria-describedby", "gloss-pop");
+
+  // under the word, or above it when it sits low on the page; never past the page edges
+  const gap = 6;
+  const left = Math.min(Math.max(spot.offsetLeft, gap), wrap.clientWidth - pop.offsetWidth - gap);
+  const below = spot.offsetTop + spot.offsetHeight + gap;
+  const top = below + pop.offsetHeight > wrap.clientHeight ? spot.offsetTop - pop.offsetHeight - gap : below;
+  pop.style.left = `${Math.max(left, gap)}px`;
+  pop.style.top = `${top}px`;
+
+  const onPointer = (event) => {
+    if (!pop.contains(event.target) && !event.target.closest(".gloss-spot")) closeDefinition();
+  };
+  const onKey = (event) => {
+    if (event.key !== "Escape") return;
+    closeDefinition();
+    spot.focus();
+  };
+  document.addEventListener("pointerdown", onPointer, true);
+  document.addEventListener("keydown", onKey);
+  closeDefinition = () => {
+    pop.remove();
+    spot.setAttribute("aria-expanded", "false");
+    spot.removeAttribute("aria-describedby");
+    document.removeEventListener("pointerdown", onPointer, true);
+    document.removeEventListener("keydown", onKey);
+    closeDefinition = () => {};
+  };
+}
+
+function docPage(id, page, pages, title) {
+  const img = el("img", {
+    src: `docs/${id}/${page + 1}.jpg?v=${DOC_VERSION}`,
+    width: PAGE_WIDTH,
+    height: Math.round(PAGE_WIDTH * pages.ratio),
+    alt: title,
+  });
+  const glossary = GLOSSARY[id];
+  const spots = (glossary?.pages[page] ?? []).map(([x, y, w, h, index]) => {
+    const entry = glossary.entries[index];
+    return el("button", {
+      type: "button",
+      class: "gloss-spot",
+      style: `left: ${x * 100}%; top: ${y * 100}%; width: ${w * 100}%; height: ${h * 100}%`,
+      "aria-label": `Définition : ${entry.term}`,
+      "aria-expanded": "false",
+      onclick: (event) => showDefinition(event.currentTarget, entry),
+    });
+  });
+  return el("div", { class: "page-wrap" }, img, spots);
+}
+
 function renderDoc(main, id, quizId) {
+  closeDefinition();
   if (!Object.hasOwn(DOCS, id) || !Object.hasOwn(DOC_PAGES, id)) {
     main.replaceChildren(topbar("#aujourdhui", "Fiche"), el("div", { class: "wrap" }, el("p", {}, "Ce document n'existe pas ou plus.")));
     return;
@@ -895,13 +961,8 @@ function renderDoc(main, id, quizId) {
   } }, "J'ai fini");
 
   main.replaceChildren(
-    topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer`),
-    el("div", { class: "pages" }, el("img", {
-      src: `docs/${id}/${page + 1}.jpg?v=${DOC_VERSION}`,
-      width: PAGE_WIDTH,
-      height: Math.round(PAGE_WIDTH * pages.ratio),
-      alt: `${info.title}, page ${page + 1} sur ${pages.count}`,
-    })),
+    topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer${GLOSSARY[id] ? " · touche un mot souligné pour sa définition" : ""}`),
+    el("div", { class: "pages" }, docPage(id, page, pages, `${info.title}, page ${page + 1} sur ${pages.count}`)),
     el("div", { class: "bar" }, el("div", { class: "bar-in" },
       el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", "data-focus": "doc-prev", disabled: page === 0, onclick: () => go(-1) }, icon("back")),
       el("div", { class: "mid" },

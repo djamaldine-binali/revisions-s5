@@ -308,10 +308,9 @@ body.focus main { margin-left: 0; }
 .pages { flex: 1; padding: 14px; display: flex; justify-content: center; align-items: flex-start; }
 .page-wrap { position: relative; width: 100%; max-width: 1100px; }
 .pages img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 4px 18px rgba(0, 0, 0, .12); background: #fff; }
-/* lighten only darkens nothing: the dark letters take the colour, the light page under them stays as it is */
-.gloss-spot { position: absolute; padding: 0; border: 0; background: #1f7a8c; mix-blend-mode: lighten; cursor: pointer; }
+.gloss-spot { position: absolute; padding: 0; border: 0; border-bottom: 1.5px solid rgba(69, 54, 125, .7); background: transparent; cursor: pointer; }
 .gloss-spot::after { content: ""; position: absolute; inset: -3px -2px; }
-.gloss-spot[aria-expanded="true"] { background: #c0392b; }
+.gloss-spot[aria-expanded="true"] { background: rgba(69, 54, 125, .16); }
 .gloss-spot:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
 .gloss-pop { position: absolute; z-index: 5; width: max-content; max-width: min(340px, calc(100% - 12px)); padding: 12px 14px; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 8px 28px rgba(0, 0, 0, .22); font-size: 15px; line-height: 1.45; }
 .gloss-pop b { display: block; margin-bottom: 3px; }

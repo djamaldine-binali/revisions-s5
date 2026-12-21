@@ -221,6 +221,28 @@ export const QUIZZES = {
     }],
   },
 
+  "cli-e-quiz": {
+    subject: "cli",
+    format: "single",
+    memo: true,
+    title: "Quiz : les textes des CM1 à CM3",
+    scope: "lectures obligatoires, pour retenir (pas le format de l'examen)",
+    questions: [
+      { q: "Pour Canguilhem, le malade est anormal…", options: ["par absence de toute norme", "par incapacité d'être normatif", "parce qu'il s'écarte de la moyenne", "parce qu'il ne vit plus selon aucune règle"], answer: 1, why: "Sa maladie est encore une norme de vie, mais il ne peut plus en créer d'autres quand le milieu change.", src: "Canguilhem, ch. 4" },
+      { q: "Chez Canguilhem, l'exemple de Napoléon et de son pouls à 40 montre que…", options: ["la moyenne définit le normal", "le normal se juge pour chaque individu", "la maladie est une faute", "la physiologie précède la clinique"], answer: 1, why: "40 pulsations sont aberrantes par rapport à la moyenne, mais normales pour un organisme qui suffit à ses exigences.", src: "Canguilhem, ch. 4" },
+      { q: "Pour Canguilhem, la maladie est…", options: ["une santé en moins", "une santé en plus", "une nouvelle dimension de la vie", "l'absence de vie"], answer: 2, why: "Ce n'est pas une variation quantitative de la santé, contre Comte et Claude Bernard.", src: "Canguilhem, ch. 4" },
+      { q: "Kapsambelis compare la séméiologie psychiatrique…", options: ["à une partition jouée", "au solfège de la musique", "à une photographie", "à un code pénal"], answer: 1, why: "Elle permet de déchiffrer la partition, mais ne suffit pas à l'interpréter.", src: "Kapsambelis, ch. 3" },
+      { q: "« Perception sans objet à percevoir » : qui complète ainsi la définition de l'hallucination ?", options: ["Henri Ey", "Baillarger", "Chaslin", "Jaspers"], answer: 0, why: "Brierre de Boismont parlait de « perception sans objet ». Ey précise : son objet n'est pas du domaine de la perception.", src: "Kapsambelis, ch. 3" },
+      { q: "Selon Bercherie, la psychiatrie s'est construite sur…", options: ["l'écoute du patient", "l'indice de non-compréhension de l'observateur", "la théorie du transfert", "l'analyse des rêves"], answer: 1, why: "Ce qui est compréhensible relève de la psychologie ; ce qui résiste devient maladie.", src: "Bercherie, postface" },
+      { q: "Les trois temps de Bercherie, dans l'ordre :", options: ["rivalité, partage, implosion", "partage, rivalité, implosion", "implosion, partage, rivalité", "partage, implosion, rivalité"], answer: 1, why: "1900-1920 le partage, 1920-1950 la concurrence et la rivalité, puis l'implosion contemporaine.", src: "Bercherie, postface" },
+      { q: "Pour Bercherie, le DSM-3 « athéorique » ressemble à…", options: ["un espéranto", "une grammaire", "un dictionnaire de rêves", "une carte"], answer: 0, why: "Le besoin d'un langage commun montre l'état éclaté de la psychiatrie.", src: "Bercherie, postface" },
+      { q: "Chez Foucault (récit graphique de Chambon), la Nef des fous est…", options: ["une prison du XIXe siècle", "une préfiguration du grand Renfermement", "un hôpital moderne", "une invention de Pinel"], answer: 1, why: "À la Renaissance, les fous errent et on les embarque ; l'enfermement viendra ensuite.", src: "Chambon, d'après Foucault" },
+      { q: "Quelle année Foucault publie-t-il l'Histoire de la folie ?", options: ["1948", "1952", "1961", "1975"], answer: 2, why: "1948, sa tentative de suicide ; 1952, psychologue à Sainte-Anne ; 1961, l'Histoire de la folie.", src: "Chambon, d'après Foucault" },
+      { q: "Pour Cermolacce et al., le symptôme psychiatrique…", options: ["renvoie à un organe caché", "est un intermédiaire vers le vécu du patient", "suffit au diagnostic", "appartient seulement au corps"], answer: 1, why: "Il fait partie d'un tout, et l'observateur n'est pas neutre.", src: "Cermolacce et al." },
+      { q: "« Perte de l'évidence naturelle » : de quel auteur, et à propos de qui ?", options: ["Minkowski, à propos de Schreber", "Blankenburg, à propos d'Anne", "Binswanger, à propos de Suzanne Urban", "Jaspers, à propos d'Ellen West"], answer: 1, why: "Anne ne peut plus vivre sans se questionner sur ce qui va de soi.", src: "Cermolacce et al." },
+    ],
+  },
+
   "cli-a-quiz": {
     subject: "cli",
     format: "single",

@@ -70,9 +70,10 @@ export function cheer(text, style = "bubble", actions = []) {
       row.append(link);
     }
     box.querySelector(".cheer-card").append(row);
-    addEventListener("hashchange", () => box.remove(), { once: true });
   }
   document.body.append(box);
+  // A message that waits for a tap must not stay over the next page.
+  if (style === "full" || actions.length) addEventListener("hashchange", () => box.remove(), { once: true });
   if (style === "bubble" && !actions.length) setTimeout(() => box.remove(), 4500);
   return box;
 }

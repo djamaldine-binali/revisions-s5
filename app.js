@@ -993,7 +993,7 @@ function startRun(id, count, recallKey) {
     return { question, format, order };
   }));
   const redrawn = parts.some((part) => part.draw < part.questions.length);
-  return { key: `${id}/${count}/${recallKey ?? ""}`, redrawn, id, count, recallKey, quiz, questions, index: 0, picked: [], checked: false, results: [], textOpen: false, modelOpen: false, expectDone: new Set() };
+  return { key: `${id}/${count}/${recallKey ?? ""}`, redrawn, id, count, recallKey, quiz, questions, index: 0, picked: [], checked: false, results: [], textOpen: false, folds: { ...FOLDS_OPEN }, expectDone: new Set() };
 }
 
 function renderQuiz(main, id, count, recallKey) {
@@ -1068,9 +1068,8 @@ function renderQuiz(main, id, count, recallKey) {
   ));
 
   if (format === "written" && run.checked) {
-    blocks.push(card(
-      cardHead("Ce qui est attendu", { meta: `${run.expectDone.size} sur ${question.expect.length}` }),
-      question.expect.map((item, i) => el(
+    blocks.push(fold("expect", "Ce qui est attendu", `${run.expectDone.size} sur ${question.expect.length} cochés`, [
+      ...question.expect.map((item, i) => el(
         "button",
         { type: "button", class: "li top", "aria-pressed": String(run.expectDone.has(i)), "data-focus": `expect-${i}`, onclick: () => {
           if (run.expectDone.has(i)) run.expectDone.delete(i);
@@ -1081,18 +1080,9 @@ function renderQuiz(main, id, count, recallKey) {
         el("span", { class: "txt" }, el("span", { class: "t2" }, item)),
       )),
       question.src ? kvRow("Source", question.src, true) : null,
-    ));
-    if (question.plan) blocks.push(card(
-      cardHead("Un plan possible"),
-      question.plan.map((part) => el("div", { class: "plan-part" }, el("h3", {}, part.title), part.points.map((point) => el("p", {}, point)))),
-    ));
-    if (question.model) blocks.push(card(
-      el("button", { type: "button", class: "li", "aria-expanded": String(run.modelOpen), "data-focus": "quiz-model", onclick: () => { run.modelOpen = !run.modelOpen; route(); } },
-        icon("doc"),
-        el("span", { class: "txt" }, el("span", { class: "t2", style: "font-weight: 600" }, question.modelTitle ?? "Un exemple rédigé"), el("span", { class: "t1" }, "À lire après avoir écrit ta réponse")),
-        el("span", { style: "font-weight: 600; color: var(--acc)" }, run.modelOpen ? "Fermer" : "Lire")),
-      run.modelOpen ? el("div", { class: "exam-text", style: "border-top: 1px solid var(--line)" }, question.model.map((paragraph) => el("p", {}, paragraph))) : null,
-    ));
+    ]));
+    if (question.plan) blocks.push(fold("plan", "Un plan possible", "", question.plan.map((part) => el("div", { class: "plan-part" }, el("h3", {}, part.title), part.points.map((point) => el("p", {}, point))))));
+    if (question.model) blocks.push(fold("model", question.modelTitle ?? "Un exemple rédigé", "À lire après avoir écrit ta réponse", el("div", { class: "exam-text" }, question.model.map((paragraph) => el("p", {}, paragraph)))));
   }
 
   const points = format === "written" ? null : questionScore(format, correct, run.picked);
@@ -1121,7 +1111,7 @@ function renderQuiz(main, id, count, recallKey) {
       run.picked = [];
       run.checked = false;
       run.textOpen = false;
-      run.modelOpen = false;
+      run.folds = { ...FOLDS_OPEN };
       run.expectDone = new Set();
       route();
       window.scrollTo(0, 0);
@@ -1139,6 +1129,20 @@ function renderQuiz(main, id, count, recallKey) {
       ),
       button,
     )),
+  );
+}
+
+// The parts of a written answer's correction: what is expected and the plan
+// start open, the written example starts closed. Each one can be folded.
+const FOLDS_OPEN = { expect: true, plan: true, model: false };
+
+function fold(key, title, sub, content) {
+  const open = run.folds[key];
+  return card(
+    el("button", { type: "button", class: "li", "aria-expanded": String(open), "data-focus": `fold-${key}`, onclick: () => { run.folds[key] = !open; route(); } },
+      el("span", { class: "txt" }, el("span", { class: "t2", style: "font-weight: 600" }, title), sub ? el("span", { class: "t1" }, sub) : null),
+      el("span", { style: "font-weight: 600; color: var(--acc)" }, open ? "Fermer" : "Ouvrir")),
+    open ? el("div", { style: "border-top: 1px solid var(--line)" }, content) : null,
   );
 }
 

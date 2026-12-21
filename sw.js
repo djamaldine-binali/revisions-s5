@@ -11,6 +11,7 @@ const SHELL = [
   "trame.js",
   "programme.js",
   "docs/pages.js",
+  "docs/glossary.js",
   "manifest.webmanifest",
   "blots/ter.png",
   "blots/cli.png",

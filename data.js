@@ -27,7 +27,7 @@ export const DOCS = {
   "sta-cm3": { subject: "sta", title: "Stats · CM3 · La régression multiple" },
   "sta-cm4": { subject: "sta", title: "Stats · CM4 · La régression par blocs" },
   "sta-cm5": { subject: "sta", title: "Stats · CM5 · La modération" },
-  "cli-cm1": { subject: "cli", title: "Clinique · CM1 · Psychanalyse et psychiatrie : l'épistémologie" },
+  "cli-cm1": { subject: "cli", title: "Clinique · CM1 · Psychanalyse et psychiatrie : penser le normal et la folie" },
   "cli-td1": { subject: "cli", title: "Clinique · TD1 · La folie et la normalité" },
   "cli-cm2": { subject: "cli", title: "Clinique · CM2 · Les grandes conceptions aliénistes" },
   "cli-cm3": { subject: "cli", title: "Clinique · CM3 · Approche phénoménologique des psychoses" },

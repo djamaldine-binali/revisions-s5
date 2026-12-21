@@ -59,11 +59,11 @@ export const DOCS = {
 
 const neuroSlides = mod("resource", 5031985, "Diaporama complet");
 
-// The internship: weekdays from 14/12, 9h15-17h15. It ended on 21/12.
+// The internship: weekdays from 14/12, 9h15-17h15. It ended on 17/12.
 // On those days the sessions are 1 hour each, in the evening.
 export const STAGE = {
   hours: "9h15-17h15",
-  days: ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17", "2026-12-21"],
+  days: ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17"],
   evening: [
     { time: "17h50-18h20", what: "Rentrer, souffler, manger un morceau" },
     { time: "18h20-19h20", what: "Séance 1" },
@@ -102,39 +102,36 @@ export const PLAN = [
     { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-21", tasks: [
-    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-oral", "Fiche de l'oral"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
-    { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2"), quiz("soc-b", "Mini-examen")] },
+    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + les textes de Canguilhem et Kapsambelis", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-textes", "Fiche des textes"), mod("folder", 4758485, "Biblio obligatoire"), quiz("cli-a-quiz", "Quiz pour retenir"), quiz("cli-a", "Mini-examen")] },
+    { s: "cli", text: "CM2 : les grandes conceptions aliénistes + les textes de Bercherie et Foucault (Chambon)", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), doc("cli-textes", "Fiche des textes"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b", "Mini-examen")] },
+    { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-22", tasks: [
-    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + les textes de Canguilhem et Kapsambelis", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-textes", "Fiche des textes"), mod("folder", 4758485, "Biblio obligatoire"), quiz("cli-a-quiz", "Quiz pour retenir"), quiz("cli-a", "Mini-examen")] },
+    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-oral", "Fiche de l'oral"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
     { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
   { date: "2026-12-23", tasks: [
     { s: "ppo", text: "CM1 + TD1 : psychologie sociale appliquée, le stage", learn: "CM1 + TD1", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz pour retenir"), quiz("ppo-a", "Mini-examen")] },
-    { s: "cli", text: "CM2 : les grandes conceptions aliénistes + les textes de Bercherie et Foucault (Chambon)", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), doc("cli-textes", "Fiche des textes"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b", "Mini-examen")] },
     { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
+    { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2"), quiz("soc-b", "Mini-examen")] },
   ] },
   { date: "2026-12-24", note: "Deux séances seulement, c'est le réveillon.", tasks: [
-    { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2"), quiz("soc-b", "Mini-examen")] },
-    { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c", "Mini-examen")] },
+    { s: "ppo", text: "CM2 + TD2 : préparer, vivre et raconter son stage", learn: "CM2 + TD2", links: [doc("ppo-cm2", "Fiche CM2"), quiz("ppo-b-quiz", "Quiz pour retenir"), quiz("ppo-b", "Mini-examen")] },
+    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [doc("neu-vid1", "Fiche vidéos 1"), mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
   ] },
   { date: "2026-12-25", kind: "rest", title: "Noël" },
   { date: "2026-12-26", tasks: [
-    { s: "ppo", text: "CM2 + TD2 : préparer, vivre et raconter son stage", learn: "CM2 + TD2", links: [doc("ppo-cm2", "Fiche CM2"), quiz("ppo-b-quiz", "Quiz pour retenir"), quiz("ppo-b", "Mini-examen")] },
-    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-oral", "Fiche de l'oral"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
-    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [doc("neu-vid1", "Fiche vidéos 1"), mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
-  ] },
-  { date: "2026-12-27", tasks: [
     { s: "soc", text: "CM3 : heuristiques, preuve sociale, réciprocité, consistance, partage des émotions (diapos 1 à 20 environ)", learn: "CM3", links: [doc("soc-cm3", "Fiche CM3"), mod("resource", 5075937, "CM 3"), quiz("soc-c", "Mini-examen")] },
     { s: "ppo", text: "CM3 + TD3 : le Code de déontologie, les avis de la CNCDP", learn: "CM3 + TD3", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis"), quiz("ppo-c-quiz", "Quiz pour retenir"), quiz("ppo-c", "Mini-examen")] },
     { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [doc("neu-vid2", "Fiche vidéos 2 et 3"), mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
   ] },
-  { date: "2026-12-28", tasks: [
+  { date: "2026-12-27", tasks: [
     { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
     { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Mini-examen")] },
     { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), quiz("mep-a", "Mini-examen")] },
   ] },
+  { date: "2026-12-28", kind: "rest", title: "Journée de rattrapage", note: "Rien de nouveau aujourd'hui : rattrape une séance en retard, sinon souffle." },
   { date: "2026-12-29", tasks: [
     { s: "cli", tag: "format examen", text: "Examens blancs 2 et 3 : un plan détaillé de dissertation en 30 min chacun", links: [quiz("cli-examen-2", "Examen blanc 2"), quiz("cli-examen-3", "Examen blanc 3"), mod("resource", 4758517, "Anciens sujets"), section(1450920, "Lignes de correction")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, sans notes, puis les diapos des questions ratées", links: [quiz("neu", "Quiz complet")] },

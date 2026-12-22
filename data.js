@@ -31,7 +31,6 @@ export const DOCS = {
   "cli-td1": { subject: "cli", title: "Clinique · TD1 · La folie et la normalité" },
   "cli-cm2": { subject: "cli", title: "Clinique · CM2 · Les grandes conceptions aliénistes" },
   "cli-cm3": { subject: "cli", title: "Clinique · CM3 · Approche phénoménologique des psychoses" },
-  "cli-oral": { subject: "cli", title: "Clinique · CM3 · Compléments du cours" },
   "cli-textes": { subject: "cli", title: "Clinique · Les textes des CM1 à CM3, à citer" },
   "neu-cm1": { subject: "neu", title: "Neuro · CM1 · Les apprentissages" },
   "neu-cm2": { subject: "neu", title: "Neuro · CM2 · La mémoire" },
@@ -107,7 +106,7 @@ export const PLAN = [
     { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-22", tasks: [
-    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-oral", "Compléments du CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
+    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
     { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
@@ -153,7 +152,7 @@ export const PLAN = [
     { s: "neu", tag: "format examen", text: "Le QCM d'entraînement d'AMeTICE + refaire les questions ratées du quiz", links: [mod("quiz", 5032011, "QCM d'entraînement"), quiz("neu", "Quiz complet")] },
   ] },
   { date: "2027-01-03", note: "Veille de l'examen de clinique : couche-toi tôt.", tasks: [
-    { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3"), doc("cli-oral", "Compléments du CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes")] },
+    { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes")] },
     { s: "soc", tag: "format examen", text: "L'examen blanc, puis les définitions et expériences des fiches ratées", links: [quiz("soc-examen", "Examen blanc"), doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3")] },
   ] },
   { date: "2027-01-04", kind: "exam", subjects: ["cli"], title: "Examen de clinique", note: "16h-18h, au gymnase, CSU D. Le matin : relire tes fiches de clinique, puis celles de Sociale A pour demain." },

@@ -49,7 +49,7 @@ export const DOCS = {
   "ppo-cm1": { subject: "ppo", title: "PPO · CM1 · Psychologie sociale appliquée" },
   "ppo-cm2": { subject: "ppo", title: "PPO · CM2 · Préparer, vivre et raconter son stage" },
   "ppo-cm3": { subject: "ppo", title: "PPO · CM3 · Le Code de déontologie" },
-  "ppo-td11": { subject: "ppo", title: "PPO · Le Code à l'oral, le TD 11 et les groupes" },
+  "ppo-td11": { subject: "ppo", title: "PPO · TD 11 · Le travail en groupe" },
   "ter-diapo": { subject: "ter", title: "TER · Le diaporama de l'oral (corrigé le 12/12)" },
   "ang-td1": { subject: "ang", title: "Anglais · TD1 et teste-toi" },
   "ang-cm12": { subject: "ang", title: "Anglais · CM1 et CM2 · Articles, CBT, QALMRI" },

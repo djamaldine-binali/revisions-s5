@@ -30,6 +30,9 @@ export const FORMATS = {
   written: {
     rule: "Rédige ta réponse sur papier, sans notes (20 à 25 min), puis compare avec ce qui est attendu. Une liste de mots-clés ne suffit pas.",
   },
+  short: {
+    rule: "Réponds de tête ou à voix haute, sans regarder la fiche, puis découvre la réponse et dis honnêtement si tu la savais.",
+  },
 };
 
 const ESSAY_RULE = "Mini-dissertation en 30 min, sur papier, sans notes : rédige l'introduction complète, puis le plan détaillé avec les auteurs.";

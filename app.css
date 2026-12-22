@@ -337,6 +337,8 @@ body.focus main { margin-left: 0; }
 .opt.right .mark { stroke: #1b1b22; }
 .opt.wrong .mark { stroke: var(--ink); }
 .why { padding: 12px 14px; line-height: 1.5; }
+ul.why { margin: 0; padding-left: 34px; }
+ul.why li + li { margin-top: 6px; }
 .score { flex-direction: row; align-items: center; gap: 12px; }
 .score .big { font-size: 40px; }
 .result-mark { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--grey); }

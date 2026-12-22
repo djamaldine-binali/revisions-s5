@@ -1280,7 +1280,7 @@ export const QUIZZES = {
           "ils ne concernent que le muscle",
         ],
         answer: [0, 1, 3],
-        why: "C : c'est l'inverse, c'est l'objet de la diapo 79, qui schématise le neurone sensoriel avant, après habituation et après sensibilisation (travaux de Bailey et Chen). E : ces changements concernent les neurones.",
+        why: "C : c'est l'inverse, c'est l'objet de la diapo 79, qui schématise le neurone sensoriel avant, après habituation et après sensibilisation. E : ces changements concernent les neurones.",
         src: "diapo 79",
       },
       {

@@ -875,8 +875,8 @@ export const QUIZZES = {
     subject: "ppo",
     format: "single",
     memo: true,
-    title: "Quiz : les articles clés du Code",
-    scope: "2e tour du Code, pour retenir (pas le format de l'examen)",
+    title: "Quiz : les articles clés du Code, le TD 11 et les groupes",
+    scope: "2e tour du Code et TD 11, pour retenir (pas le format de l'examen)",
     questions: [
       { q: "Le secret professionnel (article 7) couvre…", options: ["tout ce que le psychologue apprend, voit, entend ou comprend", "seulement ce qui est écrit dans le dossier", "seulement ce que le patient demande de taire", "seulement les situations qui concernent un mineur"], answer: 0, why: "Ce qu'on lui confie, et aussi ce qu'il comprend par lui-même.", src: "Code de 2021" },
       { q: "L'article 9 porte sur…", options: ["les honoraires", "le consentement libre et éclairé", "la publicité", "les archives"], answer: 1, why: "Les objectifs, les modalités et les limites de l'intervention sont expliqués clairement.", src: "Code de 2021" },

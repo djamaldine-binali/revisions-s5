@@ -1012,6 +1012,34 @@ function shuffled(items) {
   return copy;
 }
 
+// The last answer to every question. A question is known by its text and options,
+// so its history follows it into the mock exams and the recalls.
+const answers = load("answers", {});
+
+function questionId(question) {
+  const text = [question.q, ...(question.options ?? [])].join("|");
+  let hash = 0;
+  for (const char of text) hash = (Math.imul(hash, 31) + char.codePointAt(0)) | 0;
+  return (hash >>> 0).toString(36);
+}
+
+function remember(question, right) {
+  answers[questionId(question)] = { right, at: Date.now() };
+  save("answers", answers);
+}
+
+// A third of an attempt goes to the questions last answered wrong, then come the ones
+// never asked, then those asked longest ago. A recall takes the mistakes first.
+function pick(bank, count, recall) {
+  const last = (question) => answers[questionId(question)];
+  const oldestFirst = (list) => shuffled(list).sort((a, b) => last(a).at - last(b).at);
+  const missed = oldestFirst(bank.filter((question) => last(question) && !last(question).right));
+  const fresh = shuffled(bank.filter((question) => !last(question)));
+  const learnt = oldestFirst(bank.filter((question) => last(question)?.right));
+  const first = recall ? missed.length : Math.ceil(count / 3);
+  return shuffled([...missed.slice(0, first), ...fresh, ...missed.slice(first), ...learnt].slice(0, count));
+}
+
 function correctIndexes(question, format) {
   if (format === "multi") return question.answer;
   if (format === "truefalse") return [question.answer ? 0 : 1];
@@ -1049,7 +1077,7 @@ function startRun(id, count, recallKey) {
   if (!quiz) return null;
   const parts = quiz.parts ?? [{ ...quiz, draw: count ? Math.min(count, quiz.questions.length) : quiz.draw }];
   if (quiz.written && !count) parts.push({ format: "written", questions: quiz.written, draw: 1 });
-  const questions = parts.flatMap(({ format, questions: bank, draw }) => shuffled(bank).slice(0, draw).map((question) => {
+  const questions = parts.flatMap(({ format, questions: bank, draw }) => pick(bank, draw, Boolean(recallKey)).map((question) => {
     let order = [];
     if (format === "truefalse") order = [0, 1];
     else if (format !== "written") order = shuffled(question.options.map((_, i) => i));
@@ -1069,7 +1097,7 @@ function renderQuiz(main, id, count, recallKey) {
   const { quiz } = run;
   const total = run.questions.length;
   const title = `${SUBJECTS[quiz.subject]} · ${quiz.title}`;
-  const sub = recallKey ? "Rappel : 3 questions au hasard" : quiz.scope;
+  const sub = recallKey ? "Rappel : 3 questions, d'abord celles que tu as ratées" : quiz.scope;
   const progress = el("div", { class: "progress" }, segments(total, (i) => {
     if (i < run.results.length) return run.results[i].points === null || run.results[i].points === 1 ? "done" : "miss";
     return i === run.index ? "now" : "";
@@ -1188,6 +1216,7 @@ function renderQuiz(main, id, count, recallKey) {
   } else {
     button = el("button", { type: "button", class: "btn", "data-focus": "quiz-main", onclick: () => {
       run.results.push({ q: question.q, format, points });
+      if (points !== null) remember(question, points === 1);
       run.index++;
       run.picked = [];
       run.checked = false;

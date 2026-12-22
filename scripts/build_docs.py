@@ -46,9 +46,9 @@ SOURCES = {
     "mep-cm4": ("MEP/" + FICHES.format("MEP"), 9, 10),
     "mep-partie2": ("MEP/" + FICHES.format("MEP"), 11, 12),
     "soc-ch1": ("Sociale A/" + FICHES.format("Sociale A"), 1, 4),
-    "soc-ch2": ("Sociale A/" + FICHES.format("Sociale A"), 5, 8),
-    "soc-td1": ("Sociale A/" + FICHES.format("Sociale A"), 9, 10),
-    "soc-cm3": ("Sociale A/" + FICHES.format("Sociale A"), 11, 12),
+    "soc-ch2": ("Sociale A/" + FICHES.format("Sociale A"), 5, 10),
+    "soc-td1": ("Sociale A/" + FICHES.format("Sociale A"), 11, 12),
+    "soc-cm3": ("Sociale A/" + FICHES.format("Sociale A"), 13, 14),
     "ppo-cm1": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 1, 4),
     "ppo-cm2": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 5, 8),
     "ppo-cm3": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 9, 12),
@@ -65,7 +65,7 @@ SOURCES = {
 MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"
 
 # Sheets rewritten with a full glossary: its words become tappable in the app
-GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-cm3", "cli-textes"}
+GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-cm3", "cli-textes", "soc-ch2"}
 # header and footer bands, left out so the running titles are not tappable
 MARGIN = 0.035
 ELISION = re.compile(r"^(l|d|qu|j|n|s|c|m|t)'")

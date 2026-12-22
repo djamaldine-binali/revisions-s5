@@ -1,5 +1,5 @@
 // Encouragements shown when a sheet, a quiz or a mock exam is finished.
-const NAMES = ["louloutre", "choupette", "blondinette", "ma grande", "ma chérie"];
+const NAMES = ["choupette", "blondinette", "ma grande", "ma chérie"];
 
 const LINES = {
   doc: [

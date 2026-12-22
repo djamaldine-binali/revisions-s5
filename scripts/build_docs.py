@@ -108,6 +108,13 @@ def variants(token: str) -> set[str]:
     forms = {token, token + "s", token + "x", token + "e", token + "es"}
     if token.endswith(("s", "x")):
         forms.add(token[:-1])
+    # adjectives from a glossary word: phénoménologie, phénoménologique; normatif, normative; multidimensionnel, multidimensionnelle
+    if token.endswith("ie"):
+        forms.update({token[:-2] + "ique", token[:-2] + "iques"})
+    if token.endswith("if"):
+        forms.update({token[:-1] + "ve", token[:-1] + "ves"})
+    if token.endswith("el"):
+        forms.update({token + "le", token + "les"})
     return forms
 
 
@@ -115,19 +122,22 @@ def glossary_spots(page, entries: list[dict]) -> list[list[float]]:
     """Rectangles (as fractions of the page) of every glossary word on the page, with its entry index."""
     width, height = page.rect.width, page.rect.height
     words = []
-    # the faux bold draws each word twice, a fraction of a point apart: keep one
+    # the faux bold draws each word twice, up to 3 points apart: keep one
     for w in page.get_text("words"):
         if w[1] <= height * MARGIN or w[3] >= height * (1 - MARGIN):
             continue
+        # a lone « or l' carries no letter; the PDF may also split "l'émergence" in one copy and not the other
+        if not normalize(w[4]):
+            continue
         cx, cy = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
-        if any(k[4] == w[4] and abs((k[0] + k[2]) / 2 - cx) < 2 and abs((k[1] + k[3]) / 2 - cy) < 2 for k in words):
+        if any(k[4] == w[4] and abs((k[0] + k[2]) / 2 - cx) < 4 and abs((k[1] + k[3]) / 2 - cy) < 4 for k in words):
             continue
         words.append(w)
     norms = [normalize(w[4]) for w in words]
     keys = []
     for index, entry in enumerate(entries):
         for key in entry["keys"]:
-            tokens = [normalize(part) for part in key.split()]
+            tokens = [normalize(part) for part in key.split() if normalize(part)]
             # short words like "Moi" only match with their capital, or "moins" would light up
             keys.append((tokens, index, key if len(key) <= 3 else None))
     keys.sort(key=lambda item: (-len(item[0]), -sum(map(len, item[0]))))

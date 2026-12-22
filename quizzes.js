@@ -1883,7 +1883,7 @@ export const QUIZZES = {
       { q: "En validité divergente, on attend des corrélations de 0,80 à 0,90 entre deux concepts différents.", answer: false, why: "On attend des corrélations non nulles mais modérées : des corrélations très fortes voudraient dire qu'on mesure la même chose.", src: "CM4" },
       { q: "La validité prédictive met en lien le test avec un critère mesuré plus tard.", answer: true, why: "Mesuré au même moment, c'est la validité concomitante.", src: "CM4" },
       { q: "Un test validé une fois l'est définitivement.", answer: false, why: "La validation est un processus permanent : les théories évoluent.", src: "CM4" },
-      { q: "Dans la procédure de MacKenzie et al. (2011), l'établissement des normes est la dernière étape.", answer: true, why: "Conceptualisation, développement de la mesure, spécification du modèle, évaluation et amélioration, validation, normes.", src: "partie 2 (N. Prudhomme)" },
+      { q: "Dans la procédure de Mackenzie et al. (2011), l'établissement des normes est la dernière étape.", answer: true, why: "Conceptualisation, développement de la mesure, spécification du modèle, évaluation et amélioration, validation, normes.", src: "partie 2 (N. Prudhomme)" },
       { q: "Sans étalonnage, le score à une échelle peut quand même servir à interpréter le cas d'une personne en clinique.", answer: false, why: "Sans normes, un score ne s'interprète que par rapport à l'échantillon de recherche : c'est un outil de recherche (exemple de l'échelle ATC).", src: "partie 2 (N. Prudhomme)" },
     ],
     written: [MEP_WRITTEN.validity],
@@ -1895,7 +1895,7 @@ export const QUIZZES = {
     title: "Construire une échelle, s'autoévaluer",
     scope: "partie 2",
     questions: [
-      { q: "Dans la procédure de MacKenzie et al. (2011), on peut revenir à une étape précédente si les résultats ne conviennent pas.", answer: true, why: "La procédure prévoit des retours en arrière : on révise, on supprime ou on ajoute des items, puis on reprend les étapes.", src: "partie 2 (N. Prudhomme)" },
+      { q: "Dans la procédure de Mackenzie et al. (2011), on peut revenir à une étape précédente si les résultats ne conviennent pas.", answer: true, why: "La procédure prévoit des retours en arrière : on révise, on supprime ou on ajoute des items, puis on reprend les étapes.", src: "partie 2 (N. Prudhomme)" },
       { q: "L'étape de conceptualisation consiste surtout à rédiger les items et à choisir le format de réponse.", answer: false, why: "C'est l'étape 2, le développement de la mesure. La conceptualisation définit le concept et ses liens avec les autres.", src: "partie 2 (N. Prudhomme)" },
       { q: "Faire évaluer les items par des experts du domaine sert à étudier la validité de contenu.", answer: true, why: "C'est à l'étape 2 : les experts jugent si les items représentent bien le concept et s'ils sont clairs.", src: "partie 2 (N. Prudhomme)" },
       { q: "L'analyse factorielle confirmatoire sert à chercher une structure quand on n'a aucune hypothèse.", answer: false, why: "C'est le rôle de l'analyse exploratoire. La confirmatoire vérifie un modèle posé à l'avance, sur de nouvelles données.", src: "partie 2 (N. Prudhomme)" },

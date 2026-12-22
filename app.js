@@ -703,11 +703,11 @@ function quizParts(subject) {
 
 // How many questions one attempt draws from a course's bank, so two attempts
 // are never quite the same quiz.
-const DRAW = { multi: 10, single: 10, truefalse: 15, english: 30, written: 1 };
+const DRAW = { multi: 10, single: 10, truefalse: 15, english: 10, written: 1 };
 const EXAM_DRAW = { neu: 30, sta: 30, mep: 40 };
 
 function drawCount(part) {
-  return Math.min(part.questions.length, DRAW[part.format]);
+  return Math.min(part.questions.length, part.draw ?? DRAW[part.format]);
 }
 
 function quizName(id) {

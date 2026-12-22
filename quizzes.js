@@ -2252,6 +2252,7 @@ export const QUIZZES = {
   "ang-blanc": {
     subject: "ang",
     format: "english",
+    draw: 30,
     title: "Examen blanc",
     scope: "un texte + les cours + grammaire et vocabulaire",
     text: {

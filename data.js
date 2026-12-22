@@ -83,7 +83,7 @@ export const PLAN = [
   ] },
   { date: "2026-12-16", tasks: [
     { s: "ter", tag: "oral du 18/12", text: "Apprendre ta partie des parties 4 et 5, puis dire tout ton texte d'un trait, avec un chrono", links: [trame, mod("resource", 4701408, "Consigne de l'oral")] },
-    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + Kapsambelis (chap. 3)", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), mod("folder", 4758485, "Biblio obligatoire"), quiz("cli-a-quiz", "Quiz pour retenir"), quiz("cli-a", "Mini-examen")] },
+    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + Kapsambelis (chap. 3)", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), mod("folder", 4758485, "Biblio obligatoire"), quiz("cli-a-quiz", "Quiz pour retenir"), quiz("cli-a-court", "Réponses courtes"), quiz("cli-a", "Mini-examen")] },
   ] },
   { date: "2026-12-17", note: "Veille de l'oral : rien de nouveau ce soir, couche-toi tôt.", tasks: [
     { s: "ter", tag: "oral du 18/12", text: "Répétition complète du groupe sur Zoom, 10 min chrono", links: [trame, doc("ter-diapo", "Diaporama")] },
@@ -91,22 +91,22 @@ export const PLAN = [
   ] },
   { date: "2026-12-18", kind: "exam", subjects: ["ter"], title: "Oral du TER", note: "Sur Zoom, au créneau du groupe. Pas de stage ni de révision aujourd'hui." },
   { date: "2026-12-19", tasks: [
-    { s: "cli", text: "CM2 : les grandes conceptions aliénistes", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b", "Mini-examen")] },
+    { s: "cli", text: "CM2 : les grandes conceptions aliénistes", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b-court", "Réponses courtes"), quiz("cli-b", "Mini-examen")] },
     { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
   { date: "2026-12-20", tasks: [
     { s: "ppo", text: "CM1 + TD1 : psychologie sociale appliquée, le stage", learn: "CM1 + TD1", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz pour retenir"), quiz("ppo-a", "Mini-examen")] },
     { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
-    { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c", "Mini-examen")] },
+    { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c-court", "Réponses courtes"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-21", tasks: [
-    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + les textes de Canguilhem et Kapsambelis", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-textes", "Fiche des textes"), mod("folder", 4758485, "Biblio obligatoire"), quiz("cli-a-quiz", "Quiz pour retenir"), quiz("cli-a", "Mini-examen")] },
-    { s: "cli", text: "CM2 : les grandes conceptions aliénistes + les textes de Bercherie et Foucault (Chambon)", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), doc("cli-textes", "Fiche des textes"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b", "Mini-examen")] },
-    { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c", "Mini-examen")] },
+    { s: "cli", text: "CM1 : psychanalyse et psychiatrie, normal et pathologique + les textes de Canguilhem et Kapsambelis", learn: "CM1", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-textes", "Fiche des textes"), mod("folder", 4758485, "Biblio obligatoire"), quiz("cli-a-quiz", "Quiz pour retenir"), quiz("cli-a-court", "Réponses courtes"), quiz("cli-a", "Mini-examen")] },
+    { s: "cli", text: "CM2 : les grandes conceptions aliénistes + les textes de Bercherie et Foucault (Chambon)", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), doc("cli-textes", "Fiche des textes"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b-court", "Réponses courtes"), quiz("cli-b", "Mini-examen")] },
+    { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c-court", "Réponses courtes"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-22", tasks: [
-    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d", "Mini-examen")] },
+    { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d-court", "Réponses courtes"), quiz("cli-d", "Mini-examen")] },
     { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
@@ -152,7 +152,7 @@ export const PLAN = [
     { s: "neu", tag: "format examen", text: "Le QCM d'entraînement d'AMeTICE + refaire les questions ratées du quiz", links: [mod("quiz", 5032011, "QCM d'entraînement"), quiz("neu", "Quiz complet")] },
   ] },
   { date: "2027-01-03", note: "Veille de l'examen de clinique : couche-toi tôt.", tasks: [
-    { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes")] },
+    { s: "cli", tag: "format examen", text: "Relire les lignes de correction, puis redire de mémoire CM1 à CM3 : les auteurs et les dates clés", links: [section(1450920, "Lignes de correction"), doc("cli-cm1", "Fiche CM1"), doc("cli-cm2", "Fiche CM2"), doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes"), quiz("cli-e-court", "Réponses courtes sur les textes")] },
     { s: "soc", tag: "format examen", text: "L'examen blanc, puis les définitions et expériences des fiches ratées", links: [quiz("soc-examen", "Examen blanc"), doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3")] },
   ] },
   { date: "2027-01-04", kind: "exam", subjects: ["cli"], title: "Examen de clinique", note: "16h-18h, au gymnase, CSU D. Le matin : relire tes fiches de clinique, puis celles de Sociale A pour demain." },

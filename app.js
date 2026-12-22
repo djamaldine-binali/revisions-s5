@@ -703,7 +703,7 @@ function quizParts(subject) {
 
 // How many questions one attempt draws from a course's bank, so two attempts
 // are never quite the same quiz.
-const DRAW = { multi: 10, single: 10, truefalse: 15, english: 10, written: 1 };
+const DRAW = { multi: 10, single: 10, truefalse: 15, english: 10, written: 1, short: 10 };
 const EXAM_DRAW = { neu: 30, sta: 30, mep: 40 };
 
 function drawCount(part) {
@@ -1080,7 +1080,7 @@ function startRun(id, count, recallKey) {
   const questions = parts.flatMap(({ format, questions: bank, draw }) => pick(bank, draw, Boolean(recallKey)).map((question) => {
     let order = [];
     if (format === "truefalse") order = [0, 1];
-    else if (format !== "written") order = shuffled(question.options.map((_, i) => i));
+    else if (question.options) order = shuffled(question.options.map((_, i) => i));
     return { question, format, order };
   }));
   const redrawn = parts.some((part) => part.draw < part.questions.length);
@@ -1111,7 +1111,8 @@ function renderQuiz(main, id, count, recallKey) {
   const { question, format, order } = run.questions[run.index];
   const english = format === "english" ? "en" : undefined;
   const letters = FORMATS[format].letters ?? "";
-  const correct = format === "written" ? [] : correctIndexes(question, format);
+  const graded = !["written", "short"].includes(format);
+  const correct = graded ? correctIndexes(question, format) : [];
   const blocks = [];
 
   if (quiz.note && run.index === 0) blocks.push(el("p", { class: "src" }, quiz.note));
@@ -1125,7 +1126,7 @@ function renderQuiz(main, id, count, recallKey) {
     ));
   }
 
-  const kinds = { multi: "1 à 4 justes", single: "1 seule juste", english: "1 seule juste", truefalse: "Vrai ou faux", written: "Rédigée" };
+  const kinds = { multi: "1 à 4 justes", single: "1 seule juste", english: "1 seule juste", truefalse: "Vrai ou faux", written: "Rédigée", short: "Réponse courte" };
   const options = order.map((original, position) => {
     const text = format === "truefalse" ? ["Vrai", "Faux"][original] : question.options[original];
     const selected = run.picked.includes(original);
@@ -1155,8 +1156,18 @@ function renderQuiz(main, id, count, recallKey) {
       question.steps ? el("p", { class: "steps" }, question.steps) : null,
       el("p", { class: "rule", lang: english }, question.rule ?? FORMATS[format].rule),
       quiz.memo ? el("p", { class: "rule" }, `Ce quiz sert à retenir l'essentiel, ce n'est pas un modèle d'examen. L'épreuve : ${EXAM_FORMATS[quiz.subject]}.`) : null),
-    format === "written" ? el("p", { class: "note" }, "Rédige ta réponse sur papier, sans notes, puis compare avec ce qui est attendu et coche ce que tu as mis.") : options,
+    format === "written" ? el("p", { class: "note" }, "Rédige ta réponse sur papier, sans notes, puis compare avec ce qui est attendu et coche ce que tu as mis.") : null,
+    format === "short" ? el("p", { class: "note" }, "Dis ta réponse à voix haute, ou écris-la en deux ou trois lignes, avant de la découvrir.") : null,
+    graded ? options : null,
   ));
+
+  if (format === "short" && run.checked) {
+    blocks.push(card(
+      el("div", { class: "card-h" }, el("h2", {}, "La réponse")),
+      el("ul", { class: "why" }, question.expected.map((point) => el("li", {}, point))),
+      question.src ? kvRow("Source", question.src, true) : null,
+    ));
+  }
 
   if (format === "written" && run.checked) {
     // Grading split like the Clinique correction lines: what a 10/20 needs, then what raises the mark
@@ -1194,8 +1205,8 @@ function renderQuiz(main, id, count, recallKey) {
     if (question.model) blocks.push(fold("model", question.modelTitle ?? "Un exemple rédigé", "À lire après avoir écrit ta réponse", el("div", { class: "exam-text" }, question.model.map((paragraph) => el("p", {}, paragraph)))));
   }
 
-  const points = format === "written" ? null : questionScore(format, correct, run.picked);
-  if (run.checked && format !== "written") {
+  const points = graded ? questionScore(format, correct, run.picked) : null;
+  if (run.checked && graded) {
     let verdict = "Pas tout à fait";
     if (format === "multi" && !run.picked.length) verdict = "Pas de réponse : 0 point";
     else if (format === "multi") verdict = `${formatPoints(points)} point${Math.abs(points) > 1 ? "s" : ""}`;
@@ -1209,23 +1220,30 @@ function renderQuiz(main, id, count, recallKey) {
 
   const scored = run.results.filter((result) => result.points !== null);
   const sum = scored.reduce((acc, result) => acc + result.points, 0);
+  const next = (result) => {
+    run.results.push({ q: question.q, format, points: result });
+    if (result !== null) remember(question, result === 1);
+    run.index++;
+    run.picked = [];
+    run.checked = false;
+    run.textOpen = false;
+    run.folds = { ...FOLDS_OPEN };
+    run.expectDone = new Set();
+    route();
+    window.scrollTo(0, 0);
+  };
+  const labels = { written: "Voir ce qui est attendu", short: "Voir la réponse" };
   let button;
   if (!run.checked) {
-    const needsPick = !["multi", "written"].includes(format) && !run.picked.length;
-    button = el("button", { type: "button", class: "btn", disabled: needsPick, "data-focus": "quiz-main", onclick: () => { run.checked = true; route(); } }, format === "written" ? "Voir ce qui est attendu" : "Vérifier");
+    const needsPick = !["multi", "written", "short"].includes(format) && !run.picked.length;
+    button = el("button", { type: "button", class: "btn", disabled: needsPick, "data-focus": "quiz-main", onclick: () => { run.checked = true; route(); } }, labels[format] ?? "Vérifier");
+  } else if (format === "short") {
+    // a short answer is self-graded
+    button = el("div", { style: "display: flex; gap: 10px" },
+      el("button", { type: "button", class: "btn2", "data-focus": "quiz-again", onclick: () => next(0) }, "À revoir"),
+      el("button", { type: "button", class: "btn", "data-focus": "quiz-main", onclick: () => next(1) }, "Je savais"));
   } else {
-    button = el("button", { type: "button", class: "btn", "data-focus": "quiz-main", onclick: () => {
-      run.results.push({ q: question.q, format, points });
-      if (points !== null) remember(question, points === 1);
-      run.index++;
-      run.picked = [];
-      run.checked = false;
-      run.textOpen = false;
-      run.folds = { ...FOLDS_OPEN };
-      run.expectDone = new Set();
-      route();
-      window.scrollTo(0, 0);
-    } }, run.index + 1 >= total ? "Voir le résultat" : "Question suivante");
+    button = el("button", { type: "button", class: "btn", "data-focus": "quiz-main", onclick: () => next(points) }, run.index + 1 >= total ? "Voir le résultat" : "Question suivante");
   }
 
   main.replaceChildren(

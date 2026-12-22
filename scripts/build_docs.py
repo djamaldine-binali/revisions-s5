@@ -49,10 +49,10 @@ SOURCES = {
     "soc-ch2": ("Sociale A/" + FICHES.format("Sociale A"), 5, 10),
     "soc-td1": ("Sociale A/" + FICHES.format("Sociale A"), 11, 12),
     "soc-cm3": ("Sociale A/" + FICHES.format("Sociale A"), 13, 14),
-    "ppo-cm1": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 1, 4),
-    "ppo-cm2": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 5, 8),
-    "ppo-cm3": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 9, 12),
-    "ppo-td11": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 13, 14),
+    "ppo-cm1": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 1, 8),
+    "ppo-cm2": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 9, 12),
+    "ppo-cm3": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 13, 16),
+    "ppo-td11": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 17, 18),
     # the lexique page (4) is the teacher's own list, so it stays out of this public repository
     "ang-td1": ("Anglais/" + FICHES.format("Anglais"), 1, 3),
     "ang-cm12": ("Anglais/" + FICHES.format("Anglais"), 5, 6),
@@ -65,7 +65,7 @@ SOURCES = {
 MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"
 
 # Sheets rewritten with a full glossary: its words become tappable in the app
-GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-cm3", "cli-textes", "soc-ch2", "neu-cm2"}
+GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-cm3", "cli-textes", "soc-ch2", "neu-cm2", "ppo-cm1"}
 # header and footer bands, left out so the running titles are not tappable
 MARGIN = 0.035
 ELISION = re.compile(r"^(l|d|qu|j|n|s|c|m|t)'")

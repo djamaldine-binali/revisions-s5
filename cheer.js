@@ -18,6 +18,11 @@ const LINES = {
     (n) => `Courage ${n}, la fiche est là pour les questions à revoir.`,
     (n) => `Pas grave, ${n} : tu sais maintenant ce qu'il te reste à revoir.`,
   ],
+  recall: [
+    (n) => `Rappel fait, ${n} ! C'est comme ça que ça rentre.`,
+    (n) => `Rappel fait ! Bravo, ${n}, ta mémoire te dira merci.`,
+    (n) => `Et un rappel de fait, ${n}. Continue comme ça.`,
+  ],
   exam: [
     (n) => `Examen blanc terminé, ${n} ! Ça, c'est un vrai entraînement.`,
     (n) => `Tu as tenu tout l'examen, ${n}. Le jour J, tu sauras faire.`,
@@ -36,10 +41,11 @@ function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-// kind: "doc", "quiz" or "exam"; ratio: share of right answers, when there is one.
+// kind: "doc", "quiz", "recall" or "exam"; ratio: share of right answers, when there is one.
 export function cheerText(kind, score, ratio) {
   let set = LINES.doc;
   if (kind === "exam") set = LINES.exam;
+  else if (kind === "recall") set = LINES.recall;
   else if (kind === "quiz") set = ratio === undefined || ratio >= 0.7 ? LINES.good : LINES.low;
   const line = set[Math.floor(Math.random() * set.length)];
   return capitalize(line(pickName(), score ?? "Fini"));

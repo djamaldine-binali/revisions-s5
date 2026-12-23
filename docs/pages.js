@@ -1,4 +1,4 @@
-export const DOC_VERSION = 1797978281;
+export const DOC_VERSION = 1797978963;
 export const DOC_PAGES = {
   "sta-cm1": {
     "count": 2,
@@ -61,11 +61,11 @@ export const DOC_PAGES = {
     "ratio": 1.4148
   },
   "neu-vid1": {
-    "count": 2,
+    "count": 6,
     "ratio": 1.4148
   },
   "neu-vid2": {
-    "count": 2,
+    "count": 6,
     "ratio": 1.4148
   },
   "mep-cm1": {
@@ -101,7 +101,7 @@ export const DOC_PAGES = {
     "ratio": 1.4148
   },
   "soc-cm3": {
-    "count": 2,
+    "count": 6,
     "ratio": 1.4148
   },
   "ppo-cm1": {
@@ -109,15 +109,15 @@ export const DOC_PAGES = {
     "ratio": 1.4148
   },
   "ppo-cm2": {
-    "count": 4,
+    "count": 6,
     "ratio": 1.4148
   },
   "ppo-cm3": {
-    "count": 4,
+    "count": 7,
     "ratio": 1.4148
   },
   "ppo-td11": {
-    "count": 2,
+    "count": 4,
     "ratio": 1.4148
   },
   "ang-td1": {

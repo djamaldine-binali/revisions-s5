@@ -80,9 +80,14 @@ function sway(panel) {
   let box = null;
   let pointer = null;
   let shown = -1;
+  let visible = false;
+  let running = false;
   const start = performance.now();
   const frame = (now) => {
-    if (!panel.isConnected) return;
+    if (!panel.isConnected || !visible) {
+      running = false;
+      return;
+    }
     const t = (now - start) / 1000;
     const [toX, toY] = pointer ?? [Math.sin(t * 1.5) * .85, Math.cos(t * 1.1) * .55];
     x += (toX - x) * .14;
@@ -97,7 +102,12 @@ function sway(panel) {
     }
     requestAnimationFrame(frame);
   };
-  requestAnimationFrame(frame);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (!visible || running) return;
+    running = true;
+    requestAnimationFrame(frame);
+  }).observe(panel);
   panel.addEventListener("pointermove", (event) => {
     box ??= gem.parentElement.getBoundingClientRect();
     pointer = [clamp((event.clientX - box.left - box.width / 2) / (box.width * .9), -1, 1), clamp((event.clientY - box.top - box.height / 2) / (box.height * .9), -1, 1)];
@@ -105,7 +115,7 @@ function sway(panel) {
   for (const type of ["pointerleave", "pointercancel"]) panel.addEventListener(type, () => { pointer = null; box = null; });
 }
 
-export function wonCard(over, title, text, onplace) {
+export function wonCard(over, title, text, onplace, otherAction) {
   const rising = Array.from({ length: 11 }, (_, i) => {
     const left = i % 2 ? 1 + (i * 7) % 13 : 85 + (i * 5) % 13;
     return `<span style="left: ${left}%; --t: ${6 + (i * 5) % 6}s; --late: ${-(i * 1.7)}s; --sway: ${i % 2 ? 14 : -14}px">${starHtml(12 + (i * 7) % 15, "spark", `--f: ${(i * 4) % 13}`, (i + 1) % 3)}</span>`;
@@ -113,12 +123,13 @@ export function wonCard(over, title, text, onplace) {
   const panel = node(`<section class="won">
     <div class="rising" aria-hidden="true">${rising}</div>
     <div class="stage" aria-hidden="true"><div class="beams"><i class="beam pink"></i><i class="beam green"></i></div><div class="jewel"><div class="burst"></div><span class="gem"><i></i></span>${'<i class="glint"></i>'.repeat(4)}</div></div>
-    <div class="words"><p class="k"></p><h2 class="big"></h2><p class="sub"></p><button type="button" class="btn gold">Poser mon étoile</button></div>
+    <div class="words"><p class="k"></p><h2 class="big" tabindex="-1"></h2><p class="sub"></p><div class="choices"><button type="button" class="btn gold">Poser mon étoile</button></div></div>
   </section>`);
   panel.querySelector(".k").textContent = over;
   panel.querySelector(".big").textContent = title;
   panel.querySelector(".sub").textContent = text;
   panel.querySelector("button").addEventListener("click", onplace);
+  if (otherAction) panel.querySelector(".choices").append(otherAction);
 
   const jewel = panel.querySelector(".jewel");
   const sparks = panel.querySelector(".burst");

@@ -974,6 +974,7 @@ function renderDoc(main, id, quizId) {
     docState.starred = true;
     route();
     main.querySelector(".won").scrollIntoView({ block: "center" });
+    main.querySelector(".won h2").focus({ preventScroll: true });
   };
   let end;
   if (!last) end = el("button", { type: "button", class: "btn square", "aria-label": "Page suivante", "data-focus": "doc-next", onclick: () => go(1) }, icon("chevron"));
@@ -992,7 +993,7 @@ function renderDoc(main, id, quizId) {
   main.replaceChildren(
     topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer${GLOSSARY[id] ? " · touche ce qui est souligné pour voir l'explication" : ""}`),
     el("div", { class: "pages" }, docPage(id, page, pages, `${info.title}, page ${page + 1} sur ${pages.count}`)),
-    last && docState.starred ? el("div", { class: "wrap narrow" }, wonCard(info.title, "Fiche terminée", "Tu l'as lue jusqu'au bout pour la première fois. Elle te donne une étoile.", () => { location.hash = "#etoiles"; })) : "",
+    last && docState.starred && isWaiting(`doc/${id}`) ? el("div", { class: "wrap narrow" }, wonCard(info.title, "Fiche terminée", "Tu l'as lue jusqu'au bout pour la première fois. Elle te donne une étoile.", () => { location.hash = "#etoiles"; }, QUIZZES[quizId] ? el("a", { class: "btn2", href: `#quiz/${quizId}` }, `Faire ${quizName(quizId)}`) : null)) : "",
     el("div", { class: "bar" }, el("div", { class: "bar-in" },
       el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", "data-focus": "doc-prev", disabled: page === 0, onclick: () => go(-1) }, icon("back")),
       el("div", { class: "mid" },
@@ -1296,6 +1297,7 @@ function renderRun(main, key, start) {
     if (run.id && run.index >= total && run.results.some((one) => one.points !== null) && run.results.every((one) => one.points === null || one.points === 1)) run.starred = earnStar(`quiz/${run.id}`);
     route();
     window.scrollTo(0, 0);
+    main.querySelector(".won h2")?.focus({ preventScroll: true });
   };
   const labels = { written: "Voir ce qui est attendu", short: "Voir la réponse" };
   let button;
@@ -1358,7 +1360,7 @@ function quizResult() {
     cheer(cheerText(kind, score, scored.length ? sum / scored.length : undefined), exam ? "full" : "bubble");
   }
   return el("div", { class: "wrap narrow quiz-wrap" },
-    run.starred ? wonCard(run.quiz.title, `${formatPoints(sum)} sur ${scored.length}`, "Sans faute. Ce quiz te donne une étoile.", () => {
+    run.starred && isWaiting(`quiz/${run.id}`) ? wonCard(run.quiz.title, `${formatPoints(sum)} sur ${scored.length}`, "Sans faute. Ce quiz te donne une étoile.", () => {
       run = null;
       location.replace("#etoiles");
     }) : el("div", { class: "stat score" },
@@ -1476,6 +1478,8 @@ function earnStar(id) {
   return true;
 }
 
+const isWaiting = (id) => stars.some((one) => one.id === id && one.x === undefined);
+
 function placedOn(subject) {
   const ids = starIds(subject);
   return stars.filter((one) => one.x !== undefined && ids.includes(one.id));
@@ -1511,13 +1515,19 @@ function placeStar(subject, x, y) {
     say("Étoile posée.");
     return;
   }
-  setTimeout(() => celebrate(subject, SUBJECTS[subject], placedOn(subject), () => {
+  setTimeout(() => openParty(subject), calm.matches ? 0 : 1500);
+}
+
+// If she has left the tab in the meantime, the party waits for her to come back.
+function openParty(subject) {
+  if (revealing !== subject || location.hash !== "#etoiles" || document.querySelector(".party")) return;
+  celebrate(subject, SUBJECTS[subject], placedOn(subject), () => {
     revealing = null;
     route();
     const crowned = document.querySelector(`.board [data-s="${subject}"]`);
     crowned?.classList.add("crowned");
     crowned?.focus({ preventScroll: true });
-  }), calm.matches ? 0 : 1500);
+  });
 }
 
 function renderStars(main) {
@@ -1743,6 +1753,8 @@ window.addEventListener("hashchange", () => {
   route();
   window.scrollTo(0, 0);
   document.getElementById("main").focus({ preventScroll: true });
+  document.querySelector(".party")?.close();
+  if (revealing) openParty(revealing);
 });
 
 // An installed app is usually resumed, not reloaded: redraw when the day has changed.

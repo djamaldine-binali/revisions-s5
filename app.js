@@ -1,5 +1,6 @@
 import { SUBJECTS, DOCS, PLAN, STAGE } from "./data.js";
 import { cheer, cheerText } from "./cheer.js";
+import { badge, celebrate, dragStar, dye, followMouse, placedStar, splash, star, twinkle, wonCard } from "./stars.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { EXAMS } from "./exams.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
@@ -16,6 +17,7 @@ const ICONS = {
   aujourdhui: "M12 3v2M12 19v2M5 12H3M21 12h-2M7 7 5.6 5.6M18.4 18.4 17 17M7 17l-1.4 1.4M18.4 5.6 17 7M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
   planning: "M4 6h16v14H4zM4 10h16M9 3v4M15 3v4",
   quiz: "M9 11l3 3 8-8M20 12v7H4V5h11",
+  etoiles: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z",
   programme: "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3",
   doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
   link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
@@ -37,6 +39,7 @@ const TABS = [
   { id: "aujourdhui", label: "Aujourd'hui" },
   { id: "planning", label: "Planning" },
   { id: "quiz", label: "Quiz" },
+  { id: "etoiles", label: "Étoiles" },
   { id: "programme", label: "Ce qui tombe" },
 ];
 
@@ -762,6 +765,7 @@ function renderQuizList(main) {
         { class: "li", href: `#quiz/${id}` },
         el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, part.title), el("span", { class: "t1" }, part.scope)),
         el("span", { class: "end" }, quizSize(part)),
+        stars.some((one) => one.id === `quiz/${id}`) ? [star(26, "mini"), el("span", { class: "visually-hidden" }, "étoile gagnée")] : null,
         icon("chevron", "chev"),
       )),
       EXAM_DRAW[subject] ? el("a", { class: "li", href: `#quiz/${subject}` },
@@ -962,23 +966,34 @@ function renderDoc(main, id, quizId) {
     route();
     window.scrollTo(0, 0);
   };
+  const finish = (goOn) => {
+    if (!earnStar(`doc/${id}`)) {
+      goOn();
+      return;
+    }
+    docState.starred = true;
+    route();
+    main.querySelector(".won").scrollIntoView({ block: "center" });
+    main.querySelector(".won h2").focus({ preventScroll: true });
+  };
   let end;
   if (!last) end = el("button", { type: "button", class: "btn square", "aria-label": "Page suivante", "data-focus": "doc-next", onclick: () => go(1) }, icon("chevron"));
-  else if (quizId && QUIZZES[quizId]) end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => {
+  else if (quizId && QUIZZES[quizId]) end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => finish(() => {
     cheer(cheerText("doc"), "bubble", [
       { label: `Faire ${quizName(quizId)}`, href: `#quiz/${quizId}` },
       { label: "Plus tard", onclick: () => (cameFromApp ? history.back() : location.replace("#aujourdhui")) },
     ]);
-  } }, "J'ai fini");
-  else end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => {
+  }) }, "J'ai fini");
+  else end = el("button", { type: "button", class: "btn", "data-focus": "doc-next", onclick: () => finish(() => {
     cheer(cheerText("doc"));
     if (cameFromApp) history.back();
     else location.replace("#aujourdhui");
-  } }, "J'ai fini");
+  }) }, "J'ai fini");
 
   main.replaceChildren(
     topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer${GLOSSARY[id] ? " · touche ce qui est souligné pour voir l'explication" : ""}`),
     el("div", { class: "pages" }, docPage(id, page, pages, `${info.title}, page ${page + 1} sur ${pages.count}`)),
+    last && docState.starred && isWaiting(`doc/${id}`) ? el("div", { class: "wrap narrow" }, wonCard(info.title, "Fiche terminée", "Tu l'as lue jusqu'au bout pour la première fois. Elle te donne une étoile.", () => { location.hash = "#etoiles"; }, QUIZZES[quizId] ? el("a", { class: "btn2", href: `#quiz/${quizId}` }, `Faire ${quizName(quizId)}`) : null)) : "",
     el("div", { class: "bar" }, el("div", { class: "bar-in" },
       el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", "data-focus": "doc-prev", disabled: page === 0, onclick: () => go(-1) }, icon("back")),
       el("div", { class: "mid" },
@@ -1279,8 +1294,10 @@ function renderRun(main, key, start) {
       for (const entry of run.recall) done.add(entry.key);
       save("done", [...done]);
     }
+    if (run.id && run.index >= total && run.results.some((one) => one.points !== null) && run.results.every((one) => one.points === null || one.points === 1)) run.starred = earnStar(`quiz/${run.id}`);
     route();
     window.scrollTo(0, 0);
+    main.querySelector(".won h2")?.focus({ preventScroll: true });
   };
   const labels = { written: "Voir ce qui est attendu", short: "Voir la réponse" };
   let button;
@@ -1333,7 +1350,7 @@ function quizResult() {
   if (scored.length) note = misses ? "Reprends la fiche sur les questions marquées « à revoir »." : "Tout juste.";
   const points = scored.some((result) => result.format === "multi") ? "points" : "bonnes réponses";
   const unit = scored.length < run.results.length ? `${points}, sans compter la partie rédigée` : points;
-  if (!run.cheered) {
+  if (!run.cheered && !run.starred) {
     run.cheered = true;
     const exam = Boolean(EXAMS[run.id]);
     const score = scored.length ? `${formatPoints(sum)} sur ${scored.length}` : undefined;
@@ -1343,7 +1360,10 @@ function quizResult() {
     cheer(cheerText(kind, score, scored.length ? sum / scored.length : undefined), exam ? "full" : "bubble");
   }
   return el("div", { class: "wrap narrow quiz-wrap" },
-    el("div", { class: "stat score" },
+    run.starred && isWaiting(`quiz/${run.id}`) ? wonCard(run.quiz.title, `${formatPoints(sum)} sur ${scored.length}`, "Sans faute. Ce quiz te donne une étoile.", () => {
+      run = null;
+      location.replace("#etoiles");
+    }) : el("div", { class: "stat score" },
       run.recall ? icon("bell", "icon score-bell") : blot(run.quiz.subject, 64),
       el("div", {},
         el("div", { class: "k" }, "Résultat"),
@@ -1423,6 +1443,154 @@ function renderTrame(main) {
       card(cardHead("Questions du jury", { big: true, meta: "5 min" }), slideImages(CLOSING.slides), el("p", { class: "note" }, CLOSING.note)),
     ),
   );
+}
+
+// ---------- Stars: one per quiz without a mistake, one per sheet read to the end
+
+// In the order they were won; a star has a position once it is placed on its subject's blot.
+const stars = load("stars", []);
+const STAR_SUBJECTS = ["cli", "soc", "ppo", "neu", "mep", "sta", "ang"];
+let starSubject = "cli";
+let newStar = null;
+let revealing = null;
+
+// A written exercise has no score and a mock exam is not a quiz: neither gives a star.
+function starList(subject) {
+  return {
+    quizzes: quizParts(subject).filter(([id, part]) => part.format !== "written" && !EXAMS[id]).map(([id, part]) => ({ id: `quiz/${id}`, name: part.title })),
+    docs: Object.entries(DOCS).filter(([, doc]) => doc.subject === subject).map(([id, doc]) => ({ id: `doc/${id}`, name: doc.title.split(" · ").slice(1).join(" · ") })),
+  };
+}
+
+function starIds(subject) {
+  const { quizzes, docs } = starList(subject);
+  return [...quizzes, ...docs].map((item) => item.id);
+}
+
+const starSubjectOf = (id) => STAR_SUBJECTS.find((subject) => starIds(subject).includes(id));
+
+function earnStar(id) {
+  const subject = starSubjectOf(id);
+  if (!subject || stars.some((one) => one.id === id)) return false;
+  stars.push({ id });
+  save("stars", stars);
+  starSubject = subject;
+  return true;
+}
+
+const isWaiting = (id) => stars.some((one) => one.id === id && one.x === undefined);
+
+function placedOn(subject) {
+  const ids = starIds(subject);
+  return stars.filter((one) => one.x !== undefined && ids.includes(one.id));
+}
+
+function waitingStars() {
+  return stars.filter((one) => one.x === undefined && starSubjectOf(one.id));
+}
+
+const boardFull = (subject) => placedOn(subject).length === starIds(subject).length;
+const hasBadge = (subject) => boardFull(subject) && subject !== revealing;
+
+function placeStar(subject, x, y) {
+  const [waiting] = waitingStars();
+  const expected = starSubjectOf(waiting.id);
+  if (subject !== expected) {
+    say(`Cette étoile va sur ${SUBJECTS[expected]}.`);
+    return;
+  }
+  const inside = (value) => Math.min(94, Math.max(6, value));
+  Object.assign(waiting, { x: inside(x), y: inside(y), angle: Math.round(Math.random() * 36 - 18) });
+  save("stars", stars);
+  starSubject = subject;
+  newStar = waiting;
+  const complete = boardFull(subject);
+  if (complete) revealing = subject;
+  route();
+  newStar = null;
+  const cell = document.querySelector(`.board [data-s="${subject}"]`);
+  cell.focus({ preventScroll: true });
+  splash(cell.querySelector(".sheet"), subject, waiting);
+  if (!complete) {
+    say("Étoile posée.");
+    return;
+  }
+  setTimeout(() => openParty(subject), calm.matches ? 0 : 1500);
+}
+
+// If she has left the tab in the meantime, the party waits for her to come back.
+function openParty(subject) {
+  if (revealing !== subject || location.hash !== "#etoiles" || document.querySelector(".party")) return;
+  celebrate(subject, SUBJECTS[subject], placedOn(subject), () => {
+    revealing = null;
+    route();
+    const crowned = document.querySelector(`.board [data-s="${subject}"]`);
+    crowned?.classList.add("crowned");
+    crowned?.focus({ preventScroll: true });
+  });
+}
+
+function renderStars(main) {
+  const waiting = waitingStars();
+  const target = waiting.length ? starSubjectOf(waiting[0].id) : null;
+  const pointIn = (cell, event) => {
+    const box = cell.querySelector(".sheet").getBoundingClientRect();
+    return [((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.height) * 100];
+  };
+
+  const cells = STAR_SUBJECTS.map((subject, i) => {
+    const placed = placedOn(subject);
+    const total = starIds(subject).length;
+    const complete = hasBadge(subject);
+    let label = `${total} étoiles à gagner`;
+    if (complete) label = "Badge complet";
+    else if (placed.length) label = `${placed.length} sur ${total}`;
+    const ink = blot(subject, 160);
+    ink.style.backgroundImage = dye(placed);
+    return el(
+      "button",
+      { type: "button", class: `${subject === target ? "target" : ""} ${complete ? "complete" : ""}`, "data-s": subject, "data-focus": `stars-${subject}`, "aria-pressed": target ? undefined : String(subject === starSubject), "aria-label": `${SUBJECTS[subject]}, ${label}${subject === target ? ". Poser l'étoile ici" : ""}`, onclick: (event) => {
+        // a click from the keyboard has no position: the star goes to the middle
+        if (target) placeStar(subject, ...(event.detail ? pointIn(event.currentTarget, event) : [50, 45]));
+        else {
+          starSubject = subject;
+          route();
+        }
+      } },
+      el("span", { class: "sheet" }, ink, complete ? badge(subject) : null, placed.map((one) => placedStar(one, one === newStar)), placed.length ? twinkle(placed[(i * 3) % placed.length], i * .7) : null),
+      el("span", { class: "n" }, SUBJECTS[subject]),
+      el("span", { class: "p" }, label),
+    );
+  });
+
+  let tray = null;
+  if (target) {
+    const waitingStar = star(76);
+    waitingStar.addEventListener("pointerdown", (event) => dragStar(event, (cell, end) => {
+      if (cell) placeStar(cell.dataset.s, ...pointIn(cell, end));
+    }));
+    tray = el("div", { class: "card tray" }, waitingStar, el("div", {},
+      el("strong", {}, waiting.length > 1 ? `${waiting.length} étoiles à poser` : "Ta nouvelle étoile"),
+      el("span", {}, `Fais-la glisser sur la tache de ${SUBJECTS[target]}, ou touche l'endroit où tu la veux.`)));
+  }
+
+  const { quizzes, docs } = starList(starSubject);
+  const rows = (items) => items.map(({ id, name }) => {
+    const won = stars.some((one) => one.id === id);
+    return el("div", { class: "li" }, el("span", { class: "txt" }, el("span", { class: "t2" }, name)), won ? star(26, "mini") : el("span", { class: "slot" }), el("span", { class: "visually-hidden" }, won ? "étoile gagnée" : "pas encore d'étoile"));
+  });
+  const placedCount = STAR_SUBJECTS.reduce((sum, subject) => sum + placedOn(subject).length, 0);
+  const mark = hasBadge(starSubject) ? el("span", { class: "mini-medal", style: "width: 28px; height: 25px" }, badge(starSubject)) : blot(starSubject, 28);
+  main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
+    pageHead(`${plural(placedCount, "étoile", "étoiles")}, ${plural(STAR_SUBJECTS.filter(hasBadge).length, "badge", "badges")}`, "Mes étoiles"),
+    tray,
+    el("div", { class: "board", onpointermove: followMouse }, cells, el("p", { class: "rule" }, "Une étoile par quiz sans faute, une par fiche lue jusqu'au bout. Toutes réunies : un badge.")),
+    card(
+      el("div", { class: "card-h big" }, mark, el("h2", {}, SUBJECTS[starSubject]), el("span", { class: "meta" }, `${placedOn(starSubject).length} sur ${quizzes.length + docs.length}`)),
+      el("h3", { class: "part" }, "Quiz sans faute"), rows(quizzes),
+      el("h3", { class: "part" }, "Fiches lues"), rows(docs),
+    ),
+  ));
 }
 
 // ---------- The recall bell, on every tab
@@ -1514,6 +1682,7 @@ function renderNav(current) {
   const todoLeft = TODO.filter((item) => (!item.until || item.until >= now) && !todoDone.has(item.id)).length;
   const badges = {
     aujourdhui: todayEntries.length ? `${todayEntries.filter((entry) => done.has(entry.key)).length}/${todayEntries.length}` : "",
+    etoiles: stars.length ? String(stars.length) : "",
     programme: todoLeft ? String(todoLeft) : "",
   };
   const links = (withBadges) => TABS.map((tab) => el(
@@ -1569,6 +1738,7 @@ function route() {
   else if (name === "rappel") renderRun(main, `rappel/${params[0]}`, () => startRecall(params[0]));
   else if (name === "quiz") renderQuizList(main);
   else if (name === "programme") renderProgramme(main, params[0]);
+  else if (name === "etoiles") renderStars(main);
   else if (name === "doc") renderDoc(main, params[0], params[1]);
   else if (name === "trame") renderTrame(main);
   else renderToday(main);
@@ -1583,6 +1753,8 @@ window.addEventListener("hashchange", () => {
   route();
   window.scrollTo(0, 0);
   document.getElementById("main").focus({ preventScroll: true });
+  document.querySelector(".party")?.close();
+  if (revealing) openParty(revealing);
 });
 
 // An installed app is usually resumed, not reloaded: redraw when the day has changed.

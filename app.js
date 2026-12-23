@@ -660,7 +660,7 @@ function renderPlanning(main, param) {
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead(`Du ${dayMonth(PLAN[0].date)} au ${dayMonth(PLAN[PLAN.length - 1].date)}`, "Planning", seg),
     el("div", { class: "cols" }, calendar, dayDetail(planningDay)),
-    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 ou 3 séances d'1h30. Avec la cloche, un rappel de 10 questions sur ce qui a été vu la veille, 3 jours avant et une semaine avant, sauf à partir du 22/12 les jours à 3 séances. `, DATES_NOTE),
+    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 ou 3 séances d'1h30. Avec la cloche, un rappel d'environ 10 questions sur ce qui a été vu la veille, 3 jours avant et une semaine avant. `, DATES_NOTE),
   ));
 }
 
@@ -1109,21 +1109,25 @@ function startQuiz(id) {
 
 const RECALL_QUESTIONS = 10;
 
-// One recall mixes the courses due that day, with as many questions for each.
+// One recall mixes the courses due that day, with as many questions for each and
+// at least one. Two courses can share a quiz: a question is only drawn once.
 function startRecall(date) {
   const entries = recallLeft(planByDate.get(date));
   if (!entries.length) return null;
+  const count = Math.max(RECALL_QUESTIONS, entries.length);
+  const drawn = new Set();
   const questions = entries.flatMap((entry, i) => {
     const bank = entry.task.links.filter((link) => QUIZZES[link.quiz] && QUIZZES[link.quiz].format !== "written")
-      .flatMap((link) => QUIZZES[link.quiz].questions.map((question) => ({ question, format: QUIZZES[link.quiz].format })));
-    const share = Math.floor(RECALL_QUESTIONS / entries.length) + (i < RECALL_QUESTIONS % entries.length ? 1 : 0);
+      .flatMap((link) => QUIZZES[link.quiz].questions.map((question) => ({ question, format: QUIZZES[link.quiz].format })))
+      .filter(({ question }) => !drawn.has(question));
+    const share = Math.floor(count / entries.length) + (i < count % entries.length ? 1 : 0);
     return pick(bank.map(({ question }) => question), share, true).map((question) => {
       const { format } = bank.find((item) => item.question === question);
+      drawn.add(question);
       return { question, format, order: optionOrder(question, format), entry, missed: answers[questionId(question)]?.right === false };
     });
   });
-  const title = date === today() ? "Rappel du jour" : `Rappel du ${dayMonth(date)}`;
-  return { ...newRun(`rappel/${date}`, () => startRecall(date), { title }, shuffled(questions)), recall: entries };
+  return { ...newRun(`rappel/${date}`, () => startRecall(date), {}, shuffled(questions)), date, recall: entries };
 }
 
 function renderRun(main, key, start) {
@@ -1136,7 +1140,8 @@ function renderRun(main, key, start) {
   const { quiz } = run;
   const total = run.questions.length;
   const home = run.recall ? "#aujourdhui" : "#quiz";
-  const title = run.recall ? quiz.title : `${SUBJECTS[quiz.subject]} · ${quiz.title}`;
+  let title = `${SUBJECTS[quiz.subject]} · ${quiz.title}`;
+  if (run.recall) title = run.date === today() ? "Rappel du jour" : `Rappel du ${dayMonth(run.date)}`;
   const asked = run.questions[run.index]?.entry;
   const sub = asked ? `${SUBJECTS[asked.task.s]} · ${asked.task.learn}, ${recallWhen(daysBetween(asked.learnDate, today()))}` : quiz.scope;
   const progress = el("div", { class: "progress" }, segments(total, (i) => {
@@ -1433,6 +1438,7 @@ function dayName(date) {
 
 function toggleBell(open) {
   const box = document.querySelector(".recall");
+  if (!open && document.activeElement?.closest(".recall-menu")) box.querySelector(".recall-pill").focus();
   box.classList.toggle("open", open);
   box.querySelector(".recall-pill").setAttribute("aria-expanded", String(open));
 }

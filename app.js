@@ -33,6 +33,7 @@ const ICONS = {
   bell: "M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0",
   check: "m5 12.5 4.5 4.5L19 7.5",
   ext: "M7 17 17 7M9 7h8v8",
+  backup: "M12 4v11M7 10l5 5 5-5M5 20h14",
 };
 
 const TABS = [
@@ -1590,7 +1591,100 @@ function renderStars(main) {
       el("h3", { class: "part" }, "Quiz sans faute"), rows(quizzes),
       el("h3", { class: "part" }, "Fiches lues"), rows(docs),
     ),
+    backupCard(),
   ));
+}
+
+// ---------- Backup: her progress lives only on this device, a file carries it elsewhere
+
+const BACKUP_APP = "revisions-s5";
+let pendingBackup = null;
+
+async function saveBackup() {
+  const backup = { app: BACKUP_APP, savedOn: today(), done: [...done], todo: [...todoDone], answers, stars };
+  const file = new File([JSON.stringify(backup)], `revisions-s5-${backup.savedOn}.json`, { type: "application/json" });
+  // The share sheet is how an iPad saves to Files; a computer just downloads.
+  if (matchMedia("(any-pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  const url = URL.createObjectURL(file);
+  el("a", { href: url, download: file.name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+const isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+const areTexts = (value) => Array.isArray(value) && value.every((one) => typeof one === "string");
+
+function isStar(one) {
+  if (!isRecord(one) || typeof one.id !== "string") return false;
+  return one.x === undefined || [one.x, one.y, one.angle].every(Number.isFinite);
+}
+
+function isBackup(backup) {
+  return isRecord(backup)
+    && backup.app === BACKUP_APP
+    && /^\d{4}-\d{2}-\d{2}$/.test(backup.savedOn)
+    && areTexts(backup.done)
+    && areTexts(backup.todo)
+    && isRecord(backup.answers)
+    && Object.values(backup.answers).every((one) => typeof one?.right === "boolean" && Number.isFinite(one.at))
+    && Array.isArray(backup.stars)
+    && backup.stars.every(isStar);
+}
+
+async function readBackup(file) {
+  let backup = null;
+  try {
+    backup = JSON.parse(await file.text());
+  } catch {
+    // not JSON: refused just below, like any other file
+  }
+  if (!isBackup(backup)) {
+    say("Ce fichier n'est pas une sauvegarde de l'appli.");
+    return;
+  }
+  pendingBackup = backup;
+  route();
+  const box = document.querySelector(".restore");
+  box.querySelector("h2").focus();
+  box.scrollIntoView({ block: "center" });
+}
+
+function restoreBackup() {
+  for (const key of ["done", "todo", "answers", "stars"]) save(key, pendingBackup[key]);
+  location.reload();
+}
+
+function progressCount(ticked, won) {
+  return `${plural(won, "étoile", "étoiles")} et ${plural(ticked, "séance ou rappel fait", "séances et rappels faits")}`;
+}
+
+function backupCard() {
+  if (pendingBackup) {
+    return el("section", { class: "card restore" },
+      el("div", { class: "card-h" }, icon("backup"), el("h2", { tabindex: "-1" }, "Restaurer cette sauvegarde ?")),
+      kvRow("Sauvegarde", `${longDate(pendingBackup.savedOn)} : ${progressCount(pendingBackup.done.length, pendingBackup.stars.length)}`),
+      kvRow("Cet appareil", progressCount(done.size, stars.length)),
+      el("p", { class: "note" }, "La sauvegarde remplacera ce qui est sur cet appareil."),
+      el("div", { class: "actions" },
+        el("button", { type: "button", class: "btn", onclick: restoreBackup }, "Remplacer"),
+        el("button", { type: "button", class: "btn2", onclick: () => { pendingBackup = null; route(); document.querySelector('[data-focus="restore"]').focus(); } }, "Annuler")),
+    );
+  }
+  const picker = el("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: () => { if (picker.files[0]) readBackup(picker.files[0]); } });
+  return card(
+    cardHead("Sauvegarde", { iconName: "backup" }),
+    el("p", { class: "kv" }, "Tes étoiles, tes réponses et tes séances cochées sont gardées seulement sur cet appareil. Enregistre-les dans un fichier pour les retrouver si tu réinstalles l'appli ou si tu changes de tablette."),
+    el("div", { class: "actions" },
+      el("button", { type: "button", class: "btn2", "data-focus": "backup", onclick: saveBackup }, "Sauvegarder"),
+      el("button", { type: "button", class: "btn2", "data-focus": "restore", onclick: () => picker.click() }, "Restaurer"),
+      picker),
+  );
 }
 
 // ---------- The recall bell, on every tab

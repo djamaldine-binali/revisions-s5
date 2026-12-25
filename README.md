@@ -26,6 +26,8 @@ A task with a `learn` label is a first pass on new material: the app shows it ag
 
 `programme.js` holds « Ce qui tombe » (what each exam covers, key dates, the to-do list) and `trame.js` the TER oral script, split by speaker. What the user ticks (sessions done, to-do items, night mode) stays in the browser's `localStorage`.
 
+The « Sauvegarde » card of the Étoiles tab writes the progress (sessions, to-do items, quiz answers, stars) to a JSON file and restores it. Anything new worth keeping goes in `saveBackup`, `isBackup` and `restoreBackup`.
+
 ## Regenerate the sheet images
 
 ```sh

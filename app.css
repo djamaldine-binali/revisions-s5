@@ -179,6 +179,7 @@ body:not(.focus) main { padding-bottom: 56px; }
 .card-h h2 { font-size: 13px; font-weight: 600; }
 .card-h .icon { width: 16px; height: 16px; stroke-width: 2.2; }
 .card-h .meta { margin-left: auto; font-weight: 500; white-space: nowrap; }
+.restore h2 { outline: none; }
 .card-h.big { min-height: 48px; color: var(--ink); }
 .card-h.big h2 { font-size: 16px; }
 .kv { display: flex; align-items: baseline; gap: 12px; padding: 10px 14px; line-height: 1.4; }

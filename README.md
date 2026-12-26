@@ -20,7 +20,7 @@ A task with a `learn` label is a first pass on new material: the app shows it ag
 
 ## Quizzes
 
-`quizzes.js` holds one short exam per revision session, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `written: [...]` adds one question to answer on paper at the end. `memo: true` marks a quiz that only helps to remember the course, for the subjects whose exam is an essay or a case. `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions.
+`quizzes.js` holds one short exam per revision session, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `written: [...]` adds one question to answer on paper at the end. `memo: true` marks a quiz that only helps to remember the course, for the subjects whose exam is an essay or a case. `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions. Options are shuffled: in a `why`, name them as « C et D : … », only the letters before a colon follow.
 
 `exams.js` holds one mock exam (or more) per real exam, in its exact format and opened with the same `#quiz/<id>` links. An exam has `parts`, each drawing questions from its own list or from quizzes (`from`); without `parts`, it is the quiz of the same id, or the subject's full quiz. A written question can have a `context`, `steps`, a `plan` and a `model` answer, shown once the student has checked her paper.
 

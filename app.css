@@ -390,6 +390,14 @@ ul.why li + li { margin-top: 6px; }
 .score .big { font-size: 40px; }
 .result-mark { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--grey); }
 .result-mark.miss { background: var(--mark); color: #1b1b22; padding: 1px 8px; border-radius: 6px; }
+.chev.open { transform: rotate(90deg); }
+.li.top .chev { margin-top: 3px; }
+.correction { background: var(--sunk); border-top: 1px solid var(--line); }
+.night .correction { background: none; }
+.correction .kv ~ *, .correction .why ~ * { border-top: 1px solid var(--line); }
+.correction + .li { border-top: 1px solid var(--line); }
+.answer { display: block; }
+.answer + .answer { margin-top: 4px; }
 .exam-text p { padding: 0 14px; margin: 10px 0; line-height: 1.55; }
 .exam-text .note { margin-top: 0; }
 .plan-part { padding: 12px 14px; line-height: 1.5; }

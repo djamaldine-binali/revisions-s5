@@ -390,6 +390,7 @@ ul.why li + li { margin-top: 6px; }
 .score .big { font-size: 40px; }
 .result-mark { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--grey); }
 .result-mark.miss { background: var(--mark); color: #1b1b22; padding: 1px 8px; border-radius: 6px; }
+.result-mark.fixed { background: var(--acc-soft); color: var(--acc); padding: 1px 8px; border-radius: 6px; }
 .chev.open { transform: rotate(90deg); }
 .li.top .chev { margin-top: 3px; }
 .correction { background: var(--sunk); border-top: 1px solid var(--line); }
@@ -398,6 +399,16 @@ ul.why li + li { margin-top: 6px; }
 .correction + .li { border-top: 1px solid var(--line); }
 .answer { display: block; }
 .answer + .answer { margin-top: 4px; }
+.review { padding: 14px; line-height: 1.45; }
+.review p { margin-top: 10px; }
+.review .left { margin-top: 2px; color: var(--grey); }
+.review-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--line); }
+.review-bar span { flex: 0 1 0; }
+.review-bar .done { background: var(--ink); }
+.review-bar .fresh { background: var(--acc); }
+.review-bar .miss { background: var(--mark); }
+.review-line { display: flex; align-items: center; gap: 8px; margin-top: 5px; font-size: 12.5px; font-weight: 600; color: var(--grey); }
+.review-line .review-bar { width: 84px; height: 6px; }
 .exam-text p { padding: 0 14px; margin: 10px 0; line-height: 1.55; }
 .exam-text .note { margin-top: 0; }
 .plan-part { padding: 12px 14px; line-height: 1.5; }

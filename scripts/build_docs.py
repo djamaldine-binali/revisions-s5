@@ -23,13 +23,13 @@ FICHES = "Résumés/Fiches de révision - {}.pdf"
 
 # id -> (PDF relative to the S5 folder, first page, last page); None = whole file
 SOURCES = {
-    "sta-cm1": ("Statistiques/" + FICHES.format("Statistiques"), 1, 5),
-    "sta-td1": ("Statistiques/" + FICHES.format("Statistiques"), 7, 10),
-    "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 11, 15),
-    "sta-td2": ("Statistiques/" + FICHES.format("Statistiques"), 17, 20),
-    "sta-cm3": ("Statistiques/" + FICHES.format("Statistiques"), 21, 25),
-    "sta-cm4": ("Statistiques/" + FICHES.format("Statistiques"), 27, 31),
-    "sta-cm5": ("Statistiques/" + FICHES.format("Statistiques"), 33, 37),
+    "sta-cm1": ("Statistiques/" + FICHES.format("Statistiques"), 1, 8),
+    "sta-td1": ("Statistiques/" + FICHES.format("Statistiques"), 9, 12),
+    "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 13, 17),
+    "sta-td2": ("Statistiques/" + FICHES.format("Statistiques"), 19, 22),
+    "sta-cm3": ("Statistiques/" + FICHES.format("Statistiques"), 23, 27),
+    "sta-cm4": ("Statistiques/" + FICHES.format("Statistiques"), 29, 33),
+    "sta-cm5": ("Statistiques/" + FICHES.format("Statistiques"), 35, 39),
     "sta-dossier": ("Statistiques/Résumés/Fiche dossier - Statistiques.pdf", None, None),
     "cli-cm1": ("Clinique A/" + FICHES.format("Clinique A"), 1, 5),
     "cli-td1": ("Clinique A/" + FICHES.format("Clinique A"), 7, 10),

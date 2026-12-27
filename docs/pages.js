@@ -1,4 +1,4 @@
-export const DOC_VERSION = 1798391368;
+export const DOC_VERSION = 1798391460;
 export const DOC_PAGES = {
   "sta-cm1": {
     "count": 8,
@@ -21,7 +21,7 @@ export const DOC_PAGES = {
     "ratio": 1.4148
   },
   "sta-cm4": {
-    "count": 5,
+    "count": 9,
     "ratio": 1.4148
   },
   "sta-cm5": {

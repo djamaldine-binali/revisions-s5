@@ -1,31 +1,31 @@
-export const DOC_VERSION = 1798390361;
+export const DOC_VERSION = 1798391506;
 export const DOC_PAGES = {
   "sta-cm1": {
     "count": 8,
     "ratio": 1.4148
   },
   "sta-td1": {
-    "count": 4,
+    "count": 7,
     "ratio": 1.4148
   },
   "sta-cm2": {
-    "count": 5,
+    "count": 9,
     "ratio": 1.4148
   },
   "sta-td2": {
-    "count": 4,
+    "count": 8,
     "ratio": 1.4148
   },
   "sta-cm3": {
-    "count": 5,
+    "count": 10,
     "ratio": 1.4148
   },
   "sta-cm4": {
-    "count": 5,
+    "count": 9,
     "ratio": 1.4148
   },
   "sta-cm5": {
-    "count": 5,
+    "count": 10,
     "ratio": 1.4148
   },
   "sta-dossier": {

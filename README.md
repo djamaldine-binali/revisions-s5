@@ -21,6 +21,8 @@ A task with a `learn` label is a first pass on new material: the app shows it ag
 ## Sending a message
 Put a text and a new `id` in `message.json`, then merge to `main`. The app reads the file when it opens, when it comes back to the front and every minute; it shows the message once, never in the middle of a question. The file is public.
 
+With `"askProgress": true`, the message has a button that sends her progress (ticked sessions, answers, stars) to the `revision-progress` function of the Supabase project of programme-12-semaines. Nothing is sent before she taps it.
+
 ## Quizzes
 
 `quizzes.js` holds one short exam per revision session, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `written: [...]` adds one question to answer on paper at the end. `memo: true` marks a quiz that only helps to remember the course, for the subjects whose exam is an essay or a case. `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions. `#quiz/a-revoir` (or `#quiz/a-revoir-<subject>`) holds every question last answered wrong, plus five basic ones from the same courses: those marked `base: true`, or any question of a `memo` quiz. Options are shuffled: in a `why`, name them as « C et D : … », only the letters before a colon follow.

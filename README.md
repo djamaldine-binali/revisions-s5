@@ -18,6 +18,9 @@ Everything the planning shows lives in `data.js` (`PLAN`, one entry per day). Li
 
 A task with a `learn` label is a first pass on new material: the app shows it again as a short recall 1, 3 and 7 days later (3 random questions of the task's first quiz link, so put the one with options before a written one); a recall that falls on an exam or rest day moves to the next working day, and recalls stop at the subject's exam (the exam day that lists it in `subjects`).
 
+## Sending a message
+Put a text and a new `id` in `message.json`, then merge to `main`. The app reads the file when it opens, when it comes back to the front and every minute; it shows the message once, never in the middle of a question. The file is public.
+
 ## Quizzes
 
 `quizzes.js` holds one short exam per revision session, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `written: [...]` adds one question to answer on paper at the end. `memo: true` marks a quiz that only helps to remember the course, for the subjects whose exam is an essay or a case. `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions. `#quiz/a-revoir` (or `#quiz/a-revoir-<subject>`) holds every question last answered wrong, plus five basic ones from the same courses: those marked `base: true`, or any question of a `memo` quiz. Options are shuffled: in a `why`, name them as « C et D : … », only the letters before a colon follow.

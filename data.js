@@ -127,17 +127,21 @@ export const PLAN = [
   ] },
   { date: "2026-12-27", tasks: [
     { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
-    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Mini-examen")] },
     { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), quiz("mep-a", "Mini-examen")] },
   ] },
-  { date: "2026-12-28", kind: "rest", title: "Journée de rattrapage", note: "Rien de nouveau aujourd'hui : rattrape une séance en retard, sinon souffle." },
+  { date: "2026-12-28", note: "Toutes les stats aujourd'hui : fais une vraie pause entre deux séances. Ce qui n'est pas fini se rattrape le 30.", tasks: [
+    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Mini-examen")] },
+    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a2", "Mini-examen")] },
+    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [doc("sta-cm3", "Fiche CM3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
+    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [doc("sta-cm4", "Fiche CM4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
+    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [doc("sta-cm5", "Fiche CM5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
+  ] },
   { date: "2026-12-29", tasks: [
     { s: "cli", tag: "format examen", text: "Examens blancs 2 et 3 : un plan détaillé de dissertation en 30 min chacun", links: [quiz("cli-examen-2", "Examen blanc 2"), quiz("cli-examen-3", "Examen blanc 3"), mod("resource", 4758517, "Anciens sujets"), section(1450920, "Lignes de correction")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet de neuro, sans notes, puis les diapos des questions ratées", links: [quiz("neu", "Quiz complet")] },
     { s: "soc", text: "2e tour des trois cours de l'examen : CM1, CM2 et CM3", learn: "CM1 à CM3", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3"), quiz("soc-a", "Mini-examen, chapitre 1"), quiz("soc-b", "Mini-examen, chapitre 2"), quiz("soc-c", "Mini-examen, CM3")] },
   ] },
-  { date: "2026-12-30", tasks: [
-    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a2", "Mini-examen")] },
+  { date: "2026-12-30", note: "Deux séances seulement : profites-en pour rattraper ce qui reste, les stats d'abord.", tasks: [
     { s: "mep", text: "CM2 : les étalonnages + TD3", learn: "CM2", links: [doc("mep-cm2", "Fiche CM2"), mod("resource", 5105248, "CM 2"), mod("resource", 5105263, "TD 3"), quiz("mep-b", "Mini-examen")] },
     { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-cm12", "Fiche CM1 et CM2"), doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2"), quiz("ang-a", "Mini-examen")] },
   ] },
@@ -159,17 +163,16 @@ export const PLAN = [
   { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },
   { date: "2027-01-06", kind: "exam", subjects: ["ppo", "neu"], title: "Examens de PPO et de neuro", note: "PPO 13h30-15h, CSU B, puis neuro 16h-17h30, CSU C, au gymnase. Le matin : relire seulement tes fiches." },
   { date: "2027-01-07", tasks: [
-    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [doc("sta-cm3", "Fiche CM3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
     { s: "mep", text: "CM4 : la validité + TD6", learn: "CM4", links: [doc("mep-cm4", "Fiche CM4"), mod("resource", 5124020, "CM 4"), mod("resource", 5172111, "TD 6"), quiz("mep-d", "Mini-examen")] },
     { s: "ang", text: "CM5 Freud et Shakespeare + pédagogie active 1 et 2", learn: "CM5 + PA1-2", links: [doc("ang-cm5", "Fiche CM5"), section(1447406, "CM 5"), section(1447394, "PA 1"), section(1447396, "PA 2"), quiz("ang-c", "Mini-examen")] },
   ] },
   { date: "2027-01-08", tasks: [
-    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [doc("sta-cm4", "Fiche CM4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
+    { s: "sta", tag: "format examen", text: "2e tour, première partie : les quiz des CM1 à CM3 et de leurs TD, puis les passages ratés dans les fiches", links: [quiz("sta-a", "CM1 et TD1"), quiz("sta-a2", "CM2 et TD2"), quiz("sta-b", "CM3 et TD3"), doc("sta-cm1", "Fiche CM1"), doc("sta-cm2", "Fiche CM2"), doc("sta-cm3", "Fiche CM3")] },
     { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation + TD WAIS/WISC et TD4 cotation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), mod("resource", 5105260, "TD WAIS/WISC"), mod("resource", 5126417, "TD 4"), quiz("mep-e", "Mini-examen")] },
     { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-cm12", "Fiche QALMRI"), doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4"), quiz("ang-d", "Mini-examen")] },
   ] },
   { date: "2027-01-09", tasks: [
-    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [doc("sta-cm5", "Fiche CM5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
+    { s: "sta", tag: "format examen", text: "2e tour, deuxième partie : les quiz des CM4 et CM5 et de leurs TD, puis les passages ratés dans les fiches", links: [quiz("sta-c", "CM4 et TD4"), quiz("sta-d", "CM5 et TD5"), doc("sta-cm4", "Fiche CM4"), doc("sta-cm5", "Fiche CM5")] },
     { s: "mep", tag: "format examen", text: "L'examen blanc posté par B. Dauvier le 7/12, en 1 h, puis une question rédigée « étalonnages », « fidélité » ou « validité » en 25 min", links: [mod("resource", 5176303, "Examen blanc"), section(1520155, "AMUquiz"), quiz("mep-redac", "Question rédigée"), doc("mep-cm2", "Étalonnages"), doc("mep-cm3", "Fidélité"), doc("mep-cm4", "Validité")] },
     { s: "ang", tag: "format examen", text: "Le mock exam en 45 min, puis la correction", links: [mod("resource", 4746257, "Mock exam")] },
   ] },

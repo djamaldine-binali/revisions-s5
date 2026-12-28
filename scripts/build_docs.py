@@ -25,7 +25,7 @@ FICHES = "Résumés/Fiches de révision - {}.pdf"
 SOURCES = {
     "sta-cm1": ("Statistiques/" + FICHES.format("Statistiques"), 1, 8),
     "sta-td1": ("Statistiques/" + FICHES.format("Statistiques"), 9, 16),
-    "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 17, 25),
+    "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 17, 26),
     "sta-td2": ("Statistiques/" + FICHES.format("Statistiques"), 27, 34),
     "sta-cm3": ("Statistiques/" + FICHES.format("Statistiques"), 35, 44),
     "sta-cm4": ("Statistiques/" + FICHES.format("Statistiques"), 45, 53),

@@ -759,6 +759,21 @@ function reviewLine(bank) {
   return el("span", { class: "review-line" }, reviewBar(count), count.left ? `${count.left} à revoir` : "Tout est rattrapé");
 }
 
+function missedCard() {
+  const left = QUIZ_SUBJECTS.map((subject) => ({ subject, count: missedQuestions(subject).length })).filter(({ count }) => count);
+  if (!left.length) return null;
+  const row = (subject, count) => el("a", { class: "li", href: `#quiz/${missedHref(subject)}` },
+    subject ? blot(subject, 28) : icon("list"),
+    el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, subject ? SUBJECTS[subject] : "Toutes les matières")),
+    el("span", { class: "end" }, plural(count, "ratée", "ratées")),
+    icon("chevron", "chev"));
+  return card(
+    cardHead("À revoir", { iconName: "quiz", meta: "avec quelques questions de base" }),
+    left.length > 1 ? row(null, left.reduce((sum, { count }) => sum + count, 0)) : null,
+    left.map(({ subject, count }) => row(subject, count)),
+  );
+}
+
 function renderQuizList(main) {
   const cards = QUIZ_SUBJECTS.map((subject) => {
     const parts = quizParts(subject);
@@ -785,6 +800,7 @@ function renderQuizList(main) {
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead("S'entraîner et retenir", "Quiz"),
     el("p", { class: "src" }, "Les questions sont tirées au hasard dans la réserve de chaque cours, et les réponses changent de place à chaque fois."),
+    missedCard(),
     examList(),
     el("h2", { class: "quiz-h" }, "Séance par séance"),
     el("div", { class: "cols quiz-cols" }, cards),
@@ -1151,9 +1167,49 @@ function startQuiz(id) {
 function startReview() {
   const missed = run.results.filter((result) => result.points !== null && result.points !== 1)
     .map(({ item }) => ({ ...item, order: optionOrder(item.question, item.format), missed: true }));
-  const { key, start, quiz, bank, redrawn, recall, date } = run;
-  run = { ...newRun(key, start, quiz, missed, bank), redrawn, recall, date, review: true };
+  const { key, start, quiz, bank, redrawn, recall, date, allMissed } = run;
+  run = { ...newRun(key, start, quiz, missed, bank), redrawn, recall, date, allMissed, review: true };
 }
+
+const REVIEW_BASICS = 5;
+
+// The mini-exam, the quiz and the short answers of one course share their id's start.
+const courseOf = (id) => id.replace(/-(quiz|court)$/, "");
+
+// Every question last answered wrong, in one subject or in all of them.
+function missedQuestions(subject) {
+  const seen = new Set();
+  return Object.entries(QUIZZES).filter(([, part]) => part.format !== "written" && (!subject || part.subject === subject))
+    .flatMap(([id, part]) => part.questions.filter((question) => {
+      const isNew = wasMissed(question) && !seen.has(questionId(question));
+      if (isNew) seen.add(questionId(question));
+      return isNew;
+    }).map((question) => ({ id, question })));
+}
+
+// All the missed questions, with a few basic ones from the same courses, or from
+// the whole subject when these courses have none (the English mock exam).
+function startMissed(subject) {
+  const missed = missedQuestions(subject);
+  if (!missed.length) return null;
+  const courses = new Set(missed.map(({ id }) => courseOf(id)));
+  const subjects = new Set(missed.map(({ id }) => QUIZZES[id].subject));
+  // some questions exist both as a short answer and with options: one would give the other away
+  const asked = new Set(missed.map(({ question }) => question.q));
+  const inSubjects = Object.entries(QUIZZES).filter(([, part]) => part.format !== "written" && subjects.has(part.subject))
+    .flatMap(([id, part]) => part.questions.filter((question) => (part.memo || question.base) && !asked.has(question.q)).map((question) => ({ id, question })));
+  const inCourses = inSubjects.filter(({ id }) => courses.has(courseOf(id)));
+  const basics = inCourses.length ? inCourses : inSubjects;
+  const drawn = pick(basics.map(({ question }) => question), REVIEW_BASICS);
+  const questions = [...missed, ...basics.filter(({ question }) => drawn.includes(question))].map(({ id, question }) => {
+    const { format, title, text, subject: from } = QUIZZES[id];
+    return { question, format, text, order: optionOrder(question, format), missed: wasMissed(question), course: subject ? title : `${SUBJECTS[from]} · ${title}` };
+  });
+  const quiz = { subject, title: "À revoir" };
+  return { ...newRun(`quiz/${missedHref(subject)}`, () => startMissed(subject), quiz, shuffled(questions), questions.map(({ question }) => question)), allMissed: true };
+}
+
+const missedHref = (subject) => (subject ? `a-revoir-${subject}` : "a-revoir");
 
 const RECALL_QUESTIONS = 10;
 
@@ -1182,17 +1238,20 @@ function renderRun(main, key, start) {
   if (run?.key !== key) run = start();
   if (!run) {
     const recall = key.startsWith("rappel/");
-    main.replaceChildren(topbar(recall ? "#aujourdhui" : "#quiz", recall ? "Rappel" : "Quiz"), el("div", { class: "wrap" }, el("p", {}, recall ? "Ce rappel est déjà fait." : "Ce quiz n'existe pas ou plus.")));
+    let gone = "Ce quiz n'existe pas ou plus.";
+    if (recall) gone = "Ce rappel est déjà fait.";
+    else if (key.startsWith("quiz/a-revoir")) gone = "Plus rien à revoir : tu as rattrapé toutes tes erreurs.";
+    main.replaceChildren(topbar(recall ? "#aujourdhui" : "#quiz", recall ? "Rappel" : "Quiz"), el("div", { class: "wrap" }, el("p", {}, gone)));
     return;
   }
   const { quiz } = run;
   const total = run.questions.length;
   const home = run.recall ? "#aujourdhui" : "#quiz";
-  let title = `${SUBJECTS[quiz.subject]} · ${quiz.title}`;
+  let title = quiz.subject ? `${SUBJECTS[quiz.subject]} · ${quiz.title}` : quiz.title;
   if (run.recall) title = run.date === today() ? "Rappel du jour" : `Rappel du ${dayMonth(run.date)}`;
   if (run.review) title = "Tes questions à revoir";
-  const asked = run.questions[run.index]?.entry;
-  const sub = asked ? `${SUBJECTS[asked.task.s]} · ${asked.task.learn}, ${recallWhen(daysBetween(asked.learnDate, today()))}` : quiz.scope;
+  const { entry: asked, course } = run.questions[run.index] ?? {};
+  const sub = asked ? `${SUBJECTS[asked.task.s]} · ${asked.task.learn}, ${recallWhen(daysBetween(asked.learnDate, today()))}` : course ?? quiz.scope;
   const progress = el("div", { class: "progress" }, segments(total, (i) => {
     if (i < run.results.length) return run.results[i].points === null || run.results[i].points === 1 ? "done" : "miss";
     return i === run.index ? "now" : "";
@@ -1203,7 +1262,8 @@ function renderRun(main, key, start) {
     return;
   }
 
-  const { question, format, order, missed } = run.questions[run.index];
+  const { question, format, order, missed, text: ownText } = run.questions[run.index];
+  const examText = ownText ?? quiz.text;
   const english = format === "english" ? "en" : undefined;
   const letters = FORMATS[format].letters ?? "";
   const graded = !["written", "short"].includes(format);
@@ -1211,13 +1271,13 @@ function renderRun(main, key, start) {
   const blocks = [];
 
   if (quiz.note && run.index === 0) blocks.push(el("p", { class: "src" }, quiz.note));
-  if (quiz.text) {
+  if (examText) {
     blocks.push(card(
       el("button", { type: "button", class: "li", "aria-expanded": String(run.textOpen), "data-focus": "quiz-text", onclick: () => { run.textOpen = !run.textOpen; route(); } },
         icon("doc"),
-        el("span", { class: "txt" }, el("span", { class: "t1" }, "Le texte"), el("span", { class: "t2 one", style: "font-weight: 600", lang: "en" }, quiz.text.title)),
+        el("span", { class: "txt" }, el("span", { class: "t1" }, "Le texte"), el("span", { class: "t2 one", style: "font-weight: 600", lang: "en" }, examText.title)),
         el("span", { style: "font-weight: 600; color: var(--acc)" }, run.textOpen ? "Fermer" : "Lire")),
-      run.textOpen ? el("div", { class: "exam-text", lang: "en", style: "border-top: 1px solid var(--line)" }, quiz.text.paragraphs.map((paragraph) => el("p", {}, paragraph)), quiz.text.note ? el("p", { class: "note", lang: "fr" }, quiz.text.note) : null) : null,
+      run.textOpen ? el("div", { class: "exam-text", lang: "en", style: "border-top: 1px solid var(--line)" }, examText.paragraphs.map((paragraph) => el("p", {}, paragraph)), examText.note ? el("p", { class: "note", lang: "fr" }, examText.note) : null) : null,
     ));
   }
 
@@ -1457,7 +1517,7 @@ function quizResult() {
       run = null;
       location.replace("#etoiles");
     }) : el("div", { class: "stat score" },
-      run.recall ? icon("bell", "icon score-bell") : blot(run.quiz.subject, 64),
+      run.quiz.subject ? blot(run.quiz.subject, 64) : icon(run.recall ? "bell" : "quiz", "icon score-bell"),
       el("div", {},
         el("div", { class: "k" }, "Résultat"),
         el("div", { class: "big" }, scored.length ? `${formatPoints(sum)} sur ${scored.length}` : "Fini"),
@@ -1471,7 +1531,7 @@ function quizResult() {
       misses ? el("div", { class: "actions" }, el("button", { type: "button", class: "btn", onclick: () => { startReview(); route(); window.scrollTo(0, 0); } }, misses > 1 ? `Refaire ces ${misses} questions` : "Refaire cette question")) : null,
     ),
     el("div", { class: "end-actions" },
-      run.recall ? null : el("button", { type: "button", class: "btn2", onclick: () => { run = run.start(); route(); window.scrollTo(0, 0); } }, redrawn ? "Refaire, avec d'autres questions" : "Refaire"),
+      run.recall || (run.allMissed && !misses) ? null : el("button", { type: "button", class: "btn2", onclick: () => { run = run.start(); route(); window.scrollTo(0, 0); } }, redrawn ? "Refaire, avec d'autres questions" : "Refaire"),
       el("button", { type: "button", class: misses ? "btn2" : "btn", onclick: () => {
         const home = run.recall ? "#aujourdhui" : "#quiz";
         run = null;
@@ -1916,7 +1976,7 @@ function route() {
   document.body.classList.toggle("focus", name === "doc" || name === "trame" || name === "rappel" || (name === "quiz" && Boolean(params[0])));
 
   if (name === "planning") renderPlanning(main, params[0]);
-  else if (name === "quiz" && params[0]) renderRun(main, `quiz/${params[0]}`, () => startQuiz(params[0]));
+  else if (name === "quiz" && params[0]) renderRun(main, `quiz/${params[0]}`, () => (params[0].startsWith("a-revoir") ? startMissed(params[0].split("-")[2]) : startQuiz(params[0])));
   else if (name === "rappel") renderRun(main, `rappel/${params[0]}`, () => startRecall(params[0]));
   else if (name === "quiz") renderQuizList(main);
   else if (name === "programme") renderProgramme(main, params[0]);

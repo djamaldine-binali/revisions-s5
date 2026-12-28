@@ -21,7 +21,7 @@ A task with a `learn` label is a first pass on new material: the app shows it ag
 ## Sending a message
 Put a text and a new `id` in `message.json`, then merge to `main`. The app reads the file when it opens, when it comes back to the front and every minute; it shows the message once, never in the middle of a question. The file is public.
 
-With `"askProgress": true`, the message has a button that sends her progress (ticked sessions, answers, stars) to the `revision-progress` function of the Supabase project of programme-12-semaines. Nothing is sent before she taps it.
+With `askProgress` instead of `text`, the message has a button that sends her progress (ticked sessions, answers, stars) to the `revision-progress` function of the Supabase project of programme-12-semaines. Nothing is sent before she taps it.
 
 ## Quizzes
 

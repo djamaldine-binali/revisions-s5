@@ -2003,19 +2003,20 @@ window.addEventListener("hashchange", () => {
 });
 
 // ---------- A word sent through message.json, shown until she taps "Merci !".
-// With `askProgress`, it asks her to send her progress instead.
+// `askProgress` holds a request to send her progress, instead of `text`:
+// an app still running the older code ignores it rather than showing it as a plain word.
 
 const PROGRESS_URL = "https://msiavcetapdbbtcjiqan.supabase.co/functions/v1/revision-progress";
 let message = null;
 let postponed = null;
 
 function showMessage() {
-  if (!message?.text || message.id === load("message", null) || document.querySelector(".cheer, .party[open]")) return;
+  if (!(message?.text || message?.askProgress) || message.id === load("message", null) || document.querySelector(".cheer, .party[open]")) return;
   const { id, text, askProgress } = message;
   if (!askProgress) {
     cheer(text, "full").querySelector(".cheer-ok").addEventListener("click", () => save("message", id));
   } else if (id !== postponed) {
-    cheer(text, "full", [
+    cheer(askProgress, "full", [
       { label: "Envoyer ma progression", onclick: () => sendProgress(id) },
       { label: "Plus tard", onclick: () => { postponed = id; } },
     ]);

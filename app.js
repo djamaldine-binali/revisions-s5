@@ -1749,8 +1749,10 @@ function renderStars(main) {
 const BACKUP_APP = "revisions-s5";
 let pendingBackup = null;
 
+const currentProgress = () => ({ app: BACKUP_APP, savedOn: today(), done: [...done], todo: [...todoDone], answers, stars });
+
 async function saveBackup() {
-  const backup = { app: BACKUP_APP, savedOn: today(), done: [...done], todo: [...todoDone], answers, stars };
+  const backup = currentProgress();
   const file = new File([JSON.stringify(backup)], `revisions-s5-${backup.savedOn}.json`, { type: "application/json" });
   // The share sheet is how an iPad saves to Files; a computer just downloads.
   if (matchMedia("(any-pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
@@ -2000,14 +2002,37 @@ window.addEventListener("hashchange", () => {
   if (revealing) openParty(revealing);
 });
 
-// ---------- A word sent through message.json, shown until she taps "Merci !"
+// ---------- A word sent through message.json, shown until she taps "Merci !".
+// `askProgress` holds a request to send her progress, instead of `text`:
+// an app still running the older code ignores it rather than showing it as a plain word.
 
+const PROGRESS_URL = "https://msiavcetapdbbtcjiqan.supabase.co/functions/v1/revision-progress";
 let message = null;
+let postponed = null;
 
 function showMessage() {
-  if (!message?.text || message.id === load("message", null) || document.querySelector(".cheer, .party[open]")) return;
-  const { id, text } = message;
-  cheer(text, "full").querySelector(".cheer-ok").addEventListener("click", () => save("message", id));
+  if (!(message?.text || message?.askProgress) || message.id === load("message", null) || document.querySelector(".cheer, .party[open]")) return;
+  const { id, text, askProgress } = message;
+  if (!askProgress) {
+    cheer(text, "full").querySelector(".cheer-ok").addEventListener("click", () => save("message", id));
+  } else if (id !== postponed) {
+    cheer(askProgress, "full", [
+      { label: "Envoyer ma progression", onclick: () => sendProgress(id) },
+      { label: "Plus tard", onclick: () => { postponed = id; } },
+    ]);
+  }
+}
+
+async function sendProgress(id) {
+  postponed = id;
+  try {
+    const response = await fetch(PROGRESS_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(currentProgress()) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    save("message", id);
+    say("Progression envoyée, merci !");
+  } catch {
+    say("Pas envoyée. L'appli te le redemandera à la prochaine ouverture.");
+  }
 }
 
 async function checkMessage() {

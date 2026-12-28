@@ -60,7 +60,7 @@ export function cheer(text, style = "bubble", actions = []) {
   const box = document.createElement("div");
   box.className = `cheer cheer-${style}`;
   box.setAttribute("role", "status");
-  box.innerHTML = `<div class="cheer-card"><span class="cheer-glitter" aria-hidden="true">${SPARKLES}</span><p></p>${style === "full" ? '<button type="button" class="btn cheer-ok">Merci !</button>' : ""}</div>`;
+  box.innerHTML = `<div class="cheer-card"><span class="cheer-glitter" aria-hidden="true">${SPARKLES}</span><p></p>${style === "full" && !actions.length ? '<button type="button" class="btn cheer-ok">Merci !</button>' : ""}</div>`;
   box.querySelector("p").textContent = text;
   box.querySelector(".cheer-ok")?.addEventListener("click", () => box.remove());
   if (actions.length) {

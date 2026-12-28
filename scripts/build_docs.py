@@ -24,7 +24,7 @@ FICHES = "Résumés/Fiches de révision - {}.pdf"
 # id -> (PDF relative to the S5 folder, first page, last page); None = whole file
 SOURCES = {
     "sta-cm1": ("Statistiques/" + FICHES.format("Statistiques"), 1, 8),
-    "sta-td1": ("Statistiques/" + FICHES.format("Statistiques"), 9, 15),
+    "sta-td1": ("Statistiques/" + FICHES.format("Statistiques"), 9, 16),
     "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 17, 25),
     "sta-td2": ("Statistiques/" + FICHES.format("Statistiques"), 27, 34),
     "sta-cm3": ("Statistiques/" + FICHES.format("Statistiques"), 35, 44),

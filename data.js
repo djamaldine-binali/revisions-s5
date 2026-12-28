@@ -137,7 +137,7 @@ export const PLAN = [
     { s: "soc", text: "2e tour des trois cours de l'examen : CM1, CM2 et CM3", learn: "CM1 à CM3", links: [doc("soc-ch1", "Fiche chapitre 1"), doc("soc-ch2", "Fiche chapitre 2"), doc("soc-cm3", "Fiche CM3"), quiz("soc-a", "Mini-examen, chapitre 1"), quiz("soc-b", "Mini-examen, chapitre 2"), quiz("soc-c", "Mini-examen, CM3")] },
   ] },
   { date: "2026-12-30", tasks: [
-    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a", "Mini-examen")] },
+    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a2", "Mini-examen")] },
     { s: "mep", text: "CM2 : les étalonnages + TD3", learn: "CM2", links: [doc("mep-cm2", "Fiche CM2"), mod("resource", 5105248, "CM 2"), mod("resource", 5105263, "TD 3"), quiz("mep-b", "Mini-examen")] },
     { s: "ang", text: "CM1 peer review + CM2 thérapie cognitive et comportementale + méthode QALMRI", learn: "CM1 + CM2", links: [doc("ang-cm12", "Fiche CM1 et CM2"), doc("ang-td1", "Fiche TD1"), section(1447404, "CM 1"), section(1447405, "CM 2"), quiz("ang-a", "Mini-examen")] },
   ] },

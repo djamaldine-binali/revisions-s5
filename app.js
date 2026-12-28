@@ -1392,6 +1392,7 @@ function renderRun(main, key, start) {
     route();
     window.scrollTo(0, 0);
     main.querySelector(".won h2")?.focus({ preventScroll: true });
+    showMessage();
   };
   const labels = { written: "Voir ce qui est attendu", short: "Voir la réponse" };
   let button;
@@ -1999,9 +2000,35 @@ window.addEventListener("hashchange", () => {
   if (revealing) openParty(revealing);
 });
 
+// ---------- A word sent through message.json, shown until she taps "Merci !"
+
+let message = null;
+
+function showMessage() {
+  if (!message?.text || message.id === load("message", null) || document.querySelector(".cheer, .party[open]")) return;
+  const { id, text } = message;
+  cheer(text, "full").querySelector(".cheer-ok").addEventListener("click", () => save("message", id));
+}
+
+async function checkMessage() {
+  if (document.visibilityState !== "visible") return;
+  try {
+    const response = await fetch("message.json", { cache: "no-cache" });
+    if (response.ok) message = await response.json();
+  } catch {
+    // offline: the next check will get it
+  }
+  // in the middle of a question, it waits for the answer
+  if (!document.querySelector(".q-text")) showMessage();
+}
+
+checkMessage();
+setInterval(checkMessage, 60000);
+
 // An installed app is usually resumed, not reloaded: redraw when the day has changed.
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible" && today() !== renderedDay) route();
+  checkMessage();
 });
 
 applyNight();

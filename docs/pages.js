@@ -1,4 +1,4 @@
-export const DOC_VERSION = 1798573744;
+export const DOC_VERSION = 1798574973;
 export const DOC_PAGES = {
   "sta-cm1": {
     "count": 8,

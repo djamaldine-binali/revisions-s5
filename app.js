@@ -281,6 +281,8 @@ function pendingRecalls() {
   return PLAN.filter((day) => day.date <= today()).map((day) => ({ date: day.date, entries: recallLeft(day) })).filter(({ entries }) => entries.length);
 }
 
+const subjectNames = (entries) => [...new Set(entries.map((entry) => SUBJECTS[entry.task.s]))].join(", ");
+
 function entryLabel(entry) {
   if (entry.recall) return `Rappel · ${SUBJECTS[entry.task.s]} · ${entry.when}`;
   return `Séance ${entry.index + 1} · ${SUBJECTS[entry.task.s]}${entry.task.tag ? ` · ${entry.task.tag}` : ""}`;
@@ -336,6 +338,7 @@ function linkInfo(link) {
   if (link.doc) return `${DOC_PAGES[link.doc]?.count ?? "?"} pages`;
   if (EXAMS[link.quiz]) return `Épreuve de ${EXAMS[link.quiz].duration}`;
   if (QUIZZES[link.quiz]) return quizSize(QUIZZES[link.quiz]);
+  if (link.quiz?.startsWith("a-revoir")) return "Tes questions ratées";
   if (link.quiz) return "quiz complet";
   if (link.page) return "Dans l'app";
   return "AMeTICE";
@@ -548,7 +551,7 @@ function renderToday(main) {
       el("a", { class: "li", href: `#planning/${tomorrowKey}` },
         el("span", { class: "dots" }, tTasks.map((entry) => blot(entry.task.s, 26, false))),
         el("span", { class: "txt" },
-          el("span", { class: "t2", style: "font-weight: 600" }, tomorrow.kind ? tomorrow.title : tTasks.map((entry) => SUBJECTS[entry.task.s]).join(", ")),
+          el("span", { class: "t2", style: "font-weight: 600" }, tomorrow.kind ? tomorrow.title : subjectNames(tTasks)),
           el("span", { class: "t1" }, sub),
         ),
         icon("chevron", "chev"),
@@ -664,7 +667,7 @@ function renderPlanning(main, param) {
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead(`Du ${dayMonth(PLAN[0].date)} au ${dayMonth(PLAN[PLAN.length - 1].date)}`, "Planning", seg),
     el("div", { class: "cols" }, calendar, dayDetail(planningDay)),
-    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 ou 3 séances d'1h30, sauf le 28/12 (toutes les stats). Avec la cloche, un rappel d'environ 10 questions sur ce qui a été vu la veille, 3 jours avant et une semaine avant. `, DATES_NOTE),
+    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 à 5 séances d'1h30. Avec la cloche, un rappel d'environ 10 questions sur ce qui a été vu la veille, 3 jours avant et une semaine avant. `, DATES_NOTE),
   ));
 }
 
@@ -691,7 +694,7 @@ function dayDetail(key) {
     let recallText = "Aucun";
     if (recalls === 1) recallText = "1 cours, avec la cloche";
     else if (recalls > 1) recallText = `${recalls} cours, avec la cloche`;
-    rows.push(kvRow("Séances", tasks.map((entry) => SUBJECTS[entry.task.s]).join(", ")), kvRow("Rappel", recallText));
+    rows.push(kvRow("Séances", subjectNames(tasks)), kvRow("Rappel", recallText));
     if (stageDays.has(key)) rows.push(kvRow("Stage", `${STAGE.hours} : séances d'1 h le soir, de ${eveningRows(key)[1].time.split("-")[0]} à ${eveningRows(key).at(-1).time.split("-")[1]} environ`));
     if (day.note) rows.push(kvRow("À savoir", day.note));
   }

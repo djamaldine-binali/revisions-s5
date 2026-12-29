@@ -742,9 +742,22 @@ function quizSize(part) {
   return `${drawCount(part)} questions${part.written ? " + 1 rédigée" : ""}`;
 }
 
+// Kept while the app is open, so a list is still unfolded when she comes back from a quiz.
+const unfolded = new Set(["a-revoir"]);
+
+function foldCard(id, visual, title, meta, ...body) {
+  const content = el("div", { class: "fold", hidden: !unfolded.has(id) }, ...body);
+  const button = el("button", { type: "button", class: "li", "aria-expanded": String(unfolded.has(id)), onclick: () => {
+    content.hidden = !content.hidden;
+    if (content.hidden) unfolded.delete(id);
+    else unfolded.add(id);
+    button.setAttribute("aria-expanded", String(!content.hidden));
+  } }, visual, el("span", { class: "txt" }, title), el("span", { class: "end" }, meta), icon("chevron", "chev"));
+  return card(el("h2", { class: "fold-h" }, button), content);
+}
+
 function examList() {
-  return card(
-    cardHead("Examens blancs", { iconName: "flag", meta: "dans l'ordre des dates" }),
+  return foldCard("examens", icon("flag"), "Examens blancs", plural(Object.keys(EXAMS).length, "sujet", "sujets"),
     Object.entries(EXAMS).map(([id, exam]) => el(
       "a",
       { class: "li", href: `#quiz/${id}` },
@@ -770,8 +783,7 @@ function missedCard() {
     el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, subject ? SUBJECTS[subject] : "Toutes les matières")),
     el("span", { class: "end" }, plural(count, "ratée", "ratées")),
     icon("chevron", "chev"));
-  return card(
-    cardHead("À revoir", { iconName: "quiz", meta: "avec quelques questions de base" }),
+  return foldCard("a-revoir", icon("quiz"), "À revoir", "+ questions de base",
     left.length > 1 ? row(null, left.reduce((sum, { count }) => sum + count, 0)) : null,
     left.map(({ subject, count }) => row(subject, count)),
   );
@@ -782,8 +794,7 @@ function renderQuizList(main) {
     const parts = quizParts(subject);
     const scored = parts.filter(([, part]) => part.format !== "written");
     const total = scored.reduce((sum, [, part]) => sum + part.questions.length, 0);
-    return card(
-      el("div", { class: "card-h big" }, blot(subject, 24), el("h2", {}, SUBJECTS[subject]), el("span", { class: "meta" }, total ? `${total} questions` : plural(parts.length, "exercice", "exercices"))),
+    return foldCard(subject, blot(subject, 28), SUBJECTS[subject], total ? `${total} questions` : plural(parts.length, "exercice", "exercices"),
       el("div", { class: "kv", style: "border-bottom: 1px solid var(--line)" }, el("span", { class: "k" }, "Examen"), el("span", { class: "v" }, capitalize(EXAM_FORMATS[subject]))),
       parts.map(([id, part]) => el(
         "a",

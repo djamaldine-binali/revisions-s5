@@ -216,6 +216,11 @@ body:not(.focus) main { padding-bottom: 56px; }
 .btn2.square { width: 48px; padding: 0; }
 .btn2:disabled { opacity: .35; }
 .actions { display: flex; gap: 8px; flex-wrap: wrap; padding: 12px 14px; border-top: 1px solid var(--line); }
+.actions.flag { align-items: center; }
+.actions.flag p { flex: 1; font-size: 14px; color: var(--grey); }
+.actions.flag .btn2 { flex: none; }
+.btn2[aria-pressed="true"] { background: var(--acc-soft); }
+.btn2[aria-pressed="true"]:disabled { opacity: 1; }
 @media (max-width: 767px) { .actions .btn, .actions .btn2 { flex: 1; } }
 
 .seg { display: flex; gap: 2px; padding: 3px; border-radius: 11px; background: rgba(40, 32, 80, .09); overflow-x: auto; scrollbar-width: none; }

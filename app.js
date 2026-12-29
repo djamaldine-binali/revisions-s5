@@ -724,6 +724,10 @@ function quizParts(subject) {
   return Object.entries(QUIZZES).filter(([, part]) => part.subject === subject);
 }
 
+// A written part is compared with its correction, it has no right or wrong answer.
+const isScored = (part) => part.format !== "written";
+const scoredParts = (subject) => quizParts(subject).filter(([, part]) => isScored(part));
+
 // How many questions one attempt draws from a course's bank, so two attempts
 // are never quite the same quiz.
 const DRAW = { multi: 10, single: 10, truefalse: 15, english: 10, written: 1, short: 10 };
@@ -769,10 +773,10 @@ function examList() {
   );
 }
 
-function reviewLine(bank) {
-  const count = reviewCount(bank);
-  if (!count.total) return null;
-  return el("span", { class: "review-line" }, reviewBar(count), count.left ? `${count.left} à revoir` : "Tout est rattrapé");
+function stateLine(bank) {
+  const groups = byState(bank);
+  if (groups.unseen.length === bank.length) return null;
+  return el("span", { class: "review-line" }, stateBar(groups), stateCounts(groups, "unseen").join(" · "));
 }
 
 function missedCard() {
@@ -792,14 +796,13 @@ function missedCard() {
 function renderQuizList(main) {
   const cards = QUIZ_SUBJECTS.map((subject) => {
     const parts = quizParts(subject);
-    const scored = parts.filter(([, part]) => part.format !== "written");
-    const total = scored.reduce((sum, [, part]) => sum + part.questions.length, 0);
+    const total = scoredParts(subject).reduce((sum, [, part]) => sum + part.questions.length, 0);
     return foldCard(subject, blot(subject, 28), SUBJECTS[subject], total ? `${total} questions` : plural(parts.length, "exercice", "exercices"),
       el("div", { class: "kv", style: "border-bottom: 1px solid var(--line)" }, el("span", { class: "k" }, "Examen"), el("span", { class: "v" }, capitalize(EXAM_FORMATS[subject]))),
       parts.map(([id, part]) => el(
         "a",
         { class: "li", href: `#quiz/${id}` },
-        el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, part.title), el("span", { class: "t1" }, part.scope), part.format === "written" ? null : reviewLine(part.questions)),
+        el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, part.title), el("span", { class: "t1" }, part.scope), isScored(part) ? stateLine(part.questions) : null),
         el("span", { class: "end" }, quizSize(part)),
         stars.some((one) => one.id === `quiz/${id}`) ? [star(26, "mini"), el("span", { class: "visually-hidden" }, "étoile gagnée")] : null,
         icon("chevron", "chev"),
@@ -912,14 +915,14 @@ function renderSubject(main, s) {
 
 let docState = { id: null, page: 0 };
 
-function segments(count, stateOf) {
+function segments(count, classOf) {
   if (count > 30) {
     let filled = 0;
-    for (let i = 0; i < count; i++) if (stateOf(i)) filled = i + 1;
+    for (let i = 0; i < count; i++) if (classOf(i)) filled = i + 1;
     return el("div", { class: "segs", "aria-hidden": "true" }, el("span", { style: `background: linear-gradient(90deg, var(--ink) ${Math.round((100 * filled) / count)}%, var(--line) 0)` }));
   }
   const spans = [];
-  for (let i = 0; i < count; i++) spans.push(el("span", { class: stateOf(i) || undefined }));
+  for (let i = 0; i < count; i++) spans.push(el("span", { class: classOf(i) || undefined }));
   return el("div", { class: "segs", "aria-hidden": "true" }, spans);
 }
 
@@ -1057,7 +1060,7 @@ function findExam(id) {
 function findQuiz(id) {
   if (Object.hasOwn(QUIZZES, id)) return { ...QUIZZES[id], draw: drawCount(QUIZZES[id]) };
   if (!QUIZ_SUBJECTS.includes(id)) return null;
-  const parts = quizParts(id).map(([, part]) => part).filter((part) => part.format !== "written");
+  const parts = scoredParts(id).map(([, part]) => part);
   const questions = parts.flatMap((part) => part.questions);
   return {
     subject: id,
@@ -1080,10 +1083,21 @@ function shuffled(items) {
   return copy;
 }
 
+const RIGHTS_TO_LEARN = 2;
+
+// The answers saved before `rights` existed counted the right answers still to
+// give, and only for the missed questions.
+function upgradeAnswer({ right, at, missed = !right, left = right ? 0 : RIGHTS_TO_LEARN }) {
+  return { right, at, missed, rights: missed ? RIGHTS_TO_LEARN - left : 1 };
+}
+
 // The last answer to every question. A question is known by its text and options,
 // so its history follows it into the mock exams and the recalls. Once reworded, it
 // keeps its first id.
 const answers = load("answers", {});
+for (const [id, answer] of Object.entries(answers)) {
+  if (answer.rights === undefined) answers[id] = upgradeAnswer(answer);
+}
 
 function questionId(question) {
   if (question.id) return question.id;
@@ -1093,52 +1107,60 @@ function questionId(question) {
   return (hash >>> 0).toString(36);
 }
 
-const RIGHTS_TO_CATCH_UP = 2;
+const answerTo = (question) => answers[questionId(question)];
 
-// The answers saved before `left` existed only know if the last one was right.
-function rightsLeft(question) {
-  const last = answers[questionId(question)];
-  if (!last) return 0;
-  return last.left ?? (last.right ? 0 : RIGHTS_TO_CATCH_UP);
+// Where a question can stand, in the singular and in the plural. The bars, the
+// draws and the results all follow stateOf(): a new state is one line here, one
+// case in stateOf(), its place in pick() and its colour in `.review-bar`.
+const STATES = {
+  learnt: ["acquise", "acquises"],
+  once: ["à confirmer", "à confirmer"],
+  missed: ["à revoir", "à revoir"],
+  unseen: ["jamais vue", "jamais vues"],
+};
+
+function stateOf(question) {
+  const answer = answerTo(question);
+  if (!answer) return "unseen";
+  if (answer.rights === RIGHTS_TO_LEARN) return "learnt";
+  return answer.missed ? "missed" : "once";
 }
 
-const toReview = (question) => rightsLeft(question) > 0;
+function byState(bank) {
+  const groups = Object.fromEntries(Object.keys(STATES).map((state) => [state, []]));
+  for (const question of bank) groups[stateOf(question)].push(question);
+  return groups;
+}
 
-// A question missed once keeps the mark when she gets it right: that is what her
-// progress is measured on. A right answer given just after the question was asked
-// is only short-term memory, so it does not bring her closer to catching it up.
-// Flagged by her, a right answer counts as missed: she guessed it.
-function remember(question, right, { justAsked, flagged }) {
-  const id = questionId(question);
-  const missed = !right || flagged || toReview(question) || answers[id]?.missed === true;
-  let left = rightsLeft(question);
-  if (!right || flagged) left = RIGHTS_TO_CATCH_UP;
-  else if (left && !justAsked) left--;
-  answers[id] = { right, at: Date.now(), missed, left };
+function stateCounts(groups, except) {
+  return Object.entries(groups).filter(([state, { length }]) => length && state !== except)
+    .map(([state, { length }]) => plural(length, ...STATES[state]));
+}
+
+function stateBar(groups, justLearnt = 0) {
+  const part = (className, count) => (count ? el("span", { class: className, style: `flex-grow: ${count}` }) : null);
+  return el("span", { class: "review-bar", "aria-hidden": "true" }, Object.entries(groups).flatMap(([state, { length }]) => (
+    state === "learnt" ? [part(state, length - justLearnt), part("fresh", justLearnt)] : part(state, length))));
+}
+
+// A question missed once stays to review until it is learnt. A right answer given
+// just after the question was asked is only short-term memory, so it does not count.
+function remember(question, { points, redo }, justAsked) {
+  let { missed, rights } = answerTo(question) ?? { missed: false, rights: 0 };
+  if (redo) [missed, rights] = [true, 0];
+  else if (!justAsked) rights = Math.min(rights + 1, RIGHTS_TO_LEARN);
+  answers[questionId(question)] = { right: points === 1, at: Date.now(), missed, rights };
   save("answers", answers);
 }
 
-function reviewCount(bank) {
-  const left = bank.filter(toReview).length;
-  const caughtUp = bank.filter((question) => answers[questionId(question)]?.missed && !toReview(question)).length;
-  return { left, caughtUp, total: left + caughtUp };
-}
-
-function reviewBar({ caughtUp, total }, fresh = 0) {
-  const part = (className, count) => (count ? el("span", { class: className, style: `flex-grow: ${count}` }) : null);
-  return el("span", { class: "review-bar", "aria-hidden": "true" }, part("done", caughtUp - fresh), part("fresh", fresh), part("miss", total - caughtUp));
-}
-
-// A third of an attempt goes to the questions still to review, then come the ones
-// never asked, then those asked longest ago. A recall takes the mistakes first.
+// A third of an attempt goes to the questions to review, then come the ones never
+// asked, those to confirm and last those learnt, asked longest ago first. A recall
+// takes the mistakes first.
 function pick(bank, count, recall) {
-  const last = (question) => answers[questionId(question)];
-  const oldestFirst = (list) => shuffled(list).sort((a, b) => last(a).at - last(b).at);
-  const missed = oldestFirst(bank.filter(toReview));
-  const fresh = shuffled(bank.filter((question) => !last(question)));
-  const learnt = oldestFirst(bank.filter((question) => last(question) && !toReview(question)));
+  const askedAt = (question) => answerTo(question)?.at ?? 0;
+  const { missed, unseen, once, learnt } = byState(shuffled(bank).sort((a, b) => askedAt(a) - askedAt(b)));
   const first = recall ? missed.length : Math.ceil(count / 3);
-  return shuffled([...missed.slice(0, first), ...fresh, ...missed.slice(first), ...learnt].slice(0, count));
+  return shuffled([...missed.slice(0, first), ...unseen, ...missed.slice(first), ...once, ...learnt].slice(0, count));
 }
 
 function correctIndexes(question, format) {
@@ -1173,8 +1195,10 @@ function relabel(why, format, order) {
 
 let run = null;
 
+const freshQuestion = () => ({ picked: [], checked: false, flagged: false, textOpen: false, folds: { ...FOLDS_OPEN }, expectDone: new Set() });
+
 function newRun(key, start, quiz, questions, bank) {
-  return { key, start, quiz, questions, bank, index: 0, picked: [], checked: false, flagged: false, results: [], justAsked: new Set(), openResult: null, textOpen: false, folds: { ...FOLDS_OPEN }, expectDone: new Set() };
+  return { key, start, quiz, questions, bank, index: 0, results: [], justAsked: new Set(), openResult: null, ...freshQuestion() };
 }
 
 function optionOrder(question, format) {
@@ -1182,25 +1206,27 @@ function optionOrder(question, format) {
   return question.options ? shuffled(question.options.map((_, i) => i)) : [];
 }
 
+const runItem = (question, format, context) => ({ question, format, order: optionOrder(question, format), ...context });
+
 function startQuiz(id) {
   const quiz = findExam(id) ?? findQuiz(id);
   if (!quiz) return null;
   const parts = quiz.parts ?? [quiz];
   if (quiz.written) parts.push({ format: "written", questions: quiz.written, draw: 1 });
-  const questions = parts.flatMap(({ format, questions: bank, draw }) => pick(bank, draw).map((question) => ({ question, format, order: optionOrder(question, format), missed: toReview(question) })));
-  const bank = parts.filter((part) => part.format !== "written").flatMap((part) => part.questions);
+  const questions = parts.flatMap(({ format, questions: bank, draw }) => pick(bank, draw).map((question) => runItem(question, format)));
+  const bank = parts.filter(isScored).flatMap((part) => part.questions);
   const redrawn = parts.some((part) => part.draw < part.questions.length);
   return { ...newRun(`quiz/${id}`, () => startQuiz(id), quiz, questions, bank), id, redrawn };
 }
 
 const askedInRun = () => new Set([...run.justAsked, ...run.questions.map(({ question }) => questionId(question))]);
 
-const isToRedo = (result) => result.flagged || (result.points !== null && result.points !== 1);
+// Without points, a written answer cannot be wrong.
+const isRight = (points) => points === null || points === 1;
 
 // Only the questions just missed or flagged. It has no id: a few questions do not earn the quiz's star.
 function startReview() {
-  const missed = run.results.filter(isToRedo)
-    .map(({ item }) => ({ ...item, order: optionOrder(item.question, item.format), missed: true }));
+  const missed = run.results.filter((result) => result.redo).map(({ item }) => ({ ...item, order: optionOrder(item.question, item.format) }));
   const { key, start, quiz, bank, redrawn, recall, date, allMissed } = run;
   run = { ...newRun(key, start, quiz, missed, bank), redrawn, recall, date, allMissed, justAsked: askedInRun(), review: true };
 }
@@ -1213,9 +1239,9 @@ const courseOf = (id) => id.replace(/-(quiz|court)$/, "");
 // Every question still to review, in one subject or in all of them.
 function missedQuestions(subject) {
   const seen = new Set();
-  return Object.entries(QUIZZES).filter(([, part]) => part.format !== "written" && (!subject || part.subject === subject))
-    .flatMap(([id, part]) => part.questions.filter((question) => {
-      const isNew = toReview(question) && !seen.has(questionId(question));
+  return (subject ? [subject] : QUIZ_SUBJECTS).flatMap(scoredParts)
+    .flatMap(([id, part]) => byState(part.questions).missed.filter((question) => {
+      const isNew = !seen.has(questionId(question));
       if (isNew) seen.add(questionId(question));
       return isNew;
     }).map((question) => ({ id, question })));
@@ -1227,17 +1253,17 @@ function startMissed(subject) {
   const missed = missedQuestions(subject);
   if (!missed.length) return null;
   const courses = new Set(missed.map(({ id }) => courseOf(id)));
-  const subjects = new Set(missed.map(({ id }) => QUIZZES[id].subject));
+  const subjects = [...new Set(missed.map(({ id }) => QUIZZES[id].subject))];
   // some questions exist both as a short answer and with options: one would give the other away
   const asked = new Set(missed.map(({ question }) => question.q));
-  const inSubjects = Object.entries(QUIZZES).filter(([, part]) => part.format !== "written" && subjects.has(part.subject))
+  const inSubjects = subjects.flatMap(scoredParts)
     .flatMap(([id, part]) => part.questions.filter((question) => (part.memo || question.base) && !asked.has(question.q)).map((question) => ({ id, question })));
   const inCourses = inSubjects.filter(({ id }) => courses.has(courseOf(id)));
   const basics = inCourses.length ? inCourses : inSubjects;
   const drawn = pick(basics.map(({ question }) => question), REVIEW_BASICS);
   const questions = [...missed, ...basics.filter(({ question }) => drawn.includes(question))].map(({ id, question }) => {
     const { format, title, text, subject: from } = QUIZZES[id];
-    return { question, format, text, order: optionOrder(question, format), missed: toReview(question), course: subject ? title : `${SUBJECTS[from]} · ${title}` };
+    return runItem(question, format, { text, course: subject ? title : `${SUBJECTS[from]} · ${title}` });
   });
   const quiz = { subject, title: "À revoir" };
   return { ...newRun(`quiz/${missedHref(subject)}`, () => startMissed(subject), quiz, shuffled(questions), questions.map(({ question }) => question)), allMissed: true };
@@ -1255,14 +1281,14 @@ function startRecall(date) {
   const count = Math.max(RECALL_QUESTIONS, entries.length);
   const drawn = new Set();
   const questions = entries.flatMap((entry, i) => {
-    const bank = entry.task.links.filter((link) => QUIZZES[link.quiz] && QUIZZES[link.quiz].format !== "written")
+    const bank = entry.task.links.filter((link) => QUIZZES[link.quiz] && isScored(QUIZZES[link.quiz]))
       .flatMap((link) => QUIZZES[link.quiz].questions.map((question) => ({ question, format: QUIZZES[link.quiz].format })))
       .filter(({ question }) => !drawn.has(question));
     const share = Math.floor(count / entries.length) + (i < count % entries.length ? 1 : 0);
     return pick(bank.map(({ question }) => question), share, true).map((question) => {
       const { format } = bank.find((item) => item.question === question);
       drawn.add(question);
-      return { question, format, order: optionOrder(question, format), entry, missed: toReview(question) };
+      return runItem(question, format, { entry });
     });
   });
   return { ...newRun(`rappel/${date}`, () => startRecall(date), {}, shuffled(questions), questions.map(({ question }) => question)), date, recall: entries };
@@ -1287,7 +1313,7 @@ function renderRun(main, key, start) {
   const { entry: asked, course } = run.questions[run.index] ?? {};
   const sub = asked ? `${SUBJECTS[asked.task.s]} · ${asked.task.learn}, ${recallWhen(daysBetween(asked.learnDate, today()))}` : course ?? quiz.scope;
   const progress = el("div", { class: "progress" }, segments(total, (i) => {
-    if (i < run.results.length) return run.results[i].points === null || run.results[i].points === 1 ? "done" : "miss";
+    if (i < run.results.length) return isRight(run.results[i].points) ? "done" : "miss";
     return i === run.index ? "now" : "";
   }));
 
@@ -1296,7 +1322,7 @@ function renderRun(main, key, start) {
     return;
   }
 
-  const { question, format, order, missed, text: ownText } = run.questions[run.index];
+  const { question, format, order, text: ownText } = run.questions[run.index];
   const examText = ownText ?? quiz.text;
   const english = format === "english" ? "en" : undefined;
   const letters = FORMATS[format].letters ?? "";
@@ -1338,7 +1364,7 @@ function renderRun(main, key, start) {
     );
   });
   blocks.push(card(
-    cardHead(`Question ${run.index + 1}${question.group ? ` · ${question.group}` : ""}`, { meta: missed ? "À revoir" : kinds[format] }),
+    cardHead(`Question ${run.index + 1}${question.group ? ` · ${question.group}` : ""}`, { meta: stateOf(question) === "missed" ? "À revoir" : kinds[format] }),
     el("div", { class: "q-text" },
       question.context?.map((paragraph) => el("p", { class: "context" }, paragraph)),
       el("p", { class: "q", lang: english }, question.q),
@@ -1395,6 +1421,8 @@ function renderRun(main, key, start) {
   }
 
   const points = graded ? questionScore(format, correct, run.picked) : null;
+  // Flagged by her, a right answer counts as missed: she guessed it.
+  const isToRedo = (score) => run.flagged || !isRight(score);
   if (run.checked && graded) {
     let verdict = "Pas tout à fait";
     if (format === "multi" && !run.picked.length) verdict = "Pas de réponse : 0 point";
@@ -1413,28 +1441,27 @@ function renderRun(main, key, start) {
             window.scrollTo(0, 0);
             main.querySelector('.opt[aria-pressed="true"]')?.focus({ preventScroll: true });
           } }, "J'ai mal cliqué"),
-          el("button", { type: "button", class: "btn2", "aria-pressed": String(points !== 1 || run.flagged), disabled: points !== 1, "data-focus": "quiz-flag", onclick: () => { run.flagged = !run.flagged; route(); } },
-            icon(points !== 1 || run.flagged ? "check" : "flag"), "À revoir"))),
+          el("button", { type: "button", class: "btn2", "aria-pressed": String(isToRedo(points)), disabled: points !== 1, "data-focus": "quiz-flag", onclick: () => { run.flagged = !run.flagged; route(); } },
+            icon(isToRedo(points) ? "check" : "flag"), "À revoir"))),
     ));
   }
 
   const scored = run.results.filter((result) => result.points !== null);
   const sum = scored.reduce((acc, result) => acc + result.points, 0);
-  const next = (result) => {
-    if (result !== null) remember(question, result === 1, { justAsked: run.justAsked.has(questionId(question)), flagged: run.flagged });
-    run.results.push({ item: run.questions[run.index], picked: run.picked, points: result, flagged: run.flagged, caughtUp: missed && !toReview(question) });
+  const next = (score) => {
+    const before = stateOf(question);
+    const result = { item: run.questions[run.index], picked: run.picked, points: score, redo: isToRedo(score) };
+    if (score !== null) remember(question, result, run.justAsked.has(questionId(question)));
+    result.state = stateOf(question);
+    result.justLearnt = result.state === "learnt" && before !== "learnt";
+    run.results.push(result);
     run.index++;
-    run.picked = [];
-    run.checked = false;
-    run.flagged = false;
-    run.textOpen = false;
-    run.folds = { ...FOLDS_OPEN };
-    run.expectDone = new Set();
+    Object.assign(run, freshQuestion());
     if (run.recall && run.index >= total) {
       for (const entry of run.recall) done.add(entry.key);
       save("done", [...done]);
     }
-    if (run.id && run.index >= total && run.results.some((one) => one.points !== null) && run.results.every((one) => one.points === null || one.points === 1)) run.starred = earnStar(`quiz/${run.id}`);
+    if (run.id && run.index >= total && run.results.some((one) => one.points !== null) && run.results.every((one) => isRight(one.points))) run.starred = earnStar(`quiz/${run.id}`);
     route();
     window.scrollTo(0, 0);
     main.querySelector(".won h2")?.focus({ preventScroll: true });
@@ -1443,7 +1470,7 @@ function renderRun(main, key, start) {
   const labels = { written: "Voir ce qui est attendu", short: "Voir la réponse" };
   let button;
   if (!run.checked) {
-    const needsPick = !["multi", "written", "short"].includes(format) && !run.picked.length;
+    const needsPick = graded && format !== "multi" && !run.picked.length;
     button = el("button", { type: "button", class: "btn", disabled: needsPick, "data-focus": "quiz-main", onclick: () => { run.checked = true; route(); } }, labels[format] ?? "Vérifier");
   } else if (format === "short") {
     // a short answer is self-graded
@@ -1508,17 +1535,15 @@ function resultCorrection({ item: { question, format, order }, picked }) {
 }
 
 function resultRow(result, i) {
-  const { question, format, missed } = result.item;
+  const { question, format } = result.item;
   const text = [
     el("span", { class: "t1", style: "width: 22px; flex: none; font-weight: 600; padding-top: 2px" }, String(i + 1)),
     el("span", { class: "txt" }, el("span", { class: "t2", lang: format === "english" ? "en" : undefined }, question.q)),
   ];
   if (result.points === null) return el("div", { class: "li top" }, text, el("span", { class: "result-mark" }, "auto-corrigée"));
-  if (!isToRedo(result)) {
-    let mark = "juste";
-    if (result.caughtUp) mark = "rattrapée";
-    else if (missed) mark = "juste cette fois";
-    return el("div", { class: "li top" }, text, el("span", { class: missed ? "result-mark fixed" : "result-mark" }, mark));
+  if (!result.redo) {
+    const mark = result.state === "missed" ? "encore à revoir" : STATES[result.state][0];
+    return el("div", { class: "li top" }, text, el("span", { class: result.justLearnt ? "result-mark fixed" : "result-mark" }, mark));
   }
   const open = run.openResult === i;
   return [
@@ -1528,30 +1553,25 @@ function resultRow(result, i) {
   ];
 }
 
-function reviewCard() {
-  const count = reviewCount(run.bank);
-  if (!count.total) return null;
-  const again = run.results.filter((result) => result.item.missed);
-  const right = again.filter((result) => result.points === 1).length;
-  const fixed = again.filter((result) => result.caughtUp).length;
-  let text = "Une question ratée ou marquée « à revoir » est rattrapée après deux bonnes réponses, dans « À revoir » ou dans un autre quiz.";
+function statesCard() {
+  const groups = byState(run.bank);
+  if (groups.unseen.length === run.bank.length) return null;
+  const justLearnt = run.results.filter((result) => result.justLearnt).length;
+  let text = "Une question est acquise après deux bonnes réponses. Refaire juste après ne compte pas : la réponse est encore fraîche.";
   if (run.review) text = "Juste après, la réponse est encore fraîche : ces questions restent à revoir. Il faut deux bonnes réponses plus tard, dans « À revoir » ou dans un autre quiz.";
-  else if (again.length && !right) text = "Ce que tu avais à revoir ne passe pas encore. Ouvre les questions ci-dessous pour voir pourquoi.";
-  else if (right) {
-    const caught = fixed ? `, dont ${plural(fixed, "rattrapée", "rattrapées")}` : "";
-    text = `Questions que tu avais à revoir : ${right} ${right > 1 ? "justes" : "juste"} sur ${again.length}${caught}. Il faut deux bonnes réponses, et refaire juste après ne compte pas.`;
-  }
+  else if (justLearnt) text = `${plural(justLearnt, "question acquise", "questions acquises")} grâce à ce quiz : deux bonnes réponses, à deux moments différents.`;
+  const rest = stateCounts(groups, "learnt");
   return card(
-    cardHead("Tes questions rattrapées", { meta: `${count.caughtUp} sur ${count.total}` }),
-    el("div", { class: "review" }, reviewBar(count, fixed), el("p", {}, text),
-      el("p", { class: "left" }, count.left ? `Encore ${plural(count.left, "question", "questions")} à revoir.` : "Plus rien à revoir ici.")),
+    cardHead("Tes questions acquises", { meta: `${groups.learnt.length} sur ${run.bank.length}` }),
+    el("div", { class: "review" }, stateBar(groups, justLearnt), el("p", {}, text),
+      el("p", { class: "left" }, rest.length ? `Il reste : ${rest.join(", ")}.` : "Tout est acquis ici.")),
   );
 }
 
 function quizResult() {
   const scored = run.results.filter((result) => result.points !== null);
   const sum = scored.reduce((acc, result) => acc + result.points, 0);
-  const misses = scored.filter(isToRedo).length;
+  const misses = scored.filter((result) => result.redo).length;
   const redrawn = run.redrawn;
   let note = "Compare ta copie avec ce qui est attendu, puis garde-la pour la relire.";
   if (scored.length) note = misses ? "Touche une question « à revoir » pour lire la correction." : "Tout juste.";
@@ -1578,7 +1598,7 @@ function quizResult() {
         el("div", { class: "sub" }, scored.length ? `${unit}, soit ${formatPoints(Math.round((sum / scored.length) * 200) / 10)} / 20. ${note}` : note),
       ),
     ),
-    reviewCard(),
+    statesCard(),
     card(
       cardHead("Question par question", { meta: misses ? `${misses} à revoir` : "" }),
       run.results.map(resultRow),
@@ -1660,7 +1680,7 @@ let revealing = null;
 // A written exercise has no score and a mock exam is not a quiz: neither gives a star.
 function starList(subject) {
   return {
-    quizzes: quizParts(subject).filter(([id, part]) => part.format !== "written" && !EXAMS[id]).map(([id, part]) => ({ id: `quiz/${id}`, name: part.title })),
+    quizzes: scoredParts(subject).filter(([id]) => !EXAMS[id]).map(([id, part]) => ({ id: `quiz/${id}`, name: part.title })),
     docs: Object.entries(DOCS).filter(([, doc]) => doc.subject === subject).map(([id, doc]) => ({ id: `doc/${id}`, name: doc.title.split(" · ").slice(1).join(" · ") })),
   };
 }
@@ -1836,7 +1856,7 @@ function isBackup(backup) {
     && areTexts(backup.done)
     && areTexts(backup.todo)
     && isRecord(backup.answers)
-    && Object.values(backup.answers).every((one) => typeof one?.right === "boolean" && Number.isFinite(one.at) && (one.left === undefined || Number.isInteger(one.left)))
+    && Object.values(backup.answers).every((one) => typeof one?.right === "boolean" && Number.isFinite(one.at) && [one.left, one.rights].every((count) => count === undefined || Number.isInteger(count)))
     && Array.isArray(backup.stars)
     && backup.stars.every(isStar);
 }

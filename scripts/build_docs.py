@@ -68,7 +68,7 @@ MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"
 GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-cm3", "cli-textes", "soc-ch2", "neu-cm2", "ppo-cm1", "ppo-cm2", "neu-vid1", "neu-vid2", "soc-cm3", "ppo-cm3", "ppo-td11", "sta-cm1", "sta-td1", "sta-cm2", "sta-td2", "sta-cm3", "sta-cm4", "sta-cm5", "mep-cm1", "mep-cm2", "mep-cm3", "mep-cm4", "mep-partie2", "neu-cm1", "soc-ch1"}
 # header and footer bands, left out so the running titles are not tappable
 MARGIN = 0.035
-ELISION = re.compile(r"^(l|d|qu|j|n|s|c|m|t)'")
+ELISION = re.compile(r"^((l|d|qu|j|n|s|c|m|t)')+")
 
 TARGET_WIDTH = 1600
 JPEG_QUALITY = 72
@@ -121,7 +121,7 @@ def glossary_spots(page, entries: list[dict]) -> list[list[float]]:
     """Rectangles (as fractions of the page) of every glossary word on the page, with its entry index."""
     width, height = page.rect.width, page.rect.height
     words = []
-    # the faux bold draws each word twice, up to 3 points apart: keep one
+    # the faux bold draws each word twice, slightly apart, sometimes without its l': keep one
     for w in page.get_text("words"):
         if w[1] <= height * MARGIN or w[3] >= height * (1 - MARGIN):
             continue
@@ -129,7 +129,8 @@ def glossary_spots(page, entries: list[dict]) -> list[list[float]]:
         if not normalize(w[4]):
             continue
         cx, cy = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
-        if any(k[4] == w[4] and abs((k[0] + k[2]) / 2 - cx) < 4 and abs((k[1] + k[3]) / 2 - cy) < 4 for k in words):
+        reach = (w[3] - w[1]) / 3
+        if any(normalize(k[4]) == normalize(w[4]) and abs((k[0] + k[2]) / 2 - cx) < reach and abs((k[1] + k[3]) / 2 - cy) < reach for k in words):
             continue
         words.append(w)
     norms = [normalize(w[4]) for w in words]

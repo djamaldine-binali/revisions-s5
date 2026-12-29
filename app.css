@@ -435,6 +435,11 @@ ul.why li + li { margin-top: 6px; }
 @media (max-width: 767px) { body:not(.focus) .toast { bottom: calc(92px + env(safe-area-inset-bottom)); } }
 .cols.quiz-cols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .quiz-h { font-size: 20px; }
+.fold-h { font-size: 16px; font-weight: 600; }
+.fold-h .end { font-weight: 500; }
+.fold-h .li:focus-visible { outline-offset: -3px; border-radius: 14px; }
+.fold-h [aria-expanded="true"] .chev { transform: rotate(90deg); }
+.fold { border-top: 1px solid var(--line); }
 .quiz-wrap { gap: 12px; padding-top: 16px; }
 .end-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
 .li .dots { display: flex; flex: none; }

@@ -338,7 +338,7 @@ function linkInfo(link) {
   if (link.doc) return `${DOC_PAGES[link.doc]?.count ?? "?"} pages`;
   if (EXAMS[link.quiz]) return `Épreuve de ${EXAMS[link.quiz].duration}`;
   if (QUIZZES[link.quiz]) return quizSize(QUIZZES[link.quiz]);
-  if (link.quiz?.startsWith("a-revoir")) return "Tes questions ratées";
+  if (link.quiz?.startsWith("a-revoir")) return "Tes questions à revoir";
   if (link.quiz) return "quiz complet";
   if (link.page) return "Dans l'app";
   return "AMeTICE";
@@ -1107,11 +1107,12 @@ const toReview = (question) => rightsLeft(question) > 0;
 // A question missed once keeps the mark when she gets it right: that is what her
 // progress is measured on. A right answer given just after the question was asked
 // is only short-term memory, so it does not bring her closer to catching it up.
-function remember(question, right, justAsked) {
+// Flagged by her, a right answer counts as missed: she guessed it.
+function remember(question, right, { justAsked, flagged }) {
   const id = questionId(question);
-  const missed = !right || toReview(question) || answers[id]?.missed === true;
+  const missed = !right || flagged || toReview(question) || answers[id]?.missed === true;
   let left = rightsLeft(question);
-  if (!right) left = RIGHTS_TO_CATCH_UP;
+  if (!right || flagged) left = RIGHTS_TO_CATCH_UP;
   else if (left && !justAsked) left--;
   answers[id] = { right, at: Date.now(), missed, left };
   save("answers", answers);
@@ -1173,7 +1174,7 @@ function relabel(why, format, order) {
 let run = null;
 
 function newRun(key, start, quiz, questions, bank) {
-  return { key, start, quiz, questions, bank, index: 0, picked: [], checked: false, results: [], justAsked: new Set(), openResult: null, textOpen: false, folds: { ...FOLDS_OPEN }, expectDone: new Set() };
+  return { key, start, quiz, questions, bank, index: 0, picked: [], checked: false, flagged: false, results: [], justAsked: new Set(), openResult: null, textOpen: false, folds: { ...FOLDS_OPEN }, expectDone: new Set() };
 }
 
 function optionOrder(question, format) {
@@ -1194,9 +1195,11 @@ function startQuiz(id) {
 
 const askedInRun = () => new Set([...run.justAsked, ...run.questions.map(({ question }) => questionId(question))]);
 
-// Only the questions just missed. It has no id: a few questions do not earn the quiz's star.
+const isToRedo = (result) => result.flagged || (result.points !== null && result.points !== 1);
+
+// Only the questions just missed or flagged. It has no id: a few questions do not earn the quiz's star.
 function startReview() {
-  const missed = run.results.filter((result) => result.points !== null && result.points !== 1)
+  const missed = run.results.filter(isToRedo)
     .map(({ item }) => ({ ...item, order: optionOrder(item.question, item.format), missed: true }));
   const { key, start, quiz, bank, redrawn, recall, date, allMissed } = run;
   run = { ...newRun(key, start, quiz, missed, bank), redrawn, recall, date, allMissed, justAsked: askedInRun(), review: true };
@@ -1271,7 +1274,7 @@ function renderRun(main, key, start) {
     const recall = key.startsWith("rappel/");
     let gone = "Ce quiz n'existe pas ou plus.";
     if (recall) gone = "Ce rappel est déjà fait.";
-    else if (key.startsWith("quiz/a-revoir")) gone = "Plus rien à revoir : tu as rattrapé toutes tes erreurs.";
+    else if (key.startsWith("quiz/a-revoir")) gone = "Plus rien à revoir : tu as tout rattrapé.";
     main.replaceChildren(topbar(recall ? "#aujourdhui" : "#quiz", recall ? "Rappel" : "Quiz"), el("div", { class: "wrap" }, el("p", {}, gone)));
     return;
   }
@@ -1401,17 +1404,22 @@ function renderRun(main, key, start) {
       el("div", { class: "card-h" }, el("h2", {}, "Correction"), el("span", { class: "meta", style: "color: var(--ink); font-weight: 700" }, verdict)),
       el("p", { class: "why" }, relabel(question.why, format, order)),
       question.src ? kvRow("Source", question.src, true) : null,
+      el("div", { class: "actions flag" },
+        el("p", {}, points === 1 ? "Répondu au hasard, par déduction, ou pas bien compris ?" : "Tu la retrouveras dans « À revoir »."),
+        el("button", { type: "button", class: "btn2", "aria-pressed": String(points !== 1 || run.flagged), disabled: points !== 1, "data-focus": "quiz-flag", onclick: () => { run.flagged = !run.flagged; route(); } },
+          icon(points !== 1 || run.flagged ? "check" : "flag"), "À revoir")),
     ));
   }
 
   const scored = run.results.filter((result) => result.points !== null);
   const sum = scored.reduce((acc, result) => acc + result.points, 0);
   const next = (result) => {
-    if (result !== null) remember(question, result === 1, run.justAsked.has(questionId(question)));
-    run.results.push({ item: run.questions[run.index], picked: run.picked, points: result, caughtUp: missed && !toReview(question) });
+    if (result !== null) remember(question, result === 1, { justAsked: run.justAsked.has(questionId(question)), flagged: run.flagged });
+    run.results.push({ item: run.questions[run.index], picked: run.picked, points: result, flagged: run.flagged, caughtUp: missed && !toReview(question) });
     run.index++;
     run.picked = [];
     run.checked = false;
+    run.flagged = false;
     run.textOpen = false;
     run.folds = { ...FOLDS_OPEN };
     run.expectDone = new Set();
@@ -1494,13 +1502,12 @@ function resultCorrection({ item: { question, format, order }, picked }) {
 
 function resultRow(result, i) {
   const { question, format, missed } = result.item;
-  const right = result.points === 1;
   const text = [
     el("span", { class: "t1", style: "width: 22px; flex: none; font-weight: 600; padding-top: 2px" }, String(i + 1)),
     el("span", { class: "txt" }, el("span", { class: "t2", lang: format === "english" ? "en" : undefined }, question.q)),
   ];
   if (result.points === null) return el("div", { class: "li top" }, text, el("span", { class: "result-mark" }, "auto-corrigée"));
-  if (right) {
+  if (!isToRedo(result)) {
     let mark = "juste";
     if (result.caughtUp) mark = "rattrapée";
     else if (missed) mark = "juste cette fois";
@@ -1520,7 +1527,7 @@ function reviewCard() {
   const again = run.results.filter((result) => result.item.missed);
   const right = again.filter((result) => result.points === 1).length;
   const fixed = again.filter((result) => result.caughtUp).length;
-  let text = "Une question ratée est rattrapée après deux bonnes réponses, dans « À revoir » ou dans un autre quiz.";
+  let text = "Une question ratée ou marquée « à revoir » est rattrapée après deux bonnes réponses, dans « À revoir » ou dans un autre quiz.";
   if (run.review) text = "Juste après, la réponse est encore fraîche : ces questions restent à revoir. Il faut deux bonnes réponses plus tard, dans « À revoir » ou dans un autre quiz.";
   else if (again.length && !right) text = "Ce que tu avais à revoir ne passe pas encore. Ouvre les questions ci-dessous pour voir pourquoi.";
   else if (right) {
@@ -1528,7 +1535,7 @@ function reviewCard() {
     text = `Questions que tu avais à revoir : ${right} ${right > 1 ? "justes" : "juste"} sur ${again.length}${caught}. Il faut deux bonnes réponses, et refaire juste après ne compte pas.`;
   }
   return card(
-    cardHead("Tes erreurs rattrapées", { meta: `${count.caughtUp} sur ${count.total}` }),
+    cardHead("Tes questions rattrapées", { meta: `${count.caughtUp} sur ${count.total}` }),
     el("div", { class: "review" }, reviewBar(count, fixed), el("p", {}, text),
       el("p", { class: "left" }, count.left ? `Encore ${plural(count.left, "question", "questions")} à revoir.` : "Plus rien à revoir ici.")),
   );
@@ -1537,7 +1544,7 @@ function reviewCard() {
 function quizResult() {
   const scored = run.results.filter((result) => result.points !== null);
   const sum = scored.reduce((acc, result) => acc + result.points, 0);
-  const misses = scored.filter((result) => result.points !== 1).length;
+  const misses = scored.filter(isToRedo).length;
   const redrawn = run.redrawn;
   let note = "Compare ta copie avec ce qui est attendu, puis garde-la pour la relire.";
   if (scored.length) note = misses ? "Touche une question « à revoir » pour lire la correction." : "Tout juste.";

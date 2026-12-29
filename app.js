@@ -1406,8 +1406,15 @@ function renderRun(main, key, start) {
       question.src ? kvRow("Source", question.src, true) : null,
       el("div", { class: "actions flag" },
         el("p", {}, points === 1 ? "Répondu au hasard, par déduction, ou pas bien compris ?" : "Tu la retrouveras dans « À revoir »."),
-        el("button", { type: "button", class: "btn2", "aria-pressed": String(points !== 1 || run.flagged), disabled: points !== 1, "data-focus": "quiz-flag", onclick: () => { run.flagged = !run.flagged; route(); } },
-          icon(points !== 1 || run.flagged ? "check" : "flag"), "À revoir")),
+        el("div", { class: "flag-buttons" },
+          points === 1 ? null : el("button", { type: "button", class: "btn2", "data-focus": "quiz-misclick", onclick: () => {
+            run.checked = false;
+            route();
+            window.scrollTo(0, 0);
+            main.querySelector('.opt[aria-pressed="true"]')?.focus({ preventScroll: true });
+          } }, "J'ai mal cliqué"),
+          el("button", { type: "button", class: "btn2", "aria-pressed": String(points !== 1 || run.flagged), disabled: points !== 1, "data-focus": "quiz-flag", onclick: () => { run.flagged = !run.flagged; route(); } },
+            icon(points !== 1 || run.flagged ? "check" : "flag"), "À revoir"))),
     ));
   }
 

@@ -664,7 +664,7 @@ function renderPlanning(main, param) {
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead(`Du ${dayMonth(PLAN[0].date)} au ${dayMonth(PLAN[PLAN.length - 1].date)}`, "Planning", seg),
     el("div", { class: "cols" }, calendar, dayDetail(planningDay)),
-    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 ou 3 séances d'1h30, sauf le 28/12 (toutes les stats). Avec la cloche, un rappel d'environ 10 questions sur ce qui a été vu la veille, 3 jours avant et une semaine avant. `, DATES_NOTE),
+    el("p", { class: "src" }, `Les jours de stage (${STAGE.hours}) : 2 séances d'1 h le soir. Les autres jours : 2 à 5 séances d'1h30. Avec la cloche, un rappel d'environ 10 questions sur ce qui a été vu la veille, 3 jours avant et une semaine avant. `, DATES_NOTE),
   ));
 }
 

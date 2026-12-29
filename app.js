@@ -1081,10 +1081,12 @@ function shuffled(items) {
 }
 
 // The last answer to every question. A question is known by its text and options,
-// so its history follows it into the mock exams and the recalls.
+// so its history follows it into the mock exams and the recalls. Once reworded, it
+// keeps its first id.
 const answers = load("answers", {});
 
 function questionId(question) {
+  if (question.id) return question.id;
   const text = [question.q, ...(question.options ?? [])].join("|");
   let hash = 0;
   for (const char of text) hash = (Math.imul(hash, 31) + char.codePointAt(0)) | 0;

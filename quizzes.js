@@ -12,7 +12,8 @@
 // only helps to remember the course, for the exams that are not a quiz. `base`
 // marks a basic question: a few of them come with the missed ones in « À revoir ».
 // `id` keeps the answers already given when the wording changes: it is the id the
-// question had before (see `questionId` in app.js).
+// question had before (see `questionId` in app.js). `lab` marks the questions that
+// close a lesson of labo.js: they only ask what that lesson has taught.
 
 export const FORMATS = {
   multi: {
@@ -1811,6 +1812,7 @@ export const QUIZZES = {
       {
         base: true,
         id: "lx3gsn",
+        lab: "sta-droite",
         q: "Dans l'équation d'une droite de régression, ŷ = β̂0 + β̂1 × X, que représente β̂0 ?",
         options: ["la pente, ce que y gagne quand X augmente de 1", "le coefficient de corrélation entre X et y", "la valeur prédite de y quand X = 0, l'intercept", "l'erreur du modèle, l'écart entre y et ŷ"],
         answer: 2,
@@ -1819,6 +1821,7 @@ export const QUIZZES = {
       },
       {
         id: "2sl6dh",
+        lab: "sta-droite",
         q: "Un modèle prédit la taille d'un enfant en cm : taille = 86,11 + 5,48 × âge. Comment trouve-t-on la taille prédite à 6 ans ?",
         options: ["on multiplie 86,11 par 6, puis on ajoute 5,48", "on remplace « âge » par 6 dans l'équation", "on ajoute 6 à 86,11, sans se servir de la pente", "on prend la taille moyenne des enfants de 6 ans"],
         answer: 1,
@@ -1835,6 +1838,7 @@ export const QUIZZES = {
       },
       {
         id: "c8oatj",
+        lab: "sta-droite",
         q: "Parmi toutes les droites possibles, laquelle la méthode des moindres carrés retient-elle ?",
         options: ["celle qui passe exactement par le plus de points", "celle qui a la plus grande somme des carrés des erreurs", "celle dont la pente est égale au r de Pearson", "celle qui a la plus petite somme des carrés des erreurs"],
         answer: 3,
@@ -1860,6 +1864,7 @@ export const QUIZZES = {
       {
         base: true,
         id: "8dwjwb",
+        lab: "sta-droite",
         q: "Léa mesure 134 cm. Dans le modèle statistique du cours, cette valeur observée est la somme de quoi ?",
         options: ["la valeur prédite par le modèle + l'erreur", "la moyenne des tailles + l'écart-type", "la valeur de la VI + celle de la VD", "l'intercept + la pente de la droite"],
         answer: 0,
@@ -1868,6 +1873,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "sta-droite",
         q: "L'intercept d'une droite de régression, c'est…",
         options: ["la valeur de y quand x vaut 0", "l'inclinaison de la droite", "la valeur de x quand y vaut 0", "la somme des résidus"],
         answer: 0,
@@ -1876,6 +1882,7 @@ export const QUIZZES = {
       },
       {
         id: "ui07id",
+        lab: "sta-droite",
         q: "Un modèle prédit la variable B à partir de la variable A : B = 0,3 + 0,4 × A. Que prédit-il pour B quand A augmente de 1 ?",
         options: ["B augmente de 0,4", "B augmente de 0,3", "B diminue de 0,4", "B ne change pas"],
         answer: 0,
@@ -1884,6 +1891,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "sta-droite",
         q: "Un résidu (ε), c'est…",
         options: ["l'écart entre valeur observée et prédite, y − ŷ", "l'écart entre la valeur prédite et la moyenne, ŷ − ȳ", "une valeur extrême qu'il faut retirer de l'analyse", "la pente de la droite des moindres carrés"],
         answer: 0,
@@ -1892,6 +1900,7 @@ export const QUIZZES = {
       },
       {
         id: "ygd9h7",
+        lab: "sta-droite",
         q: "Pourquoi met-on les erreurs au carré dans la somme des carrés des erreurs (SCE) ?",
         options: ["pour que les erreurs de signe opposé ne s'annulent pas", "pour que les petites erreurs pèsent plus que les grandes", "pour obtenir directement le r de Bravais-Pearson", "pour que la droite passe par le point moyen"],
         answer: 0,
@@ -1961,6 +1970,38 @@ export const QUIZZES = {
       },
       { id: "b59p1i", q: "Au TD1, la moyenne d'empathie cognitive est de 1,85 chez les adolescents et de 2,15 chez les jeunes adultes. Si les adolescents sont le groupe de référence, que vaut l'intercept de la régression ?", options: ["1,85, la moyenne des adolescents", "2,15, la moyenne des jeunes adultes", "0,30, l'écart entre les deux groupes", "2,00, la moyenne des deux groupes"], answer: 0, why: "Le b, lui, vaut l'écart entre les deux moyennes : 0,30.", src: "TD1" },
       { id: "1wskmwo", q: "Au TD1, laquelle des deux empathies l'âge en années prédit-il le mieux ?", options: ["l'empathie cognitive", "les deux, exactement autant", "aucune, rien n'est significatif", "l'empathie affective"], answer: 3, why: "R² = .11 pour l'empathie affective, .03 pour la cognitive. L'âge en continu est plus fin que deux groupes : il rend mieux compte des différences individuelles.", src: "TD1" },
+      {
+        lab: "sta-droite",
+        q: "Une étude prédit le score de mémoire à partir du nombre d'heures de sommeil. Quelle est la VD ?",
+        options: ["le score de mémoire", "le nombre d'heures de sommeil", "le nombre de participants", "la pente de la droite"],
+        answer: 0,
+        why: "La VD est ce qu'on veut expliquer ou prédire : c'est y. Les heures de sommeil servent à la prédire : c'est la VI, ou x.",
+        src: "CM1 · fiche CM1",
+      },
+      {
+        lab: "sta-droite",
+        q: "Un enfant mesure 148 cm. Pour son âge, le modèle prédit 152 cm. Que vaut son résidu ?",
+        options: ["−4 cm", "+4 cm", "148 cm", "300 cm"],
+        answer: 0,
+        why: "Résidu = valeur observée − valeur prédite = 148 − 152 = −4. Il est négatif, car le point est sous la droite.",
+        src: "CM1 · fiche CM1",
+      },
+      {
+        lab: "sta-droite",
+        q: "Dans les formules du cours, que désigne ŷ (y chapeau) ?",
+        options: ["la valeur de la VD prédite par le modèle", "la valeur de la VD observée chez une personne", "l'erreur du modèle pour une personne", "la moyenne de la VD dans l'échantillon"],
+        answer: 0,
+        why: "Le chapeau veut dire « prédit » ou « estimé ». La valeur observée s'écrit y, et l'écart entre les deux est l'erreur, ε.",
+        src: "CM1 · fiche CM1",
+      },
+      {
+        lab: "sta-droite",
+        q: "Dans y = β0 + β1 × x + ε, à quoi sert le terme ε ?",
+        options: ["il représente ce que le modèle n'explique pas", "il représente ce que y gagne quand x augmente de 1", "il représente la valeur de y quand x vaut 0", "il représente la valeur de y prédite par le modèle"],
+        answer: 0,
+        why: "β0 + β1 × x donne la valeur prédite. ε est l'erreur : l'écart qui reste entre cette prédiction et la valeur observée y.",
+        src: "CM1 · fiche CM1",
+      },
     ],
   },
 

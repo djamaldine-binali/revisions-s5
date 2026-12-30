@@ -33,6 +33,7 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
 .lab-graph .square rect { fill-opacity: .16; stroke: var(--tone); stroke-width: 1.5; }
 .lab-graph .box.soft rect { fill-opacity: .16; }
 .lab-graph .box.empty rect { fill: transparent; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.lab-graph .box.ghost rect { fill: transparent; }
 .lab-graph .box.live:focus-visible rect, .lab-graph .card.live:focus-visible rect { stroke: var(--acc); stroke-width: 3; stroke-dasharray: none; }
 .lab-graph .area path { fill: var(--tone); fill-opacity: .8; stroke: none; }
 .lab-graph .area.soft path { fill-opacity: .14; }
@@ -63,7 +64,7 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
 @keyframes lab-call { 50% { transform: scale(1.4); fill-opacity: .04; } }
 
 .lab-sheet { display: none; position: absolute; inset: 0; overflow: auto; padding: 20px; }
-.tabled .lab-sheet { display: grid; align-items: center; }
+.tabled .lab-sheet { display: grid; align-items: center; position: relative; height: 100%; }
 .lab-table { width: 100%; max-width: 720px; margin: auto; }
 .lab-table > p { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 600; font-size: 16px; }
 .lab-jasp { padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--card); font-size: 12px; font-weight: 700; }
@@ -76,6 +77,7 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
 .lab-table tr.dim td { opacity: .35; }
 .lab-table button { min-width: 44px; min-height: 44px; margin: 0 -6px; padding: 4px 10px; border-radius: 10px; font: inherit; color: inherit; text-align: inherit; background: var(--acc-soft); }
 .lab-table td:first-child button { margin-left: 0; }
+.lab-table:not(.words) button { white-space: nowrap; }
 .lab-table .on button { background: var(--acc); color: var(--on); }
 .lab-table .miss.on button { background: var(--miss); color: var(--card); }
 
@@ -86,11 +88,15 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
 .lab-live, .lab-formula { font-family: var(--serif); font-variant-numeric: lining-nums; }
 .lab-live { margin-top: 20px; font-size: 24px; font-weight: 600; line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
 .lab-formula { margin-top: 20px; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.3; white-space: nowrap; }
+.lab-formula.long { margin-bottom: 8px; font-size: 20px; white-space: normal; }
 .lab-text sub { font-size: .6em; line-height: 0; font-style: normal; }
 .lab-words { margin-top: 2px; font-size: 15px; }
 .lab-beat > p:not([class]) { margin-top: 14px; }
 .lab-beat > .lab-formula + p:not([class]) { margin-top: 4px; }
 .lab-text strong { white-space: nowrap; }
+.lab-points { margin-top: 10px; padding-left: 20px; list-style: disc; }
+.lab-points li { margin-top: 4px; }
+.lab-now > p:not([class]) { margin-top: 16px; }
 .lab-aside { margin-top: 20px; font-size: 15px; color: var(--grey); }
 .lab-term { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .lab-term h3 { align-self: baseline; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.25; }
@@ -104,6 +110,7 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
 .lab-meter { margin-top: 20px; font-size: 15px; color: var(--grey); }
 .lab-meter div { height: 6px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--line); }
 .lab-meter i { display: block; height: 100%; border-radius: 3px; background: var(--miss); transform-origin: 0 50%; }
+.lab-meter.model i { background: var(--acc); }
 .lab-list { margin: 20px 0 0; }
 .lab-list div { padding: 11px 0; border-top: 1px solid var(--line); }
 .lab .lab-list dt { color: var(--ink); display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: baseline; font-weight: 600; }
@@ -127,6 +134,9 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
   .lab-table table { font-size: 14px; }
   .lab-table th { font-size: 13px; }
   .lab-table td { height: 44px; padding: 3px 4px; }
+  .lab-table button { padding-inline: 8px; }
+  .lab:has(.tabled) { grid-template-rows: fit-content(62%) minmax(0, 1fr); }
+  .tabled .lab-sheet { min-height: 230px; }
   .lab-again { padding: 0 4px; }
 }
 @media (min-width: 600px) and (orientation: portrait) {

@@ -1,5 +1,26 @@
+import blocs from "./blocs.js";
+import complots from "./complots.js";
+import conditions from "./conditions.js";
 import droite from "./droite.js";
+import gain from "./gain.js";
+import groupes from "./groupes.js";
+import lecture from "./lecture.js";
+import lien from "./lien.js";
+import moderation from "./moderation.js";
+import parents from "./parents.js";
+import plusieurs from "./plusieurs.js";
 
+// In the order of the courses.
 export const LABS = {
   "sta-droite": droite,
+  "sta-lien": lien,
+  "sta-groupes": groupes,
+  "sta-gain": gain,
+  "sta-conditions": conditions,
+  "sta-plusieurs": plusieurs,
+  "sta-lecture": lecture,
+  "sta-blocs": blocs,
+  "sta-parents": parents,
+  "sta-moderation": moderation,
+  "sta-complots": complots,
 };

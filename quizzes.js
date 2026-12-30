@@ -1895,7 +1895,7 @@ export const QUIZZES = {
         q: "Un résidu (ε), c'est…",
         options: ["l'écart entre valeur observée et prédite, y − ŷ", "l'écart entre la valeur prédite et la moyenne, ŷ − ȳ", "une valeur extrême qu'il faut retirer de l'analyse", "la pente de la droite des moindres carrés"],
         answer: 0,
-        why: "Les résidus sont les erreurs d'estimation : la part de la variance que le modèle n'explique pas.",
+        why: "C'est l'erreur pour une personne : sa vraie valeur moins la valeur prédite. Elle est positive au-dessus de la droite, négative en dessous.",
         src: "CM1 · fiche CM1",
       },
       {

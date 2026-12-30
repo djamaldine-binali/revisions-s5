@@ -1068,19 +1068,24 @@ function renderLab(main, id) {
   const restart = () => {
     lesson.restart();
     route();
+    document.querySelector(".lab-text").focus({ preventScroll: true });
+  };
+  const stepClass = (step) => (i) => {
+    if (i < step) return "done";
+    return i === step ? "now" : "";
   };
   const update = ({ step, count, first, last, waiting }) => {
     const focused = document.activeElement?.dataset.focus;
     bar.replaceChildren(
       el("button", { type: "button", class: "btn2 square", "aria-label": "Étape précédente", "data-focus": "lab-back", disabled: first, onclick: () => lesson.back() }, icon("back")),
-      el("div", { class: "mid" }, el("span", { class: "visually-hidden" }, `Étape ${step + 1} sur ${count}`), last ? el("button", { type: "button", class: "lab-again", onclick: restart }, "Recommencer") : segments(count, (i) => (i < step ? "done" : i === step ? "now" : ""))),
+      el("div", { class: "mid" }, el("span", { class: "visually-hidden" }, `Étape ${step + 1} sur ${count}`), last ? el("button", { type: "button", class: "lab-again", onclick: restart }, "Recommencer") : segments(count, stepClass(step))),
       last ? el("a", { class: "btn", href: `#quiz/${id}` }, "Faire le mini-examen")
         : el("button", { type: "button", class: waiting ? "btn2" : "btn", "data-focus": "lab-next", onclick: () => lesson.next() }, waiting ? "Montre-moi" : "Continuer"),
     );
     if (focused) bar.querySelector(`[data-focus="${focused}"]`)?.focus({ preventScroll: true });
   };
   main.replaceChildren(topbar("#aujourdhui", `Labo : ${lab.title.toLowerCase()}`, `${SUBJECTS[QUIZZES[lab.quiz].subject]} · ${lab.course}`), host, el("div", { class: "bar" }, bar));
-  const lesson = mountLab(host, id, (status) => update(status));
+  const lesson = mountLab(host, id, update);
 }
 
 // ---------- Quiz runner, one question per screen
@@ -1100,7 +1105,7 @@ function findQuiz(id) {
   if (Object.hasOwn(LABS, id)) {
     const { title, course, scope, quiz } = LABS[id];
     const questions = QUIZZES[quiz].questions.filter((question) => question.lab === id);
-    return { ...QUIZZES[quiz], title, scope: `${course}, ${scope}`, questions, draw: questions.length };
+    return { ...QUIZZES[quiz], title, scope: `${course}, ${scope}`, questions, draw: Math.min(questions.length, 12) };
   }
   if (!QUIZ_SUBJECTS.includes(id)) return null;
   const parts = scoredParts(id).map(([, part]) => part);

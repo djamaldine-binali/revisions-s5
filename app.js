@@ -121,6 +121,10 @@ function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+function lowerFirst(text) {
+  return text.charAt(0).toLowerCase() + text.slice(1);
+}
+
 function longDate(key) {
   return capitalize(fromKey(key).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }));
 }
@@ -333,7 +337,7 @@ function openLabel(link) {
   if (link.quiz) return EXAMS[link.quiz] ? "Faire l'examen blanc" : `Faire ${quizName(link.quiz)}`;
   const article = ARTICLES[link.label.split(" ")[0]];
   if (!article) return `Ouvrir ${link.label}`;
-  const label = link.label.charAt(0).toLowerCase() + link.label.slice(1);
+  const label = lowerFirst(link.label);
   return `Ouvrir ${article}${article.endsWith("'") ? "" : " "}${label}`;
 }
 
@@ -805,7 +809,7 @@ function renderQuizList(main) {
     return foldCard(subject, blot(subject, 28), SUBJECTS[subject], total ? `${total} questions` : plural(parts.length, "exercice", "exercices"),
       el("div", { class: "kv", style: "border-bottom: 1px solid var(--line)" }, el("span", { class: "k" }, "Examen"), el("span", { class: "v" }, capitalize(EXAM_FORMATS[subject]))),
       Object.entries(LABS).filter(([, lab]) => QUIZZES[lab.quiz].subject === subject).map(([id, lab]) => el("a", { class: "li", href: `#labo/${id}` },
-        el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, `Labo : ${lab.title.toLowerCase()}`), el("span", { class: "t1" }, `${lab.course}, ${lab.scope}`)),
+        el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, `Labo : ${lowerFirst(lab.title)}`), el("span", { class: "t1" }, `${lab.course}, ${lab.scope}`)),
         el("span", { class: "end" }, `${lab.steps.length} étapes`),
         icon("chevron", "chev"),
       )),
@@ -1084,7 +1088,7 @@ function renderLab(main, id) {
     );
     if (focused) bar.querySelector(`[data-focus="${focused}"]`)?.focus({ preventScroll: true });
   };
-  main.replaceChildren(topbar("#aujourdhui", `Labo : ${lab.title.toLowerCase()}`, `${SUBJECTS[QUIZZES[lab.quiz].subject]} · ${lab.course}`), host, el("div", { class: "bar" }, bar));
+  main.replaceChildren(topbar("#aujourdhui", `Labo : ${lowerFirst(lab.title)}`, `${SUBJECTS[QUIZZES[lab.quiz].subject]} · ${lab.course}`), host, el("div", { class: "bar" }, bar));
   const lesson = mountLab(host, id, update);
 }
 

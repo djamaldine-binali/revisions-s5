@@ -107,6 +107,9 @@ def variants(token: str) -> set[str]:
     forms = {token, token + "s", token + "x", token + "e", token + "es"}
     if token.endswith(("s", "x")):
         forms.add(token[:-1])
+    # écart-type, écarts-types
+    if "-" in token:
+        forms.add(token.replace("-", "s-") + "s")
     # adjectives from a glossary word: phénoménologie, phénoménologique; normatif, normative; multidimensionnel, multidimensionnelle
     if token.endswith("ie"):
         forms.update({token[:-2] + "ique", token[:-2] + "iques"})

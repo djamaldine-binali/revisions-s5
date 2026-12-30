@@ -19,14 +19,15 @@ export const SUBJECTS = {
   ang: "Anglais",
 };
 
+// Sheets that now live inside another one: the stars they gave are kept.
+export const MERGED_DOCS = { "sta-td1": "sta-cm1", "sta-td2": "sta-cm2" };
+
 export const DOCS = {
-  "sta-cm1": { subject: "sta", title: "Stats · CM1 · Le modèle linéaire et la régression simple" },
-  "sta-td1": { subject: "sta", title: "Stats · TD1 · Comparer des groupes" },
-  "sta-cm2": { subject: "sta", title: "Stats · CM2 · Tester une régression linéaire simple" },
-  "sta-td2": { subject: "sta", title: "Stats · TD2 · Le dégoût et la condamnation morale" },
-  "sta-cm3": { subject: "sta", title: "Stats · CM3 · La régression multiple" },
-  "sta-cm4": { subject: "sta", title: "Stats · CM4 · La régression par blocs" },
-  "sta-cm5": { subject: "sta", title: "Stats · CM5 · La modération" },
+  "sta-cm1": { subject: "sta", title: "Stats · CM1 et TD1 · Le modèle linéaire et la régression simple" },
+  "sta-cm2": { subject: "sta", title: "Stats · CM2 et TD2 · Tester une régression linéaire simple" },
+  "sta-cm3": { subject: "sta", title: "Stats · CM3 et TD3 · La régression multiple" },
+  "sta-cm4": { subject: "sta", title: "Stats · CM4 et TD4 · La régression par blocs" },
+  "sta-cm5": { subject: "sta", title: "Stats · CM5 et TD5 · La modération" },
   "cli-cm1": { subject: "cli", title: "Clinique · CM1 · Psychanalyse et psychiatrie : penser le normal et la folie" },
   "cli-td1": { subject: "cli", title: "Clinique · TD1 · La folie et la normalité" },
   "cli-cm2": { subject: "cli", title: "Clinique · CM2 · Les grandes conceptions aliénistes" },
@@ -129,13 +130,13 @@ export const PLAN = [
     { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
   ] },
   { date: "2026-12-28", tasks: [
-    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Mini-examen")] },
+    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Mini-examen")] },
   ] },
   { date: "2026-12-29", note: "On finit les stats aujourd'hui : fais une vraie pause entre deux séances.", tasks: [
-    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a2", "Mini-examen")] },
-    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [doc("sta-cm3", "Fiche CM3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
-    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [doc("sta-cm4", "Fiche CM4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
-    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [doc("sta-cm5", "Fiche CM5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
+    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Mini-examen")] },
+    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [doc("sta-cm3", "Fiche CM3 et TD3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
+    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [doc("sta-cm4", "Fiche CM4 et TD4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
+    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [doc("sta-cm5", "Fiche CM5 et TD5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
   ] },
   { date: "2026-12-30", note: "Toute la MEP aujourd'hui. Si tu manques de temps, le CM et le quiz passent avant le TD ; le reste se rattrape le 8.", tasks: [
     { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), mod("resource", 5105260, "TD WAIS/WISC, si tu as le temps"), quiz("mep-a", "Mini-examen")] },
@@ -176,12 +177,12 @@ export const PLAN = [
   { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },
   { date: "2027-01-06", kind: "exam", subjects: ["ppo", "neu"], title: "Examens de PPO et de neuro", note: "PPO 13h30-15h, CSU B, puis neuro 16h-17h30, CSU C, au gymnase. Le matin : relire seulement tes fiches." },
   { date: "2027-01-07", note: "Toutes les stats, 2e tour.", tasks: [
-    { s: "sta", tag: "2e tour", text: "CM1 et TD1 : le modèle linéaire, comparer des groupes", links: [doc("sta-cm1", "Fiche CM1"), doc("sta-td1", "Fiche TD1"), quiz("sta-a", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM2 et TD2 : la régression simple", links: [doc("sta-cm2", "Fiche CM2"), doc("sta-td2", "Fiche TD2"), quiz("sta-a2", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM3 et TD3 : la régression multiple", links: [doc("sta-cm3", "Fiche CM3"), section(1447509, "TD 3"), quiz("sta-b", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM4 et TD4 : la régression par blocs", links: [doc("sta-cm4", "Fiche CM4"), section(1447512, "TD 4"), quiz("sta-c", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM5 et TD5 : la modération", links: [doc("sta-cm5", "Fiche CM5"), section(1447514, "TD 5"), quiz("sta-d", "Quiz")] },
-    { s: "sta", tag: "format examen", text: "Le quiz complet en 1 h, sans notes ni calculatrice, puis lire une sortie JASP", links: [quiz("sta", "Quiz complet"), mod("lti", 4746757, "AMUQuiz"), doc("sta-cm3", "Fiche CM3"), doc("sta-cm4", "Fiche CM4"), section(1447518, "Activités")] },
+    { s: "sta", tag: "2e tour", text: "CM1 et TD1 : le modèle linéaire, comparer des groupes", links: [doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM2 et TD2 : la régression simple", links: [doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM3 et TD3 : la régression multiple", links: [doc("sta-cm3", "Fiche CM3 et TD3"), section(1447509, "TD 3"), quiz("sta-b", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM4 et TD4 : la régression par blocs", links: [doc("sta-cm4", "Fiche CM4 et TD4"), section(1447512, "TD 4"), quiz("sta-c", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM5 et TD5 : la modération", links: [doc("sta-cm5", "Fiche CM5 et TD5"), section(1447514, "TD 5"), quiz("sta-d", "Quiz")] },
+    { s: "sta", tag: "format examen", text: "Le quiz complet en 1 h, sans notes ni calculatrice, puis lire une sortie JASP", links: [quiz("sta", "Quiz complet"), mod("lti", 4746757, "AMUQuiz"), doc("sta-cm3", "Fiche CM3 et TD3"), doc("sta-cm4", "Fiche CM4 et TD4"), section(1447518, "Activités")] },
   ] },
   { date: "2027-01-08", note: "Toute la MEP, 2e tour.", tasks: [
     { s: "mep", tag: "2e tour", text: "CM1 : évaluer, le test, la sensibilité", links: [doc("mep-cm1", "Fiche CM1"), quiz("mep-a", "Quiz")] },
@@ -200,7 +201,7 @@ export const PLAN = [
     { s: "ang", text: "Pédagogie active 3 et 4 + le lexique", learn: "PA3-4 + lexique", links: [doc("ang-cm12", "Fiche QALMRI"), doc("ang-td1", "Fiche TD1"), section(1447398, "PA 3"), section(1447401, "PA 4"), quiz("ang-d", "Mini-examen")] },
     { s: "ang", tag: "format examen", text: "Le mock exam en 45 min et sa correction, puis l'examen blanc de l'app", links: [mod("resource", 4746257, "Mock exam"), quiz("ang-blanc", "Examen blanc")] },
     { s: "mep", tag: "veille d'examen", text: "Les tableaux récapitulatifs du cours, puis les questions ratées", links: [section(1520156, "Cours de B. Dauvier"), quiz("a-revoir-mep", "À revoir")] },
-    { s: "sta", tag: "veille d'examen", text: "Lire une sortie JASP : modèle (F, R²), coefficients (b, β, p), ΔR², puis les questions ratées", links: [section(1447518, "Activités"), doc("sta-cm3", "Fiche CM3"), doc("sta-cm4", "Fiche CM4"), quiz("a-revoir-sta", "À revoir")] },
+    { s: "sta", tag: "veille d'examen", text: "Lire une sortie JASP : modèle (F, R²), coefficients (b, β, p), ΔR², puis les questions ratées", links: [section(1447518, "Activités"), doc("sta-cm3", "Fiche CM3 et TD3"), doc("sta-cm4", "Fiche CM4 et TD4"), quiz("a-revoir-sta", "À revoir")] },
   ] },
   { date: "2027-01-11", kind: "exam", subjects: ["mep", "sta"], title: "Examens de MEP et de stats", note: "MEP 13h30-15h30, puis stats 16h30-17h30, au gymnase, CSU B ou D. Le matin : relire seulement les tableaux récapitulatifs. Le soir : le lexique d'anglais, et au lit tôt." },
   { date: "2027-01-12", kind: "exam", subjects: ["ang"], title: "Examen d'anglais", note: "8h-9h, au gymnase, CSU B ou D. C'est le dernier !" },

@@ -1,4 +1,4 @@
-import { SUBJECTS, DOCS, PLAN, STAGE } from "./data.js";
+import { SUBJECTS, DOCS, MERGED_DOCS, PLAN, STAGE } from "./data.js";
 import { cheer, cheerText } from "./cheer.js";
 import { badge, celebrate, dragStar, dye, followMouse, placedStar, splash, star, twinkle, wonCard } from "./stars.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
@@ -1690,7 +1690,10 @@ function starIds(subject) {
   return [...quizzes, ...docs].map((item) => item.id);
 }
 
-const starSubjectOf = (id) => STAR_SUBJECTS.find((subject) => starIds(subject).includes(id));
+function starSubjectOf(id) {
+  const merged = MERGED_DOCS[id.replace("doc/", "")];
+  return merged ? DOCS[merged].subject : STAR_SUBJECTS.find((subject) => starIds(subject).includes(id));
+}
 
 function earnStar(id) {
   const subject = starSubjectOf(id);
@@ -1704,15 +1707,20 @@ function earnStar(id) {
 const isWaiting = (id) => stars.some((one) => one.id === id && one.x === undefined);
 
 function placedOn(subject) {
+  return stars.filter((one) => one.x !== undefined && starSubjectOf(one.id) === subject);
+}
+
+// The star of a merged sheet stays on the blot, but the badge only asks for the stars that can still be won.
+function countedOn(subject) {
   const ids = starIds(subject);
-  return stars.filter((one) => one.x !== undefined && ids.includes(one.id));
+  return placedOn(subject).filter((one) => ids.includes(one.id)).length;
 }
 
 function waitingStars() {
   return stars.filter((one) => one.x === undefined && starSubjectOf(one.id));
 }
 
-const boardFull = (subject) => placedOn(subject).length === starIds(subject).length;
+const boardFull = (subject) => countedOn(subject) === starIds(subject).length;
 const hasBadge = (subject) => boardFull(subject) && subject !== revealing;
 
 function placeStar(subject, x, y) {
@@ -1767,7 +1775,7 @@ function renderStars(main) {
     const complete = hasBadge(subject);
     let label = `${total} étoiles à gagner`;
     if (complete) label = "Badge complet";
-    else if (placed.length) label = `${placed.length} sur ${total}`;
+    else if (placed.length) label = `${countedOn(subject)} sur ${total}`;
     const ink = blot(subject, 160);
     ink.style.backgroundImage = dye(placed);
     return el(
@@ -1809,7 +1817,7 @@ function renderStars(main) {
     tray,
     el("div", { class: "board", onpointermove: followMouse }, cells, el("p", { class: "rule" }, "Une étoile par quiz sans faute, une par fiche lue jusqu'au bout. Toutes réunies : un badge.")),
     card(
-      el("div", { class: "card-h big" }, mark, el("h2", {}, SUBJECTS[starSubject]), el("span", { class: "meta" }, `${placedOn(starSubject).length} sur ${quizzes.length + docs.length}`)),
+      el("div", { class: "card-h big" }, mark, el("h2", {}, SUBJECTS[starSubject]), el("span", { class: "meta" }, `${countedOn(starSubject)} sur ${quizzes.length + docs.length}`)),
       el("h3", { class: "part" }, "Quiz sans faute"), rows(quizzes),
       el("h3", { class: "part" }, "Fiches lues"), rows(docs),
     ),

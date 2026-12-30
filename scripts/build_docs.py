@@ -23,13 +23,11 @@ FICHES = "Résumés/Fiches de révision - {}.pdf"
 
 # id -> (PDF relative to the S5 folder, first page, last page); None = whole file
 SOURCES = {
-    "sta-cm1": ("Statistiques/" + FICHES.format("Statistiques"), 1, 8),
-    "sta-td1": ("Statistiques/" + FICHES.format("Statistiques"), 9, 16),
-    "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 17, 26),
-    "sta-td2": ("Statistiques/" + FICHES.format("Statistiques"), 27, 35),
-    "sta-cm3": ("Statistiques/" + FICHES.format("Statistiques"), 37, 48),
-    "sta-cm4": ("Statistiques/" + FICHES.format("Statistiques"), 49, 59),
-    "sta-cm5": ("Statistiques/" + FICHES.format("Statistiques"), 61, 71),
+    "sta-cm1": ("Statistiques/" + FICHES.format("Statistiques"), 1, 14),
+    "sta-cm2": ("Statistiques/" + FICHES.format("Statistiques"), 15, 30),
+    "sta-cm3": ("Statistiques/" + FICHES.format("Statistiques"), 31, 44),
+    "sta-cm4": ("Statistiques/" + FICHES.format("Statistiques"), 45, 55),
+    "sta-cm5": ("Statistiques/" + FICHES.format("Statistiques"), 57, 71),
     "sta-dossier": ("Statistiques/Résumés/Fiche dossier - Statistiques.pdf", None, None),
     "cli-cm1": ("Clinique A/" + FICHES.format("Clinique A"), 1, 5),
     "cli-td1": ("Clinique A/" + FICHES.format("Clinique A"), 7, 10),
@@ -65,7 +63,7 @@ SOURCES = {
 MASK_FILE = "Examens et planning/_source/app-sans-noms/a-masquer.txt"
 
 # Sheets rewritten with a full glossary: its words become tappable in the app
-GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-cm3", "cli-textes", "soc-ch2", "neu-cm2", "ppo-cm1", "ppo-cm2", "neu-vid1", "neu-vid2", "soc-cm3", "ppo-cm3", "ppo-td11", "sta-cm1", "sta-td1", "sta-cm2", "sta-td2", "sta-cm3", "sta-cm4", "sta-cm5", "mep-cm1", "mep-cm2", "mep-cm3", "mep-cm4", "mep-partie2", "neu-cm1", "soc-ch1"}
+GLOSSARY_DOCS = {"cli-cm1", "cli-td1", "cli-cm2", "cli-cm3", "cli-textes", "soc-ch2", "neu-cm2", "ppo-cm1", "ppo-cm2", "neu-vid1", "neu-vid2", "soc-cm3", "ppo-cm3", "ppo-td11", "sta-cm1", "sta-cm2", "sta-cm3", "sta-cm4", "sta-cm5", "mep-cm1", "mep-cm2", "mep-cm3", "mep-cm4", "mep-partie2", "neu-cm1", "soc-ch1"}
 # header and footer bands, left out so the running titles are not tappable
 MARGIN = 0.035
 ELISION = re.compile(r"^((l|d|qu|j|n|s|c|m|t)')+")

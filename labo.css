@@ -1,0 +1,144 @@
+.lab { --miss: #c93a52; flex: 1; min-height: 0; display: grid; grid-template: minmax(230px, 42%) minmax(0, 1fr) / minmax(0, 1fr); background: var(--card); }
+.night .lab { --miss: #ff8d9c; }
+body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom: 0; }
+.lab .seen { color: var(--ink); }
+.lab .model { color: var(--acc); }
+.lab .miss { color: var(--miss); }
+
+.lab-graph { position: relative; min-width: 0; min-height: 0; }
+.lab-graph svg { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.lab-graph.tabled svg { visibility: hidden; }
+.lab-graph { --tone: var(--ink); }
+.lab-graph .seen { --tone: var(--ink); }
+.lab-graph .model { --tone: var(--acc); }
+.lab-graph .miss { --tone: var(--miss); }
+.lab-graph .plain { --tone: var(--edge); }
+.lab-graph g { outline: none; pointer-events: none; }
+.lab-graph g.live { pointer-events: auto; cursor: pointer; }
+.lab-graph .grid line { stroke: var(--line); }
+.lab-graph .grid text { fill: var(--grey); font: 13px var(--sans); font-variant-numeric: tabular-nums; }
+.lab-graph .hit { fill: transparent; stroke: transparent; }
+.lab-graph g.live:focus-visible .hit { stroke: var(--acc); stroke-width: 3; }
+.lab-graph .dot .core { fill: var(--tone); stroke: var(--card); stroke-width: 2; transform-box: fill-box; transform-origin: center; transition: transform .3s cubic-bezier(.3, 1.6, .6, 1), fill .3s; }
+.lab-graph .dot.small .core { r: 5px; stroke-width: 1.5; }
+.lab-graph .dot.on .core { transform: scale(1.5); }
+.lab-graph .line .core { stroke: var(--tone); stroke-width: 3.5; stroke-linecap: round; }
+.lab-graph .line .hit { stroke-width: 36; stroke-linecap: round; }
+.lab-graph .line.live:focus-visible .hit { stroke: var(--acc-soft); stroke-width: 24; }
+.lab-graph .line.thin .core { stroke-width: 1.75; }
+.lab-graph .line.dotted .core { stroke-width: 1.5; stroke-dasharray: 1 7; }
+.lab-graph .arrow line { stroke: var(--tone); stroke-linecap: round; }
+.lab-graph .arrow path { fill: var(--tone); }
+.lab-graph .box rect, .lab-graph .square rect { fill: var(--tone); fill-opacity: .88; transition: fill .3s, fill-opacity .3s; }
+.lab-graph .square rect { fill-opacity: .16; stroke: var(--tone); stroke-width: 1.5; }
+.lab-graph .box.soft rect { fill-opacity: .16; }
+.lab-graph .box.empty rect { fill: transparent; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 5 5; }
+.lab-graph .box.live:focus-visible rect, .lab-graph .card.live:focus-visible rect { stroke: var(--acc); stroke-width: 3; stroke-dasharray: none; }
+.lab-graph .area path { fill: var(--tone); fill-opacity: .8; stroke: none; }
+.lab-graph .area.soft path { fill-opacity: .14; }
+.lab-graph .area.curve path { fill: none; stroke: var(--tone); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.lab-graph .disc > circle { fill: var(--tone); fill-opacity: .08; stroke: var(--tone); stroke-width: 2.5; }
+.lab-graph .zone rect { fill: var(--tone); fill-opacity: .42; }
+.lab-graph .text text, .lab-graph .card text, .lab-graph .tag text { font: 600 16px var(--sans); }
+.lab-graph .text text { fill: var(--tone); paint-order: stroke; stroke: var(--card); stroke-width: 5px; stroke-linejoin: round; }
+.lab-graph .text.soft text { font-weight: 400; font-size: 14px; }
+.lab-graph .text.big text { font: 600 30px var(--serif); font-variant-numeric: lining-nums; }
+.lab-graph .card rect { fill: var(--card); stroke: var(--tone); stroke-width: 2; }
+.lab-graph .card text { fill: var(--tone); }
+.lab-graph .card.on rect { fill: var(--tone); }
+.lab-graph .card.on text { fill: var(--card); }
+.lab-graph .tag .chip { fill: var(--card); stroke: var(--tone); stroke-width: 2; }
+.lab-graph .tag text { fill: var(--tone); }
+.lab-graph .tag.on .chip { fill: var(--tone); }
+.lab-graph .tag.on text { fill: var(--card); }
+.lab-graph .knob { pointer-events: auto; cursor: grab; }
+.lab-graph .knob.held { cursor: grabbing; }
+.lab-graph .knob circle { transform-box: fill-box; transform-origin: center; }
+.lab-graph .halo { fill: var(--acc); fill-opacity: .1; transition: transform .25s; }
+.lab-graph .knob.held .halo { transform: scale(1.25); }
+.lab-graph .knob.fresh .halo { animation: lab-call 1.8s ease-in-out infinite; }
+.lab-graph .thumb { fill: #fff; filter: drop-shadow(0 1px 1px rgba(27, 20, 60, .3)) drop-shadow(0 4px 8px rgba(27, 20, 60, .28)); }
+.lab-graph .pip { fill: #45367d; }
+.lab-graph .knob:focus-visible .halo { stroke: var(--acc); stroke-width: 3; }
+@keyframes lab-call { 50% { transform: scale(1.4); fill-opacity: .04; } }
+
+.lab-sheet { display: none; position: absolute; inset: 0; overflow: auto; padding: 20px; }
+.tabled .lab-sheet { display: grid; align-items: center; }
+.lab-table { width: 100%; max-width: 720px; margin: auto; }
+.lab-table > p { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 600; font-size: 16px; }
+.lab-jasp { padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--card); font-size: 12px; font-weight: 700; }
+.lab-table table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.lab-table th { padding: 8px 6px; border-bottom: 2px solid var(--ink); color: var(--grey); font-size: 14px; font-weight: 500; text-align: right; vertical-align: bottom; }
+.lab-table td { height: 48px; padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: right; transition: opacity .3s; }
+.lab-table :is(th, td):first-child, .lab-table.words :is(th, td) { text-align: left; }
+.lab-table td.model { color: var(--acc); font-weight: 600; }
+.lab-table td.miss { color: var(--miss); font-weight: 600; }
+.lab-table tr.dim td { opacity: .35; }
+.lab-table button { min-width: 44px; min-height: 44px; margin: 0 -6px; padding: 4px 10px; border-radius: 10px; font: inherit; color: inherit; text-align: inherit; background: var(--acc-soft); }
+.lab-table td:first-child button { margin-left: 0; }
+.lab-table .on button { background: var(--acc); color: var(--on); }
+.lab-table .miss.on button { background: var(--miss); color: var(--card); }
+
+.lab-text { overflow-y: auto; padding: 14px 20px 28px; font-size: 17px; line-height: 1.5; outline: none; }
+.lab-text h1 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; font-variant-numeric: lining-nums; text-wrap: balance; }
+.lab-ask { margin-top: 8px; color: var(--grey); }
+.lab-ask:empty { display: none; }
+.lab-live, .lab-formula { font-family: var(--serif); font-variant-numeric: lining-nums; }
+.lab-live { margin-top: 20px; font-size: 24px; font-weight: 600; line-height: 1.25; font-variant-numeric: lining-nums tabular-nums; }
+.lab-formula { margin-top: 20px; font-size: clamp(23px, 2.5vw, 30px); line-height: 1.3; white-space: nowrap; }
+.lab-text sub { font-size: .6em; line-height: 0; font-style: normal; }
+.lab-words { margin-top: 2px; font-size: 15px; }
+.lab-beat > p:not([class]) { margin-top: 14px; }
+.lab-beat > .lab-formula + p:not([class]) { margin-top: 4px; }
+.lab-text strong { white-space: nowrap; }
+.lab-aside { margin-top: 20px; font-size: 15px; color: var(--grey); }
+.lab-term { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.lab-term h3 { align-self: baseline; font-family: var(--serif); font-size: 20px; font-weight: 600; line-height: 1.25; }
+.lab-term.model h3 { color: var(--acc); }
+.lab-term.miss h3 { color: var(--miss); }
+.lab-term p { grid-column: 1 / -1; margin-top: 4px; color: var(--ink); }
+.lab-sign { font-family: var(--serif); font-size: 26px; font-style: italic; line-height: 1; color: inherit; }
+.lab-term .lab-sign { align-self: baseline; }
+.lab-term.model .lab-sign, .lab-list .model .lab-sign { color: var(--acc); }
+.lab-term.miss .lab-sign, .lab-list .miss .lab-sign { color: var(--miss); }
+.lab-meter { margin-top: 20px; font-size: 15px; color: var(--grey); }
+.lab-meter div { height: 6px; margin-top: 8px; border-radius: 3px; overflow: hidden; background: var(--line); }
+.lab-meter i { display: block; height: 100%; border-radius: 3px; background: var(--miss); transform-origin: 0 50%; }
+.lab-list { margin: 20px 0 0; }
+.lab-list div { padding: 11px 0; border-top: 1px solid var(--line); }
+.lab .lab-list dt { color: var(--ink); display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: baseline; font-weight: 600; }
+.lab-list .lab-sign { font-size: 22px; font-weight: 400; }
+.lab-list dd { margin: 0 0 0 58px; color: var(--grey); font-size: 16px; }
+.lab-beat.in > * { animation: lab-in .45s cubic-bezier(.2, .8, .2, 1) backwards; }
+.lab-beat.in > :nth-child(2) { animation-delay: .12s; }
+.lab-beat.in > :nth-child(n + 3) { animation-delay: .24s; }
+@keyframes lab-in { from { opacity: 0; transform: translateY(8px); } }
+.lab-again { min-height: 44px; padding: 0 14px; font-weight: 600; color: var(--acc); }
+.lesson .bar-in { max-width: none; }
+.lesson .bar .btn, .lesson .bar .btn2:not(.square) { min-width: 156px; }
+
+@media (max-width: 599px) {
+  .lab-graph .dot .core { r: 5px; stroke-width: 1.5; }
+  .lab-graph .dot.small .core { r: 3.5px; stroke-width: 1; }
+  .lab-graph .thumb { r: 11px; }
+  .lab-graph .text text, .lab-graph .card text { font-size: 14px; }
+  .lab-graph .text.soft text { font-size: 13px; }
+  .lab-sheet { padding: 12px 14px; }
+  .lab-table table { font-size: 14px; }
+  .lab-table th { font-size: 13px; }
+  .lab-table td { height: 44px; padding: 3px 4px; }
+  .lab-again { padding: 0 4px; }
+}
+@media (min-width: 600px) and (orientation: portrait) {
+  .lab { grid-template-rows: 50% minmax(0, 1fr); }
+  .lab-text { padding: 18px 40px 32px; }
+}
+@media (min-width: 800px) and (orientation: landscape), (min-width: 1000px) {
+  .lab { grid-template: minmax(0, 1fr) / minmax(0, 1.5fr) minmax(360px, 1fr); }
+  .lab-text { padding: clamp(24px, 6vh, 64px) 36px 36px 20px; }
+  .lab-text h1 { font-size: 32px; }
+  .lab-live { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab *, .lab-beat.in > * { animation: none !important; transition: none !important; }
+}

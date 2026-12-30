@@ -3,6 +3,7 @@ import { cheer, cheerText } from "./cheer.js";
 import { badge, celebrate, dragStar, dye, followMouse, placedStar, splash, star, twinkle, wonCard } from "./stars.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { EXAMS } from "./exams.js";
+import { LABS, mountLab } from "./labo.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
 import { GLOSSARY } from "./docs/glossary.js";
 import { ME, OPENING, CLOSING, PARTS } from "./trame.js";
@@ -20,6 +21,7 @@ const ICONS = {
   etoiles: "M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z",
   programme: "M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h3",
   doc: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6",
+  labo: "M4 4v16h16M7.5 16.5 19 7M9 10h.01M13.5 15.5h.01M16 6h.01",
   link: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
   trame: "M4 5h16M4 10h16M4 15h10M4 20h7",
   moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
@@ -317,6 +319,7 @@ function quizLinkOf(task) {
 function linkHref(link, task) {
   if (link.page) return `#${link.page}`;
   if (link.quiz) return `#quiz/${link.quiz}`;
+  if (link.lab) return `#labo/${link.lab}`;
   if (link.doc) {
     const quiz = task && quizLinkOf(task);
     return quiz ? `#doc/${link.doc}/${quiz.quiz}` : `#doc/${link.doc}`;
@@ -324,7 +327,7 @@ function linkHref(link, task) {
   return link.url;
 }
 
-const ARTICLES = { Fiche: "la", Diaporama: "le", Trame: "la", CM: "le", TD: "le", Vidéo: "la", Biblio: "la", Consigne: "la", Examen: "l'", QCM: "le", Page: "la" };
+const ARTICLES = { Fiche: "la", Diaporama: "le", Trame: "la", CM: "le", TD: "le", Vidéo: "la", Biblio: "la", Consigne: "la", Examen: "l'", QCM: "le", Page: "la", Labo: "le" };
 
 function openLabel(link) {
   if (link.quiz) return EXAMS[link.quiz] ? "Faire l'examen blanc" : `Faire ${quizName(link.quiz)}`;
@@ -340,6 +343,7 @@ function linkInfo(link) {
   if (QUIZZES[link.quiz]) return quizSize(QUIZZES[link.quiz]);
   if (link.quiz?.startsWith("a-revoir")) return "Tes questions à revoir";
   if (link.quiz) return "quiz complet";
+  if (link.lab) return `Leçon à manipuler, ${LABS[link.lab].steps.length} étapes`;
   if (link.page) return "Dans l'app";
   return "AMeTICE";
 }
@@ -347,6 +351,7 @@ function linkInfo(link) {
 function linkIcon(link) {
   if (link.doc) return "doc";
   if (link.quiz) return "quiz";
+  if (link.lab) return "labo";
   if (link.page) return "trame";
   return "link";
 }
@@ -799,6 +804,11 @@ function renderQuizList(main) {
     const total = scoredParts(subject).reduce((sum, [, part]) => sum + part.questions.length, 0);
     return foldCard(subject, blot(subject, 28), SUBJECTS[subject], total ? `${total} questions` : plural(parts.length, "exercice", "exercices"),
       el("div", { class: "kv", style: "border-bottom: 1px solid var(--line)" }, el("span", { class: "k" }, "Examen"), el("span", { class: "v" }, capitalize(EXAM_FORMATS[subject]))),
+      Object.entries(LABS).filter(([, lab]) => QUIZZES[lab.quiz].subject === subject).map(([id, lab]) => el("a", { class: "li", href: `#labo/${id}` },
+        el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, `Labo : ${lab.title.toLowerCase()}`), el("span", { class: "t1" }, `${lab.course}, ${lab.scope}`)),
+        el("span", { class: "end" }, `${lab.steps.length} étapes`),
+        icon("chevron", "chev"),
+      )),
       parts.map(([id, part]) => el(
         "a",
         { class: "li", href: `#quiz/${id}` },
@@ -1045,6 +1055,39 @@ function renderDoc(main, id, quizId) {
   );
 }
 
+// ---------- Lessons to handle, one gesture per screen
+
+function renderLab(main, id) {
+  if (!Object.hasOwn(LABS, id)) {
+    main.replaceChildren(topbar("#aujourdhui", "Labo"), el("div", { class: "wrap" }, el("p", {}, "Cette leçon n'existe pas ou plus.")));
+    return;
+  }
+  const lab = LABS[id];
+  const host = el("div", { class: "lab" });
+  const bar = el("div", { class: "bar-in" });
+  const restart = () => {
+    lesson.restart();
+    route();
+    document.querySelector(".lab-text").focus({ preventScroll: true });
+  };
+  const stepClass = (step) => (i) => {
+    if (i < step) return "done";
+    return i === step ? "now" : "";
+  };
+  const update = ({ step, count, first, last, waiting }) => {
+    const focused = document.activeElement?.dataset.focus;
+    bar.replaceChildren(
+      el("button", { type: "button", class: "btn2 square", "aria-label": "Étape précédente", "data-focus": "lab-back", disabled: first, onclick: () => lesson.back() }, icon("back")),
+      el("div", { class: "mid" }, el("span", { class: "visually-hidden" }, `Étape ${step + 1} sur ${count}`), last ? el("button", { type: "button", class: "lab-again", onclick: restart }, "Recommencer") : segments(count, stepClass(step))),
+      last ? el("a", { class: "btn", href: `#quiz/${id}` }, "Faire le mini-examen")
+        : el("button", { type: "button", class: waiting ? "btn2" : "btn", "data-focus": "lab-next", onclick: () => lesson.next() }, waiting ? "Montre-moi" : "Continuer"),
+    );
+    if (focused) bar.querySelector(`[data-focus="${focused}"]`)?.focus({ preventScroll: true });
+  };
+  main.replaceChildren(topbar("#aujourdhui", `Labo : ${lab.title.toLowerCase()}`, `${SUBJECTS[QUIZZES[lab.quiz].subject]} · ${lab.course}`), host, el("div", { class: "bar" }, bar));
+  const lesson = mountLab(host, id, update);
+}
+
 // ---------- Quiz runner, one question per screen
 
 function findExam(id) {
@@ -1059,6 +1102,11 @@ function findExam(id) {
 
 function findQuiz(id) {
   if (Object.hasOwn(QUIZZES, id)) return { ...QUIZZES[id], draw: drawCount(QUIZZES[id]) };
+  if (Object.hasOwn(LABS, id)) {
+    const { title, course, scope, quiz } = LABS[id];
+    const questions = QUIZZES[quiz].questions.filter((question) => question.lab === id);
+    return { ...QUIZZES[quiz], title, scope: `${course}, ${scope}`, questions, draw: Math.min(questions.length, 12) };
+  }
   if (!QUIZ_SUBJECTS.includes(id)) return null;
   const parts = scoredParts(id).map(([, part]) => part);
   const questions = parts.flatMap((part) => part.questions);
@@ -2057,7 +2105,9 @@ function route() {
   renderedDay = today();
   const main = document.getElementById("main");
   const focused = document.activeElement?.dataset?.focus;
-  document.body.classList.toggle("focus", name === "doc" || name === "trame" || name === "rappel" || (name === "quiz" && Boolean(params[0])));
+  document.body.classList.toggle("focus", name === "doc" || name === "labo" || name === "trame" || name === "rappel" || (name === "quiz" && Boolean(params[0])));
+
+  document.body.classList.toggle("lesson", name === "labo" && Object.hasOwn(LABS, params[0] ?? ""));
 
   if (name === "planning") renderPlanning(main, params[0]);
   else if (name === "quiz" && params[0]) renderRun(main, `quiz/${params[0]}`, () => (params[0].startsWith("a-revoir") ? startMissed(params[0].split("-")[2]) : startQuiz(params[0])));
@@ -2066,6 +2116,7 @@ function route() {
   else if (name === "programme") renderProgramme(main, params[0]);
   else if (name === "etoiles") renderStars(main);
   else if (name === "doc") renderDoc(main, params[0], params[1]);
+  else if (name === "labo") renderLab(main, params[0]);
   else if (name === "trame") renderTrame(main);
   else renderToday(main);
 

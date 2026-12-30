@@ -7,6 +7,7 @@ const course = (id, label) => ({ url: `${AMETICE}/course/view.php?id=${id}`, lab
 const doc = (id, label) => ({ doc: id, label });
 const trame = { page: "trame", label: "Trame de l'oral" };
 const quiz = (id, label) => ({ quiz: id, label });
+const lab = (id, label) => ({ lab: id, label });
 
 export const SUBJECTS = {
   ter: "TER",
@@ -130,7 +131,7 @@ export const PLAN = [
     { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
   ] },
   { date: "2026-12-28", tasks: [
-    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Mini-examen")] },
+    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [lab("sta-droite", "Labo : la droite"), doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Mini-examen")] },
   ] },
   { date: "2026-12-29", note: "On finit les stats aujourd'hui : fais une vraie pause entre deux séances.", tasks: [
     { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Mini-examen")] },
@@ -177,7 +178,7 @@ export const PLAN = [
   { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },
   { date: "2027-01-06", kind: "exam", subjects: ["ppo", "neu"], title: "Examens de PPO et de neuro", note: "PPO 13h30-15h, CSU B, puis neuro 16h-17h30, CSU C, au gymnase. Le matin : relire seulement tes fiches." },
   { date: "2027-01-07", note: "Toutes les stats, 2e tour.", tasks: [
-    { s: "sta", tag: "2e tour", text: "CM1 et TD1 : le modèle linéaire, comparer des groupes", links: [doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM1 et TD1 : le modèle linéaire, comparer des groupes", links: [lab("sta-droite", "Labo : la droite"), doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Quiz")] },
     { s: "sta", tag: "2e tour", text: "CM2 et TD2 : la régression simple", links: [doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Quiz")] },
     { s: "sta", tag: "2e tour", text: "CM3 et TD3 : la régression multiple", links: [doc("sta-cm3", "Fiche CM3 et TD3"), section(1447509, "TD 3"), quiz("sta-b", "Quiz")] },
     { s: "sta", tag: "2e tour", text: "CM4 et TD4 : la régression par blocs", links: [doc("sta-cm4", "Fiche CM4 et TD4"), section(1447512, "TD 4"), quiz("sta-c", "Quiz")] },

@@ -57,7 +57,7 @@ export default {
         ["party", "ton dernier anniversaire", "when"],
         ["water", "l'eau bout à 100 °C", "none"],
         ["trip", "ton premier voyage en train", "when"],
-        ["word", "ce que veut dire « neurone »", "none"],
+        ["word", "ce que veut dire « bilatérale »", "none"],
       ],
       names: [["when", "oui"], ["none", "non"]],
       beats: [() => `${term("model", "La mémoire épisodique", "", "Les épisodes de ta vie, avec un moment et un lieu. Elle répond à : quoi ? où ? quand ?")}

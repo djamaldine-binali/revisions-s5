@@ -1,6 +1,6 @@
 // Pieces shared by several lessons: random-looking but fixed data, and choices in a table.
 
-import { box, disc, line, text } from "./figure.js";
+import { area, box, disc, line, text } from "./figure.js";
 import { clamp } from "./text.js";
 
 // Share of a normal distribution below z (Abramowitz and Stegun, 7.1.26).
@@ -91,6 +91,20 @@ export const sorting = ({ rows, names, ...step }) => ({
   show: ({ sorted }) => { for (const [key, , right] of rows) sorted[key] = right; },
   ...step,
 });
+
+// A step where each line hides its answer until it is tapped.
+export const revealing = ({ rows, ...step }) => ({
+  scene: ({ opened }) => ({
+    id: step.title,
+    table: { words: true, rows: rows.map(([key, name, answer]) => [name, { text: opened.includes(key) ? answer : "voir", tap: key, on: opened.includes(key) }]) },
+  }),
+  tap: ({ opened }, key) => { if (!opened.includes(key)) opened.push(key); },
+  ready: ({ opened }) => rows.every(([key]) => opened.includes(key)),
+  show: ({ opened }) => { for (const [key] of rows) if (!opened.includes(key)) opened.push(key); },
+  ...step,
+});
+
+export const curve = (key, values, options) => area(key, values.map((value, i) => [i + 1, value]), { open: true, look: "curve", ...options });
 
 export const bars = (heights, { key = "bar", start = 1, wide = 0.6, ...look } = {}) => heights.map((height, i) => box(`${key}-${i}`, [start + i - wide / 2, 0, start + i + wide / 2, height], { tone: "seen", from: { y2: 0 }, ...look }));
 

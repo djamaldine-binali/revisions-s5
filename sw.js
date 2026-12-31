@@ -22,6 +22,8 @@ const SHELL = [
   "labos/habitude.js",
   "labos/lecture.js",
   "labos/lien.js",
+  "labos/liste.js",
+  "labos/memoires.js",
   "labos/moderation.js",
   "labos/parents.js",
   "labos/plusieurs.js",

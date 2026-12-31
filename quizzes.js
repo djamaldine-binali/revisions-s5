@@ -1328,6 +1328,7 @@ export const QUIZZES = {
     questions: [
       {
         base: true,
+        lab: "neu-liste",
         q: "La mémoire à court terme (MCT) et à long terme (MLT)…",
         options: [
           "la MCT a une faible capacité : 7 ± 2 éléments (chunks)",
@@ -1341,6 +1342,7 @@ export const QUIZZES = {
         src: "diapo 19",
       },
       {
+        lab: "neu-liste",
         q: "Glanzer et Cunitz (1966), listes de mots chez l'humain…",
         options: [
           "un mot est présenté toutes les 3 secondes",
@@ -1354,6 +1356,7 @@ export const QUIZZES = {
         src: "diapo 20",
       },
       {
+        lab: "neu-liste",
         q: "Kesner et Novak (1982), chez le rat…",
         options: [
           "les rats sains montrent un effet de primauté et un effet de récence",
@@ -1368,6 +1371,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-memoires",
         q: "Dans la dichotomie de la MLT selon Zola et Squire (1996)…",
         options: [
           "la mémoire déclarative comprend la mémoire épisodique et la mémoire sémantique",
@@ -1381,6 +1385,7 @@ export const QUIZZES = {
         src: "diapo 23",
       },
       {
+        lab: "neu-memoires",
         q: "Les sous-types de mémoire…",
         options: [
           "la mémoire épisodique répond à : quoi ? où ? quand ?",
@@ -1394,6 +1399,7 @@ export const QUIZZES = {
         src: "diapo 24",
       },
       {
+        lab: "neu-liste",
         q: "Le patient H.M…",
         options: [
           "s'appelait Henry Gustav Molaison",
@@ -1408,6 +1414,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-liste",
         q: "L'amnésie…",
         options: [
           "antérograde : impossible de former de nouveaux souvenirs",
@@ -1421,6 +1428,7 @@ export const QUIZZES = {
         src: "diapos 25, 28-29 (Baddeley et Warrington, 1970)",
       },
       {
+        lab: "neu-memoires",
         q: "Le dessin en miroir chez des patients amnésiques (Milner, 1962)…",
         options: [
           "leurs erreurs diminuent au fil des 3 jours",
@@ -1434,6 +1442,7 @@ export const QUIZZES = {
         src: "diapos 33-34",
       },
       {
+        lab: "neu-memoires",
         q: "Packard et al. (1989), labyrinthe radial chez le rat…",
         options: [
           "la tâche win-shift est hippocampo-dépendante",
@@ -1447,6 +1456,7 @@ export const QUIZZES = {
         src: "diapos 36-38",
       },
       {
+        lab: "neu-memoires",
         q: "Les geais de Clayton et Dickinson (1998)…",
         options: [
           "se souviennent de ce qu'ils ont caché, où et quand",
@@ -1461,6 +1471,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-liste",
         q: "L'effet de récence…",
         options: ["concerne les mots de fin de liste", "est la trace d'une mémoire à court terme", "concerne les mots de début de liste", "disparaît après un délai chez les témoins", "est absent chez les amnésiques type H.M en rappel immédiat"],
         answer: [0, 1, 3],
@@ -1468,6 +1479,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "D'après le cours, les mots du milieu d'une liste sont moins bien rappelés parce que…",
         options: ["on n'a pas eu le temps de les répéter", "leur durée en mémoire à court terme est dépassée", "les mots suivants perturbent la mémoire à court terme", "ce sont des mots plus difficiles", "ils passent en mémoire procédurale"],
         answer: [0, 1, 2],
@@ -1476,6 +1488,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-memoires",
         q: "La mémoire sémantique…",
         options: ["contient les connaissances générales et les concepts", "n'a pas de repère de temps ni de lieu", "fait partie de la mémoire déclarative", "répond à quoi ? où ? quand ?", "s'exprime sans qu'on puisse la dire"],
         answer: [0, 1, 2],
@@ -1483,6 +1496,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-memoires",
         q: "L'amorçage (priming)…",
         options: ["fait partie de la mémoire non déclarative", "aide à identifier un stimulus vu récemment", "se fait sans qu'on en ait conscience", "est associé au striatum", "suppose qu'on puisse raconter le souvenir"],
         answer: [0, 1, 2],
@@ -1490,6 +1504,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "La consolidation…",
         options: ["désigne les processus qui stabilisent un souvenir", "aide à garder un souvenir à long terme", "fait passer en mémoire à long terme tout ce qui est en mémoire à court terme", "ne concerne que la mémoire procédurale", "est une distinction de nature entre deux mémoires"],
         answer: [0, 1],
@@ -1497,6 +1512,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "Chez les amnésiques type H.M, en rappel immédiat…",
         options: ["l'effet de récence est conservé", "l'effet de primauté est déficitaire", "les mots du milieu sont très mal retenus", "l'effet de récence disparaît", "les résultats sont ceux des témoins"],
         answer: [0, 1, 2],
@@ -1504,6 +1520,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "En rappel différé…",
         options: ["chez les témoins, l'effet de récence disparaît", "chez les témoins, l'effet de primauté reste", "chez les amnésiques, le déficit de primauté est encore plus fort", "chez les témoins, l'effet de primauté disparaît", "chez le rat sain, l'effet de récence se renforce"],
         answer: [0, 1, 2],
@@ -1511,6 +1528,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "Dans le labyrinthe à branches chez le rat…",
         options: ["le rat visite des branches par paires pendant l'apprentissage", "au rappel, on ouvre une brèche et on regarde la branche choisie en premier", "sans délai, les scores sont bons pour la 1re et la dernière paire", "avec délai, l'effet de primauté disparaît", "sans délai, les paires du milieu sont au hasard"],
         answer: [0, 1, 2, 4],
@@ -1518,6 +1536,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-memoires",
         q: "Pour attribuer un type de mémoire à une structure du cerveau…",
         options: ["une lésion de cette structure doit toucher ce type de mémoire seulement", "il suffit qu'une lésion touche plusieurs mémoires à la fois", "le dessin en miroir en donne un exemple", "on compare un groupe contrôle et un groupe amnésique", "un groupe contrôle est inutile"],
         answer: [0, 2, 3],
@@ -1525,22 +1544,23 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-memoires",
         q: "Dans le dessin en miroir, le jour 2…",
         options: ["dès le 1er essai, il y a beaucoup moins d'erreurs qu'au début du jour 1", "montre que l'apprentissage est gardé 24 h", "relève d'une mémoire à moyen ou long terme", "les amnésiques repartent de zéro", "les erreurs sont plus nombreuses qu'au jour 1"],
         answer: [0, 1, 2],
         why: "D : les amnésiques gardent l'apprentissage procédural d'un jour à l'autre. E : il y en a beaucoup moins.",
         src: "fiche CM2",
       },
-      { q: "Dans l'expérience de Packard et al. (1989), le groupe « sham »…", options: ["subit la même opération que les autres, sans lésion", "sert à vérifier que l'opération seule ne change rien", "a une lésion du fornix", "n'existe pas : il n'y a que deux groupes", "a une lésion du noyau caudé"], answer: [0, 1], why: "Il y a 4 groupes : contrôles, sham, lésion du fornix, lésion du noyau caudé.", src: "diapos 36-38" },
-      { q: "Le fornix…", options: ["est un faisceau de fibres qui sort de l'hippocampe", "est plus simple à couper que de retirer les 2 hippocampes", "fait partie du striatum", "est le siège de la mémoire procédurale", "est lésé chez H.M seulement"], answer: [0, 1], why: "C, D : le striatum (noyau caudé) sous-tend les procédures. E : chez H.M, c'est le lobe temporal médian qui a été retiré.", src: "diapos 36-38" },
-      { q: "Dans la tâche win-stay (Packard et al., 1989)…", options: ["4 bras sur 8 ont de la nourriture et sont éclairés", "la lumière s'éteint une fois le bras visité", "il y a une série d'essais par jour pendant 15 jours", "le rat doit visiter les 8 bras sans revenir dans un bras vide", "c'est une tâche hippocampo-dépendante"], answer: [0, 1, 2], why: "D et E : c'est le win-shift, qui dépend de l'hippocampe. Le win-stay est une procédure (striatum).", src: "diapo 37" },
-      { id: "1ow0re1", q: "Résultats de Packard et al. (1989) :", options: ["la lésion du noyau caudé perturbe le win-stay", "la lésion du fornix perturbe le win-shift", "les rats lésés au fornix apprennent le win-stay mieux que les contrôles", "la lésion du noyau caudé perturbe le win-shift", "chaque lésion abîme les deux tâches"], answer: [0, 1, 2], why: "D, E : chaque lésion n'abîme qu'une tâche : c'est une double dissociation.", src: "diapo 38" },
-      { q: "Chez le geai (Clayton et Dickinson, 1998)…", options: ["il préfère les vers aux cacahuètes", "les vers pourrissent, les cacahuètes non", "quand les vers ont été cachés 4 h avant, 80 % des geais vont d'abord vers une cache de vers", "quand les vers ont 124 h, 0 % commencent par les vers", "il retrouve la nourriture à l'odeur"], answer: [0, 1, 2, 3], why: "E : le sable empêche de sentir la nourriture : il s'en souvient.", src: "diapos 39-41" },
-      { q: "Selon Zola et Squire (1996)…", options: ["le conditionnement au délai passe par l'amygdale (réponse émotionnelle) et le cervelet (muscles)", "les apprentissages non associatifs passent par des voies réflexes", "la mémoire déclarative est associée au système limbique", "l'amorçage est associé au striatum", "la mémoire sémantique est non déclarative"], answer: [0, 1, 2], why: "D : l'amorçage, c'est le néocortex (aires sensorielles) ; le striatum, la procédurale. E : la sémantique est déclarative.", src: "diapo 23" },
-      { q: "L'opération du patient H.M…", options: ["est décrite par Scoville et Milner (1957)", "retire le lobe temporal médian des deux côtés", "concerne Henry Gustav Molaison (1926-2008)", "le guérit de son épilepsie et laisse sa mémoire intacte", "est faite à 17 ans"], answer: [0, 1, 2], why: "D : plus de crises, mais une amnésie antérograde et rétrograde. E : il a 27 ans.", src: "diapos 26-27" },
-      { q: "Chez Glanzer et Cunitz (1966)…", options: ["un mot est présenté toutes les 3 secondes", "en rappel immédiat de 20 mots, on voit primauté et récence", "avec 15 mots et un délai de 30 s, la récence disparaît", "avec un délai de 10 s, la récence s'affaiblit", "avec un délai, c'est la primauté qui disparaît"], answer: [0, 1, 2, 3], why: "E : la primauté (long terme) résiste au délai.", src: "diapo 20" },
-      { q: "Baddeley et Warrington (1970)…", options: ["comparent des témoins et des amnésiques", "utilisent 10 listes de 10 mots, chaque mot présenté 3 s", "testent aussi un rappel différé de 30 s", "montrent que les amnésiques gardent l'effet de récence en rappel immédiat", "travaillent sur des rats"], answer: [0, 1, 2, 3], why: "E : chez le rat, c'est Kesner et Novak (1982).", src: "diapos 28-29" },
-      { q: "Le dessin en miroir (Milner, 1962)…", options: ["comprend une séance de 10 essais par jour pendant 3 jours", "compte comme erreur chaque débordement du tracé", "pose des questions sur les séances 10 minutes après la dernière", "montre que les amnésiques n'apprennent pas le geste", "teste la mémoire sémantique"], answer: [0, 1, 2], why: "D : ils apprennent le geste (procédural intact), mais oublient les séances (épisodique touché).", src: "diapos 33-34" },
+      { lab: "neu-memoires", q: "Dans l'expérience de Packard et al. (1989), le groupe « sham »…", options: ["subit la même opération que les autres, sans lésion", "sert à vérifier que l'opération seule ne change rien", "a une lésion du fornix", "n'existe pas : il n'y a que deux groupes", "a une lésion du noyau caudé"], answer: [0, 1], why: "Il y a 4 groupes : contrôles, sham, lésion du fornix, lésion du noyau caudé.", src: "diapos 36-38" },
+      { lab: "neu-memoires", q: "Le fornix…", options: ["est un faisceau de fibres qui sort de l'hippocampe", "est plus simple à couper que de retirer les 2 hippocampes", "fait partie du striatum", "est le siège de la mémoire procédurale", "est lésé chez H.M seulement"], answer: [0, 1], why: "C, D : le striatum (noyau caudé) sous-tend les procédures. E : chez H.M, c'est le lobe temporal médian qui a été retiré.", src: "diapos 36-38" },
+      { lab: "neu-memoires", q: "Dans la tâche win-stay (Packard et al., 1989)…", options: ["4 bras sur 8 ont de la nourriture et sont éclairés", "la lumière s'éteint une fois le bras visité", "il y a une série d'essais par jour pendant 15 jours", "le rat doit visiter les 8 bras sans revenir dans un bras vide", "c'est une tâche hippocampo-dépendante"], answer: [0, 1, 2], why: "D et E : c'est le win-shift, qui dépend de l'hippocampe. Le win-stay est une procédure (striatum).", src: "diapo 37" },
+      { id: "1ow0re1", lab: "neu-memoires", q: "Résultats de Packard et al. (1989) :", options: ["la lésion du noyau caudé perturbe le win-stay", "la lésion du fornix perturbe le win-shift", "les rats lésés au fornix apprennent le win-stay mieux que les contrôles", "la lésion du noyau caudé perturbe le win-shift", "chaque lésion abîme les deux tâches"], answer: [0, 1, 2], why: "D, E : chaque lésion n'abîme qu'une tâche : c'est une double dissociation.", src: "diapo 38" },
+      { lab: "neu-memoires", q: "Chez le geai (Clayton et Dickinson, 1998)…", options: ["il préfère les vers aux cacahuètes", "les vers pourrissent, les cacahuètes non", "quand les vers ont été cachés 4 h avant, 80 % des geais vont d'abord vers une cache de vers", "quand les vers ont 124 h, 0 % commencent par les vers", "il retrouve la nourriture à l'odeur"], answer: [0, 1, 2, 3], why: "E : le sable empêche de sentir la nourriture : il s'en souvient.", src: "diapos 39-41" },
+      { lab: "neu-memoires", q: "Selon Zola et Squire (1996)…", options: ["le conditionnement au délai passe par l'amygdale (réponse émotionnelle) et le cervelet (muscles)", "les apprentissages non associatifs passent par des voies réflexes", "la mémoire déclarative est associée au système limbique", "l'amorçage est associé au striatum", "la mémoire sémantique est non déclarative"], answer: [0, 1, 2], why: "D : l'amorçage, c'est le néocortex (aires sensorielles) ; le striatum, la procédurale. E : la sémantique est déclarative.", src: "diapo 23" },
+      { lab: "neu-liste", q: "L'opération du patient H.M…", options: ["est décrite par Scoville et Milner (1957)", "retire le lobe temporal médian des deux côtés", "concerne Henry Gustav Molaison (1926-2008)", "le guérit de son épilepsie et laisse sa mémoire intacte", "est faite à 17 ans"], answer: [0, 1, 2], why: "D : plus de crises, mais une amnésie antérograde et rétrograde. E : il a 27 ans.", src: "diapos 26-27" },
+      { lab: "neu-liste", q: "Chez Glanzer et Cunitz (1966)…", options: ["un mot est présenté toutes les 3 secondes", "en rappel immédiat de 20 mots, on voit primauté et récence", "avec 15 mots et un délai de 30 s, la récence disparaît", "avec un délai de 10 s, la récence s'affaiblit", "avec un délai, c'est la primauté qui disparaît"], answer: [0, 1, 2, 3], why: "E : la primauté (long terme) résiste au délai.", src: "diapo 20" },
+      { lab: "neu-liste", q: "Baddeley et Warrington (1970)…", options: ["comparent des témoins et des amnésiques", "utilisent 10 listes de 10 mots, chaque mot présenté 3 s", "testent aussi un rappel différé de 30 s", "montrent que les amnésiques gardent l'effet de récence en rappel immédiat", "travaillent sur des rats"], answer: [0, 1, 2, 3], why: "E : chez le rat, c'est Kesner et Novak (1982).", src: "diapos 28-29" },
+      { lab: "neu-memoires", q: "Le dessin en miroir (Milner, 1962)…", options: ["comprend une séance de 10 essais par jour pendant 3 jours", "compte comme erreur chaque débordement du tracé", "pose des questions sur les séances 10 minutes après la dernière", "montre que les amnésiques n'apprennent pas le geste", "teste la mémoire sémantique"], answer: [0, 1, 2], why: "D : ils apprennent le geste (procédural intact), mais oublient les séances (épisodique touché).", src: "diapos 33-34" },
     ],
   },
 

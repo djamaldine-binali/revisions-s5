@@ -25,6 +25,10 @@ With `askProgress` instead of `text`, the message has a button that sends her pr
 
 `gifts` offers stars: add `{ "id": "2027-01-05", "title": "…", "reason": "…" }` to the list and leave the earlier ones, so a star sent while the app is closed still arrives. Gift stars open the `REWARDS` of `data.js`, counted since the first one: the reward stays hidden until then, and until it has a `name`. Its `photo` (cut out, in `rewards/`, also listed in the `SHELL` of `sw.js`) takes the place of the big star. Its ticket is claimed in real life.
 
+## Admin page
+
+`admin.html` is for the person who gives the rewards: messages and gift stars, rewards and their photos, used tickets, devices, notifications. Its address is public but the database refuses everything to anyone who is not signed in with the admin account (`app_metadata.role = "admin"`). Tables and functions are in the Supabase project of programme-12-semaines.
+
 ## Quizzes
 
 `quizzes.js` holds one short exam per revision session, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `written: [...]` adds one question to answer on paper at the end. `memo: true` marks a quiz that only helps to remember the course, for the subjects whose exam is an essay or a case. `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions. `#quiz/a-revoir` (or `#quiz/a-revoir-<subject>`) holds every question still to review (missed, or flagged with the « À revoir » button under the correction, then not yet answered right twice; a right answer in a retry straight after the quiz does not count), plus five basic ones from the same courses: those marked `base: true`, or any question of a `memo` quiz. A question is learnt after two right answers: right once, it is « à confirmer » and comes back before the learnt ones. Options are shuffled: in a `why`, name them as « C et D : … », only the letters before a colon follow.

@@ -1,0 +1,11 @@
+project_id = "revisions-s5"
+
+[db]
+major_version = 17
+
+# Called by the app, which has no Supabase account: each function checks the token of the device.
+[functions.device]
+verify_jwt = false
+
+[functions.use-ticket]
+verify_jwt = false

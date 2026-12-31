@@ -27,7 +27,7 @@ With `askProgress` instead of `text`, the message has a button that sends her pr
 
 ## Admin page
 
-`admin.html` is for the person who gives the rewards: messages and gift stars, rewards and their photos, used tickets, devices, notifications. Its address is public but the database refuses everything to anyone who is not signed in with the admin account (`app_metadata.role = "admin"`). Tables and functions are in the Supabase project of programme-12-semaines.
+`admin.html` is for the person who gives the rewards: messages and gift stars, rewards and their photos, used tickets, devices, notifications. Its address is public but the database refuses everything to anyone who is not signed in with the admin account (`app_metadata.role = "admin"`). Tables and functions are in `supabase/` (project « Révisions »): `supabase db push --remote` and `supabase functions deploy device use-ticket --use-api` update it, `scripts/push-keys.mjs` made the keys of the notifications.
 
 ## Quizzes
 

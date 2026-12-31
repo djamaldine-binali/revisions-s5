@@ -4,9 +4,9 @@ import { cheer } from "./cheer.js";
 import { el } from "./dom.js";
 import { giftStar } from "./stars.js";
 
-const SERVER = "https://msiavcetapdbbtcjiqan.supabase.co";
-const PUBLIC_KEY = "sb_publishable_FMQi0WaModNfF8JIBqZKSQ_BSWYRohk";
-const VAPID_PUBLIC_KEY = "BB7rRYqgsXEmd2PKj4rhazxsgYRyxqY0GvUMVRo1zB7dekjLPCg3M0PLUAEHjT_bcMwQ2n7djOvEjNTO10elfxg";
+const SERVER = "https://mnmchzyptqpjmugxnvkt.supabase.co";
+const PUBLIC_KEY = "sb_publishable_ZPjQblsvVzyTzkooljjNqA_RmXFSzuS";
+const VAPID_PUBLIC_KEY = "BPnyQ1dSRIdIHg9cwSNb8uxOvrixNqjNxr-etIy4utoyftUYptzHex7t__RuKm2J4UfUM74uJS0SZwmMo7nN2tU";
 const SESSION = "revisions-admin.session";
 const PHOTO_SIDE = 640;
 
@@ -157,7 +157,7 @@ function sendCard(messages) {
       return;
     }
     const message = { kind: form.kind.value, title: title.disabled ? "Message" : title.value.trim(), body: text.value.trim() };
-    change(send, () => call("/rest/v1/revision_messages", { method: "POST", body: message }), "C'est envoyé.");
+    change(send, () => call("/rest/v1/messages", { method: "POST", body: message }), "C'est envoyé.");
   });
   const sent = messages.map(({ kind: sentKind, title: sentTitle, body, sent_at, seen_at }) =>
     row(sentKind === "star" ? `Étoile : ${sentTitle} ${body}` : body, `Envoyé le ${when(sent_at)}, ${seen_at ? `reçu le ${when(seen_at)}` : "pas encore reçu"}`));
@@ -166,8 +166,8 @@ function sendCard(messages) {
 
 function usesCard(uses) {
   const waiting = uses.filter((use) => !use.given_at).length;
-  return card("Tickets utilisés", waiting ? `${waiting} à donner` : null, rows(uses.map(({ id, reward, used_at, given_at }) => {
-    const give = button("Donné", () => change(give, () => call(`/rest/v1/reward_uses?id=eq.${id}`, { method: "PATCH", body: { given_at: new Date().toISOString() } }), "C'est noté."));
+  return card("Tickets utilisés", waiting ? `${waiting} à donner` : null, rows(uses.map(({ stars, reward, used_at, given_at }) => {
+    const give = button("Donné", () => change(give, () => call(`/rest/v1/ticket_uses?stars=eq.${stars}`, { method: "PATCH", body: { given_at: new Date().toISOString() } }), "C'est noté."));
     return row(reward, given_at ? `Donné le ${when(given_at)}` : `Utilisé le ${when(used_at)}`, given_at ? null : give);
   }), "Aucun ticket utilisé pour l'instant."));
 }
@@ -185,8 +185,8 @@ async function reduced(file) {
 async function savePhoto(file) {
   const photo = await reduced(file);
   const path = `${crypto.randomUUID()}.${photo.type === "image/png" ? "png" : "jpg"}`;
-  await call(`/storage/v1/object/revision-rewards/${path}`, { method: "POST", body: photo });
-  return `${SERVER}/storage/v1/object/public/revision-rewards/${path}`;
+  await call(`/storage/v1/object/rewards/${path}`, { method: "POST", body: photo });
+  return `${SERVER}/storage/v1/object/public/rewards/${path}`;
 }
 
 function rewardForm(reward) {
@@ -202,7 +202,7 @@ function rewardForm(reward) {
       const file = form.photo.files[0];
       const photo = file ? await savePhoto(file) : reward?.photo ?? null;
       const saved = { stars: Number(form.stars.value), name: form.elements.name.value.trim() || null, photo };
-      await call("/rest/v1/revision_rewards", { method: "POST", body: saved, headers: { prefer: "resolution=merge-duplicates" } });
+      await call("/rest/v1/rewards", { method: "POST", body: saved, headers: { prefer: "resolution=merge-duplicates" } });
     }, "Récompense enregistrée.");
   });
   return form;
@@ -218,7 +218,7 @@ function rewardsCard(rewards, starCount) {
 
 function devicesCard(devices) {
   return card("Appareils", null, rows(devices.map(({ token_hash, label, approved, shares, created_at }) => {
-    const accept = button("Accepter", () => change(accept, () => call(`/rest/v1/revision_devices?token_hash=eq.${token_hash}`, { method: "PATCH", body: { approved: true } }), "Appareil accepté."));
+    const accept = button("Accepter", () => change(accept, () => call(`/rest/v1/devices?token_hash=eq.${token_hash}`, { method: "PATCH", body: { approved: true } }), "Appareil accepté."));
     const state = shares ? "Relié, progression partagée" : "Relié";
     return row(label, approved ? state : `Demande du ${when(created_at)}`, approved ? null : accept);
   }), "Aucun appareil relié pour l'instant."));
@@ -242,7 +242,7 @@ async function alertsCard(alerts) {
     }
     change(accept, async () => {
       const { endpoint, keys } = (await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: VAPID_PUBLIC_KEY })).toJSON();
-      await call("/rest/v1/reward_alerts", { method: "POST", body: { endpoint, ...keys, approved: true }, headers: { prefer: "resolution=merge-duplicates" } });
+      await call("/rest/v1/alerts", { method: "POST", body: { endpoint, ...keys }, headers: { prefer: "resolution=merge-duplicates" } });
     }, "Ce téléphone recevra les notifications.");
   }, "btn");
   return card("Notifications", null, el("div", { class: "actions" }, accept));
@@ -258,11 +258,11 @@ async function render() {
     return;
   }
   const [messages, rewards, uses, devices, alerts] = await Promise.all([
-    read("revision_messages?order=sent_at.desc"),
-    read("revision_rewards?order=stars"),
-    read("reward_uses?order=used_at.desc"),
-    read("revision_devices?select=token_hash,label,approved,shares,created_at&order=created_at.desc"),
-    read("reward_alerts?select=endpoint"),
+    read("messages?order=sent_at.desc"),
+    read("rewards?order=stars"),
+    read("ticket_uses?order=used_at.desc"),
+    read("devices?select=token_hash,label,approved,shares,created_at&order=created_at.desc"),
+    read("alerts?select=endpoint"),
   ]);
   const starCount = messages.filter(({ kind }) => kind === "star").length;
   page.append(

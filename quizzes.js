@@ -1572,6 +1572,7 @@ export const QUIZZES = {
     questions: [
       {
         base: true,
+        lab: "neu-trace",
         q: "L'engramme…",
         options: [
           "est une trace mnésique : le marquage d'un réseau de neurones",
@@ -1585,6 +1586,7 @@ export const QUIZZES = {
         src: "diapos 45-52 (figure 11) · « synapse de Hebb » dans le sommaire",
       },
       {
+        lab: "neu-trace",
         q: "La plasticité morphologique post-lésionnelle (chez l'adulte)…",
         options: [
           "a été étudiée en lésant le cervelet",
@@ -1598,6 +1600,7 @@ export const QUIZZES = {
         src: "diapos 55-56 (figure 12)",
       },
       {
+        lab: "neu-trace",
         q: "L'effet de l'environnement…",
         options: [
           "on compare des élevages en cage individuelle, sociale ou complexe",
@@ -1611,6 +1614,7 @@ export const QUIZZES = {
         src: "diapos 57-59 (figure 13)",
       },
       {
+        lab: "neu-fixer",
         q: "Blocage de la synthèse protéique (Bourtchouladze et al., 1998)…",
         options: [
           "l'anisomycine bloque la synthèse protéique",
@@ -1625,6 +1629,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-fixer",
         q: "La neurogenèse chez l'adulte…",
         options: [
           "le BrdU, analogue de la thymine, marque les cellules qui se divisent",
@@ -1638,6 +1643,7 @@ export const QUIZZES = {
         src: "diapos 67-69",
       },
       {
+        lab: "neu-fixer",
         q: "Van Praag et al. (1999), souris adultes…",
         options: [
           "l'activité physique (non stressante) augmente la neurogenèse et la survie neuronale",
@@ -1651,37 +1657,39 @@ export const QUIZZES = {
         src: "diapo 70",
       },
       {
+        id: "1jy740r",
+        lab: "neu-fixer",
         q: "Gould et al. (1999), conditionnement du clignement chez le rat…",
         options: [
           "un conditionnement à la trace est comparé à un conditionnement au délai",
           "un apprentissage hippocampo-dépendant améliore la survie des nouveaux neurones",
-          "le groupe contrôle ne reçoit aucun stimulus",
+          "le groupe contrôle non apparié (unpaired) ne reçoit aucun stimulus",
           "le BrdU est injecté après le conditionnement, pour mesurer la prolifération",
           "le conditionnement au délai est la tâche hippocampo-dépendante",
         ],
         answer: [0, 1],
-        why: "C : le groupe contrôle reçoit les mêmes stimuli, mais non appariés (unpaired). D : le marquage BrdU est fait avant le conditionnement, pour mesurer l'effet sur la survie. E : c'est la trace qui dépend de l'hippocampe.",
+        why: "C : il reçoit les mêmes stimuli, mais jamais liés l'un à l'autre. D : le marquage BrdU est fait avant le conditionnement, pour mesurer l'effet sur la survie. E : c'est la trace qui dépend de l'hippocampe.",
         src: "diapo 71",
       },
-      { base: true, q: "La théorie de Hebb (1949)…", options: ["dit qu'une information active toujours les mêmes neurones et les mêmes synapses", "dit que l'activation répétée de ces synapses les modifie", "date de 1998", "explique que la mémoire se trouve dans un seul neurone", "fonde l'idée de plasticité synaptique"], answer: [0, 1, 4], why: "C : 1998, c'est Bourtchouladze et al. D : c'est un réseau de neurones, pas un neurone.", src: "diapos 43-52" },
-      { base: true, q: "La plasticité synaptique peut être…", options: ["morphologique : le nombre ou la forme des synapses change", "fonctionnelle : un neurone active l'autre plus ou moins facilement", "seulement présente avant la naissance", "uniquement liée à la fatigue", "étudiée par des changements structuraux comme la neurogenèse"], answer: [0, 1, 4], why: "C : elle existe aussi chez l'adulte. D : la fatigue n'est pas un apprentissage.", src: "diapos 43-71" },
-      { q: "Un même ensemble de neurones…", options: ["peut coder plusieurs informations", "code toujours une seule information", "diffère selon l'information par ses synapses", "ne peut pas être réactivé", "se trouve toujours dans le cervelet"], answer: [0, 2], why: "B : la diapo montre une info A et une info B sur les mêmes neurones. D : le rappel réactive le réseau. E : l'engramme est un réseau (hippocampe, néocortex, cervelet…).", src: "diapos 47-52" },
-      { q: "Après une lésion de la voie perforante…", options: ["les cellules granulaires perdent des entrées", "la voie commissurale / associative pousse de nouvelles branches", "la récupération est plus forte si la lésion a lieu jeune", "il n'y a aucune réorganisation chez l'adulte", "la voie perforante vient du cervelet"], answer: [0, 1, 2], why: "D : elle est plus faible chez l'adulte, mais présente. E : la voie perforante vient du cortex entorhinal.", src: "diapos 55-56" },
-      { q: "L'expérience de Turner et Greenough (1985)…", options: ["compare des rats élevés en cage individuelle, sociale ou complexe", "dure 40 semaines d'élevage", "montre que le milieu enrichi modifie la forme des neurones", "porte sur l'Aplysie", "montre que le milieu n'a aucun effet"], answer: [0, 1, 2], why: "D : ce sont des rongeurs. E : c'est l'inverse.", src: "diapos 57-58" },
-      { base: true, q: "La période critique…", options: ["est un moment du développement où il faut recevoir les bons stimuli", "s'illustre par le chaton élevé devant des barreaux verticaux, qui détecte mal l'horizontal", "dure toute la vie", "concerne seulement la mémoire procédurale", "est un effet de la fatigue visuelle"], answer: [0, 1], why: "C : elle est limitée au développement. Le chaton a une bonne vue, mais son cerveau n'a pas appris à traiter l'horizontal.", src: "notes du 30/09" },
-      { q: "Dans l'expérience de Bourtchouladze et al. (1998)…", options: ["on associe un son et un contexte à un choc électrique", "l'anisomycine bloque la synthèse des protéines", "on mesure ensuite la peur conditionnée", "l'anisomycine améliore la mémoire", "l'injection juste après l'apprentissage abîme la rétention à long terme"], answer: [0, 1, 2, 4], why: "D : elle l'abîme. L'effet dépend aussi du moment de l'injection.", src: "diapos 65-66" },
-      { q: "Pour mesurer la neurogenèse adulte…", options: ["on injecte du BrdU, qui prend la place de la thymine dans l'ADN", "le BrdU marque les cellules qui se divisent", "on regarde tout de suite pour la prolifération, quelques semaines plus tard pour la survie", "on compte les neurones au microscope sans marquage", "le BrdU marque les synapses renforcées"], answer: [0, 1, 2], why: "D : sans marquage, on ne distingue pas les nouveaux neurones. E : il marque l'ADN des cellules qui se divisent.", src: "diapos 67-68" },
-      { q: "Les nouveaux neurones de l'adulte naissent…", options: ["dans la zone sous-granulaire (SGZ) de l'hippocampe", "dans le cervelet", "dans le cortex préfrontal", "dans la voie perforante", "dans l'aplysie seulement"], answer: [0], why: "La diapo 67 la situe dans l'hippocampe, près de CA1 et CA3.", src: "diapo 67" },
-      { q: "Kempermann et al. (1997)…", options: ["comparent des souris adultes en milieu standard ou enrichi", "montrent que le milieu enrichi augmente la survie des nouveaux neurones", "étudient le clignement de l'œil", "comparent des souris qui courent ou nagent", "utilisent le BrdU"], answer: [0, 1, 4], why: "C : le clignement, c'est Gould et al. (1999). D : la course et la nage, c'est Van Praag et al. (1999).", src: "diapos 68-69" },
-      { q: "Gould et al. (1999), conditionnement du clignement chez le rat…", options: ["dans le protocole à la trace, 500 ms séparent la fin du son et le choc", "200 essais par jour pendant 4 jours", "le groupe contrôle reçoit les mêmes stimuli, mais non appariés", "seule la tâche qui dépend de l'hippocampe améliore la survie neuronale", "le délai est la tâche qui dépend de l'hippocampe"], answer: [0, 1, 2, 3], why: "E : c'est la trace qui dépend de l'hippocampe. Le BrdU est injecté avant l'apprentissage : on mesure la survie.", src: "diapo 71" },
-      { q: "Van Praag et al. (1999) comparent des souris adultes…", options: ["témoins", "qui courent dans une roue", "en milieu enrichi", "qui apprennent un labyrinthe aquatique ou qui nagent", "privées de sommeil"], answer: [0, 1, 2, 3], why: "Résultat : la course augmente la naissance et la survie des neurones ; le milieu enrichi, la survie.", src: "diapo 70" },
-      { q: "La synthèse protéique…", options: ["comprend la transcription et la traduction", "est bloquée par l'anisomycine", "est nécessaire pour fixer un souvenir à long terme", "est surtout nécessaire à la mémoire à court terme", "se mesure avec le BrdU"], answer: [0, 1, 2], why: "D : la mémoire à court terme n'est pas touchée par le blocage. E : le BrdU marque les cellules qui se divisent.", src: "diapos 60-66" },
-      { q: "Bourtchouladze et al. (1998) testent l'anisomycine…", options: ["injectée juste après le conditionnement, puis tests à différents délais", "injectée plus ou moins tard, avec un test 24 h après", "seulement avant l'apprentissage", "sur des souris qui nagent", "sans aucun groupe contrôle"], answer: [0, 1], why: "Résultat : la rétention à long terme est abîmée, et l'effet dépend du moment de l'injection.", src: "diapo 66" },
-      { q: "Leggio et al. (2005)…", options: ["comparent un environnement enrichi et un environnement standard", "montrent un effet de l'environnement sur les neurones", "montrent que l'environnement n'a aucun effet", "travaillent sur l'Aplysie", "étudient la synthèse protéique"], answer: [0, 1], why: "Avec Turner et Greenough (1985), ils montrent que le milieu enrichi modifie la forme des neurones.", src: "diapo 59" },
-      { q: "Dans le protocole de Kempermann et al. (1997)…", options: ["des souris adultes vivent en milieu standard ou enrichi dès J0", "on injecte du BrdU chaque jour", "on met à mort une partie des animaux tout de suite (prolifération) et les autres 4 semaines plus tard (survie)", "on mesure le clignement de l'œil", "on lèse le fornix"], answer: [0, 1, 2], why: "D : c'est Gould et al. (1999). E : c'est Packard et al. (1989).", src: "diapo 68" },
-      { q: "D'après Van Praag et al. (1999)…", options: ["une activité physique non stressante augmente la neurogenèse", "elle augmente aussi la survie des nouveaux neurones", "le milieu enrichi augmente la survie", "la nage augmente la neurogenèse autant que la course", "l'apprentissage du labyrinthe aquatique supprime la neurogenèse"], answer: [0, 1, 2], why: "Les groupes : contrôle, course, enrichi, apprentissage du labyrinthe aquatique, nage. Seules la course et l'enrichissement sont cités comme efficaces.", src: "diapo 70" },
-      { q: "L'engramme mnésique…", options: ["peut se trouver dans plusieurs structures : hippocampe, néocortex, cervelet", "est le marquage d'un réseau de neurones", "se réactive en entier à partir d'une partie de l'information", "se limite à une seule synapse", "disparaît quand on se rappelle le souvenir"], answer: [0, 1, 2], why: "D : c'est un réseau. E : se rappeler, c'est réactiver le réseau.", src: "diapos 45-52" },
-      { q: "Le lien entre le CM1 et l'étude de Gould et al. (1999) :", options: ["la trace est un conditionnement où une pause sépare le SN et le SI", "à la trace, le sujet doit garder une trace du SN : l'hippocampe est sollicité", "au délai, SN et SI se chevauchent", "le délai améliore davantage la survie des nouveaux neurones", "la trace est un apprentissage non associatif"], answer: [0, 1, 2], why: "D : c'est la trace, tâche hippocampo-dépendante, qui améliore la survie. E : c'est un conditionnement classique, donc associatif.", src: "diapo 71 · CM1" },
+      { id: "5zwclq", base: true, lab: "neu-trace", q: "La théorie de Hebb (1949)…", options: ["dit qu'une information active toujours les mêmes neurones et les mêmes synapses", "dit que l'activation répétée de ces synapses les modifie", "date de 1998", "explique que la mémoire se trouve dans un seul neurone", "repose sur la plasticité synaptique"], answer: [0, 1, 4], why: "C : 1998, c'est Bourtchouladze et al. D : c'est un réseau de neurones, pas un neurone.", src: "diapos 43-52" },
+      { base: true, lab: "neu-trace", q: "La plasticité synaptique peut être…", options: ["morphologique : le nombre ou la forme des synapses change", "fonctionnelle : un neurone active l'autre plus ou moins facilement", "seulement présente avant la naissance", "uniquement liée à la fatigue", "étudiée par des changements structuraux comme la neurogenèse"], answer: [0, 1, 4], why: "C : elle existe aussi chez l'adulte. D : la fatigue n'est pas un apprentissage.", src: "diapos 43-71" },
+      { lab: "neu-trace", q: "Un même ensemble de neurones…", options: ["peut coder plusieurs informations", "code toujours une seule information", "diffère selon l'information par ses synapses", "ne peut pas être réactivé", "se trouve toujours dans le cervelet"], answer: [0, 2], why: "B : la diapo montre une info A et une info B sur les mêmes neurones. D : le rappel réactive le réseau. E : l'engramme est un réseau (hippocampe, néocortex, cervelet…).", src: "diapos 47-52" },
+      { lab: "neu-trace", q: "Après une lésion de la voie perforante…", options: ["les cellules granulaires perdent des entrées", "la voie commissurale / associative pousse de nouvelles branches", "la récupération est plus forte si la lésion a lieu jeune", "il n'y a aucune réorganisation chez l'adulte", "la voie perforante vient du cervelet"], answer: [0, 1, 2], why: "D : elle est plus faible chez l'adulte, mais présente. E : la voie perforante vient du cortex entorhinal.", src: "diapos 55-56" },
+      { lab: "neu-trace", q: "L'expérience de Turner et Greenough (1985)…", options: ["compare des rats élevés en cage individuelle, sociale ou complexe", "dure 40 semaines d'élevage", "montre que le milieu enrichi modifie la forme des neurones", "porte sur l'Aplysie", "montre que le milieu n'a aucun effet"], answer: [0, 1, 2], why: "D : ce sont des rongeurs. E : c'est l'inverse.", src: "diapos 57-58" },
+      { base: true, lab: "neu-trace", q: "La période critique…", options: ["est un moment du développement où il faut recevoir les bons stimuli", "s'illustre par le chaton élevé devant des barreaux verticaux, qui détecte mal l'horizontal", "dure toute la vie", "concerne seulement la mémoire procédurale", "est un effet de la fatigue visuelle"], answer: [0, 1], why: "C : elle est limitée au développement. Le chaton a une bonne vue, mais son cerveau n'a pas appris à traiter l'horizontal.", src: "notes du 30/09" },
+      { lab: "neu-fixer", q: "Dans l'expérience de Bourtchouladze et al. (1998)…", options: ["on associe un son et un contexte à un choc électrique", "l'anisomycine bloque la synthèse des protéines", "on mesure ensuite la peur conditionnée", "l'anisomycine améliore la mémoire", "l'injection juste après l'apprentissage abîme la rétention à long terme"], answer: [0, 1, 2, 4], why: "D : elle l'abîme. L'effet dépend aussi du moment de l'injection.", src: "diapos 65-66" },
+      { lab: "neu-fixer", q: "Pour mesurer la neurogenèse adulte…", options: ["on injecte du BrdU, qui prend la place de la thymine dans l'ADN", "le BrdU marque les cellules qui se divisent", "on regarde tout de suite pour la prolifération, quelques semaines plus tard pour la survie", "on compte les neurones au microscope sans marquage", "le BrdU marque les synapses renforcées"], answer: [0, 1, 2], why: "D : sans marquage, on ne distingue pas les nouveaux neurones. E : il marque l'ADN des cellules qui se divisent.", src: "diapos 67-68" },
+      { lab: "neu-fixer", q: "Les nouveaux neurones de l'adulte naissent…", options: ["dans la zone sous-granulaire (SGZ) de l'hippocampe", "dans le cervelet", "dans le cortex préfrontal", "dans la voie perforante", "dans l'aplysie seulement"], answer: [0], why: "La diapo 67 la situe dans l'hippocampe, près de CA1 et CA3.", src: "diapo 67" },
+      { lab: "neu-fixer", q: "Kempermann et al. (1997)…", options: ["comparent des souris adultes en milieu standard ou enrichi", "montrent que le milieu enrichi augmente la survie des nouveaux neurones", "étudient le clignement de l'œil", "comparent des souris qui courent ou nagent", "utilisent le BrdU"], answer: [0, 1, 4], why: "C : le clignement, c'est Gould et al. (1999). D : la course et la nage, c'est Van Praag et al. (1999).", src: "diapos 68-69" },
+      { lab: "neu-fixer", q: "Gould et al. (1999), conditionnement du clignement chez le rat…", options: ["dans le protocole à la trace, 500 ms séparent la fin du son et le choc", "200 essais par jour pendant 4 jours", "le groupe contrôle reçoit les mêmes stimuli, mais non appariés", "seule la tâche qui dépend de l'hippocampe améliore la survie neuronale", "le délai est la tâche qui dépend de l'hippocampe"], answer: [0, 1, 2, 3], why: "E : c'est la trace qui dépend de l'hippocampe. Le BrdU est injecté avant l'apprentissage : on mesure la survie.", src: "diapo 71" },
+      { lab: "neu-fixer", q: "Van Praag et al. (1999) comparent des souris adultes…", options: ["témoins", "qui courent dans une roue", "en milieu enrichi", "qui apprennent un labyrinthe aquatique ou qui nagent", "privées de sommeil"], answer: [0, 1, 2, 3], why: "Résultat : la course augmente la naissance et la survie des neurones ; le milieu enrichi, la survie.", src: "diapo 70" },
+      { lab: "neu-fixer", q: "La synthèse protéique…", options: ["comprend la transcription et la traduction", "est bloquée par l'anisomycine", "est nécessaire pour fixer un souvenir à long terme", "est surtout nécessaire à la mémoire à court terme", "se mesure avec le BrdU"], answer: [0, 1, 2], why: "D : la mémoire à court terme n'est pas touchée par le blocage. E : le BrdU marque les cellules qui se divisent.", src: "diapos 60-66" },
+      { lab: "neu-fixer", q: "Bourtchouladze et al. (1998) testent l'anisomycine…", options: ["injectée juste après le conditionnement, puis tests à différents délais", "injectée plus ou moins tard, avec un test 24 h après", "seulement avant l'apprentissage", "sur des souris qui nagent", "sans aucun groupe contrôle"], answer: [0, 1], why: "Résultat : la rétention à long terme est abîmée, et l'effet dépend du moment de l'injection.", src: "diapo 66" },
+      { lab: "neu-trace", q: "Leggio et al. (2005)…", options: ["comparent un environnement enrichi et un environnement standard", "montrent un effet de l'environnement sur les neurones", "montrent que l'environnement n'a aucun effet", "travaillent sur l'Aplysie", "étudient la synthèse protéique"], answer: [0, 1], why: "Avec Turner et Greenough (1985), ils montrent que le milieu enrichi modifie la forme des neurones.", src: "diapo 59" },
+      { lab: "neu-fixer", q: "Dans le protocole de Kempermann et al. (1997)…", options: ["des souris adultes vivent en milieu standard ou enrichi dès J0", "on injecte du BrdU chaque jour", "on met à mort une partie des animaux tout de suite (prolifération) et les autres 4 semaines plus tard (survie)", "on mesure le clignement de l'œil", "on lèse le fornix"], answer: [0, 1, 2], why: "D : c'est Gould et al. (1999). E : c'est Packard et al. (1989).", src: "diapo 68" },
+      { lab: "neu-fixer", q: "D'après Van Praag et al. (1999)…", options: ["une activité physique non stressante augmente la neurogenèse", "elle augmente aussi la survie des nouveaux neurones", "le milieu enrichi augmente la survie", "la nage augmente la neurogenèse autant que la course", "l'apprentissage du labyrinthe aquatique supprime la neurogenèse"], answer: [0, 1, 2], why: "Les groupes : contrôle, course, enrichi, apprentissage du labyrinthe aquatique, nage. Seules la course et l'enrichissement sont cités comme efficaces.", src: "diapo 70" },
+      { lab: "neu-trace", q: "L'engramme mnésique…", options: ["peut se trouver dans plusieurs structures : hippocampe, néocortex, cervelet", "est le marquage d'un réseau de neurones", "se réactive en entier à partir d'une partie de l'information", "se limite à une seule synapse", "disparaît quand on se rappelle le souvenir"], answer: [0, 1, 2], why: "D : c'est un réseau. E : se rappeler, c'est réactiver le réseau.", src: "diapos 45-52" },
+      { id: "7hd9fi", lab: "neu-fixer", q: "Le lien entre le CM1 et l'étude de Gould et al. (1999) :", options: ["la trace est un conditionnement où une pause sépare le SN et le SI", "à la trace, le sujet doit garder une trace du SN : l'hippocampe est sollicité", "au délai, il n'y a pas de pause entre le SN et le SI", "le délai améliore davantage la survie des nouveaux neurones", "la trace est un apprentissage non associatif"], answer: [0, 1, 2], why: "D : c'est la trace, tâche hippocampo-dépendante, qui améliore la survie. E : c'est un conditionnement classique, donc associatif.", src: "diapo 71 · CM1" },
     ],
   },
 

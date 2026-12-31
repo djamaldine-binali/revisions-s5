@@ -3,6 +3,7 @@ import cloche from "./cloche.js";
 import complots from "./complots.js";
 import conditions from "./conditions.js";
 import droite from "./droite.js";
+import fixer from "./fixer.js";
 import gain from "./gain.js";
 import groupes from "./groupes.js";
 import habitude from "./habitude.js";
@@ -13,6 +14,7 @@ import memoires from "./memoires.js";
 import moderation from "./moderation.js";
 import parents from "./parents.js";
 import plusieurs from "./plusieurs.js";
+import trace from "./trace.js";
 
 // In the order of the courses.
 export const LABS = {
@@ -20,6 +22,8 @@ export const LABS = {
   "neu-habitude": habitude,
   "neu-liste": liste,
   "neu-memoires": memoires,
+  "neu-trace": trace,
+  "neu-fixer": fixer,
   "sta-droite": droite,
   "sta-lien": lien,
   "sta-groupes": groupes,

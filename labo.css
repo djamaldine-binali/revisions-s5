@@ -125,6 +125,8 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
 .lesson .bar .btn, .lesson .bar .btn2:not(.square) { min-width: 156px; }
 
 @media (max-width: 599px) {
+  .lab-again { padding: 0; font-size: 14px; }
+  .lesson .bar .btn { padding: 0 14px; }
   .lab-graph .dot .core { r: 5px; stroke-width: 1.5; }
   .lab-graph .dot.small .core { r: 3.5px; stroke-width: 1; }
   .lab-graph .thumb { r: 11px; }

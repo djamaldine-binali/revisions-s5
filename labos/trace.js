@@ -28,7 +28,7 @@ const MEMORIES = {
 const SPROUT = { young: 4.6, adult: 1.7 };
 
 // Turner and Greenough (1985), slide 58: thousands of synapses per neuron.
-const CAGES = [["alone", "seule", 7.8], ["pair", "à deux", 8.4], ["rich", "enrichie", 9.6]];
+const CAGES = [["alone", "seule", 7.7], ["pair", "à deux", 8.3], ["rich", "enrichie", 9.6]];
 
 const cages = (open) => ({
   id: "cages",
@@ -70,7 +70,8 @@ export default {
           ${term("model", "Une synapse", "", "La jonction entre deux neurones. C'est là que le message passe.")}`,
         () => `<p>À force d'être actifs ensemble, A et B renforcent leur synapse. C'est la <strong>théorie de Hebb, 1949</strong>.</p>
           <p>Pour lui, une même information active toujours les mêmes neurones et les mêmes synapses. Les activer souvent finit par les modifier.</p>
-          ${term("model", "La plasticité synaptique", "", "Une synapse se modifie avec l'expérience, durablement.")}`,
+          ${term("model", "La plasticité synaptique", "", "Une synapse se modifie avec l'expérience, durablement.")}
+          <p>La théorie de Hebb <strong>repose</strong> dessus : si les synapses ne changeaient pas, elle ne tiendrait pas.</p>`,
       ],
     },
     sorting({
@@ -104,7 +105,7 @@ export default {
       tap: ({ recalled }, input) => { recalled.push(input); },
       ready: ({ recalled }) => recalled.includes("S1") && recalled.includes("S3"),
       show: (state) => { state.recalled = ["S1", "S3"]; },
-      beats: [() => `<p>Tout le réseau se rallume. <strong>Une partie de l'information suffit</strong> à retrouver le souvenir entier : une odeur de crêpes, et toute la scène chez ta grand-mère revient.</p>
+      beats: [() => `<p>S2 et S4 restent éteints : ces stimuli ne sont pas là. Mais tout le reste du réseau se rallume. <strong>Une partie de l'information suffit</strong> à retrouver le souvenir entier : une odeur de crêpes, et toute la scène chez ta grand-mère revient.</p>
         ${term("model", "Le rappel", "", "Réactiver le réseau. Il ne disparaît pas quand on s'en sert.")}`],
     },
     {
@@ -157,7 +158,7 @@ export default {
         () => `${term("model", "Le bourgeonnement", "", "La voie restée intacte pousse de nouvelles branches vers la place libre.")}
           <p>C'est très fort chez le <strong>jeune</strong>, plus faible mais <strong>présent chez l'adulte</strong>. Le cerveau change donc de forme après une lésion : c'est la plasticité morphologique <strong>post-lésionnelle</strong>.</p>`,
         () => `<p>Les noms à retenir :</p>
-          <ul class="lab-points"><li><strong>cellules granulaires</strong> : celles qui perdent des entrées ;</li><li><strong>voie perforante</strong> : elle vient du <strong>cortex entorhinal</strong>, la région voisine. C'est elle qu'on coupe ;</li><li><strong>voie commissurale / associative</strong> : elle vient de l'hippocampe lui-même. C'est elle qui bourgeonne.</li></ul>
+          <ul class="lab-points"><li><strong>cellules granulaires</strong> : celles qui perdent des entrées ;</li><li><strong>voie perforante</strong> : elle vient du <strong>cortex entorhinal</strong>, la région voisine. C'est elle qu'on coupe ;</li><li><strong>voie commissurale / associative</strong> : elle vient de l'hippocampe, du même côté et de l'autre côté. C'est elle qui bourgeonne.</li></ul>
           ${aside("Dessin simplifié, d'après la figure 12 du cours.")}`,
       ],
     },
@@ -171,10 +172,10 @@ export default {
       live: (state) => (state.cages.length ? "<p>En milliers de synapses par neurone.</p>" : ""),
       beats: [
         () => `${term("model", "Le milieu enrichi", "", "La cage complexe : plusieurs rats, des objets, des échelles, des jeux.")}
-          <p>C'est là qu'il y a le plus de synapses par neurone, puis dans la cage à deux (« sociale »), puis dans la cage seule (« individuelle »).</p>
+          <p>C'est là qu'il y a le plus de synapses par neurone, puis dans la cage à deux (« sociale »), puis dans la cage seule (« individuelle »). La différence nette, c'est la cage complexe contre les deux autres.</p>
           <p>L'étude est de <strong>Turner et Greenough, 1985</strong>, dans le cortex occipital, celui de la vision.</p>`,
-        () => `<p><strong>Leggio et al., 2005</strong> comparent un milieu enrichi et un milieu standard. Au microscope, les neurones du milieu enrichi portent plus d'<strong>épines</strong>, les petites bosses où se font les synapses.</p>
-          <p>C'est donc le milieu <strong>enrichi</strong> qui développe l'<strong>arborisation</strong>, c'est-à-dire les branches du neurone, et pas le milieu appauvri.</p>
+        () => `<p><strong>Leggio et al., 2005</strong> comparent, chez le rat, un milieu enrichi et un milieu standard. Au microscope, les neurones du milieu enrichi portent plus d'<strong>épines</strong>, les petites bosses où se font les synapses.</p>
+          <p>Le milieu <strong>enrichi</strong> développe aussi l'<strong>arborisation</strong>, c'est-à-dire les branches du neurone. Le milieu appauvri, non.</p>
           ${aside("Nombres lus sur le graphique du cours, à peu près.")}`,
       ],
     },

@@ -1,6 +1,6 @@
 // Pieces shared by several lessons: random-looking but fixed data, and choices in a table.
 
-import { area, box, disc, line, text } from "./figure.js";
+import { area, box, card, disc, line, text } from "./figure.js";
 import { clamp } from "./text.js";
 
 // Share of a normal distribution below z (Abramowitz and Stegun, 7.1.26).
@@ -79,6 +79,16 @@ export const choose = (state, target) => {
   const [key, value] = target.split(":");
   state[key] = value;
 };
+
+// Cards to compare, one after the other. The state lists what was seen in `compared`.
+export const choices = (key, asked, cards, { tone = "model", w = 126 } = {}) => cards.map(([value, label, at]) => card(value, label, at, { w, h: 46, tone, tap: `${key}:${value}`, on: asked === value }));
+
+export const comparing = (key, values, step) => ({
+  tap: (state, target) => { choose(state, target); state.compared.push(target); },
+  ready: ({ compared }) => values.every((value) => compared.includes(`${key}:${value}`)),
+  show: (state) => { state[key] = values.at(-1); state.compared.push(...values.map((value) => `${key}:${value}`)); },
+  ...step,
+});
 
 // A step where each sentence gets one of the names proposed.
 export const sorting = ({ rows, names, ...step }) => ({

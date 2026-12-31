@@ -146,19 +146,19 @@ export const PLAN = [
     { s: "mep", text: "CM4 : la validité + TD6", learn: "CM4", links: [doc("mep-cm4", "Fiche CM4"), mod("resource", 5124020, "CM 4"), mod("resource", 5172111, "TD 6"), quiz("mep-d", "Mini-examen")] },
     { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), quiz("mep-e", "Mini-examen")] },
   ] },
-  { date: "2026-12-31", note: "Finir la clinique et la renforcer.", tasks: [
-    { s: "cli", tag: "2e tour", text: "CM1 et TD1 : le normal et la folie", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-td1", "Fiche TD1"), quiz("cli-a-quiz", "Quiz CM1"), quiz("cli-c-quiz", "Quiz TD1")] },
-    { s: "cli", tag: "2e tour", text: "CM2 : les aliénistes", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz CM2")] },
-    { s: "cli", tag: "2e tour", text: "CM3 : l'approche phénoménologique", links: [doc("cli-cm3", "Fiche CM3"), quiz("cli-d-quiz", "Quiz CM3")] },
-    { s: "cli", tag: "2e tour", text: "Les textes : les auteurs à citer, puis les lignes de correction", links: [doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes"), quiz("cli-e-court", "Réponses courtes sur les textes"), section(1450920, "Lignes de correction")] },
-    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur papier, puis la copie rédigée pour comparer", links: [quiz("cli-examen-1", "Examen blanc 1"), doc("cli-textes", "Fiche des textes"), mod("resource", 4758517, "Anciens sujets")] },
-  ] },
-  { date: "2027-01-01", note: "Bonne année ! Toute la neuro aujourd'hui. Points négatifs à l'examen : dans le doute, ne coche pas.", tasks: [
+  { date: "2026-12-31", note: "Toute la neuro aujourd'hui. Points négatifs à l'examen : dans le doute, ne coche pas.", tasks: [
     { s: "neu", tag: "2e tour", text: "Les apprentissages, diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "La mémoire, diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "Vidéos 1a et 1b : le cerveau se transforme, diapos 43 à 71", links: [doc("neu-vid1", "Fiche vidéos 1a et 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet, le QCM d'entraînement d'AMeTICE, puis toutes les questions ratées", links: [quiz("neu", "Quiz complet"), mod("quiz", 5032011, "QCM d'entraînement"), quiz("a-revoir-neu", "À revoir")] },
+  ] },
+  { date: "2027-01-01", note: "Bonne année ! Toute la clinique aujourd'hui : l'examen est lundi.", tasks: [
+    { s: "cli", tag: "2e tour", text: "CM1 et TD1 : le normal et la folie", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-td1", "Fiche TD1"), quiz("cli-a-quiz", "Quiz CM1"), quiz("cli-c-quiz", "Quiz TD1")] },
+    { s: "cli", tag: "2e tour", text: "CM2 : les aliénistes", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz CM2")] },
+    { s: "cli", tag: "2e tour", text: "CM3 : l'approche phénoménologique", links: [doc("cli-cm3", "Fiche CM3"), quiz("cli-d-quiz", "Quiz CM3")] },
+    { s: "cli", tag: "2e tour", text: "Les textes : les auteurs à citer, puis les lignes de correction", links: [doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes"), quiz("cli-e-court", "Réponses courtes sur les textes"), section(1450920, "Lignes de correction")] },
+    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur papier, puis la copie rédigée pour comparer", links: [quiz("cli-examen-1", "Examen blanc 1"), doc("cli-textes", "Fiche des textes"), mod("resource", 4758517, "Anciens sujets")] },
   ] },
   { date: "2027-01-02", note: "Toute la PPO aujourd'hui.", tasks: [
     { s: "ppo", tag: "2e tour", text: "CM1 et TD1 : la psychologie sociale appliquée", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz")] },

@@ -1112,6 +1112,7 @@ export const QUIZZES = {
     questions: [
       {
         base: true,
+        lab: "neu-cloche",
         q: "Dans le conditionnement classique…",
         options: [
           "le SI déclenche naturellement la RI",
@@ -1125,6 +1126,7 @@ export const QUIZZES = {
         src: "diapos 2-3 · fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Conditionnement au délai et à la trace…",
         options: [
           "au délai, le SI arrive alors que le SN est encore présent",
@@ -1139,6 +1141,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-cloche",
         q: "Le conditionnement opérant…",
         options: [
           "modifie la probabilité d'apparition d'un comportement en fonction de ses conséquences",
@@ -1153,6 +1156,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-habitude",
         q: "L'habituation…",
         options: [
           "est d'autant plus rapide que le stimulus est fort",
@@ -1167,6 +1171,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-habitude",
         q: "La sensibilisation…",
         options: [
           "est l'augmentation d'une réponse après un stimulus sensibilisant",
@@ -1180,6 +1185,7 @@ export const QUIZZES = {
         src: "diapo 12",
       },
       {
+        lab: "neu-habitude",
         q: "Les expériences de Carew et Kandel (1974) sur l'Aplysie…",
         options: [
           "utilisent un jet d'eau comme stimulus test",
@@ -1193,6 +1199,7 @@ export const QUIZZES = {
         src: "diapos 10-11 et 16",
       },
       {
+        lab: "neu-habitude",
         q: "Hagbarth et Kugelberg (1958)…",
         options: [
           "ont étudié le réflexe abdominal chez l'humain",
@@ -1206,6 +1213,7 @@ export const QUIZZES = {
         src: "diapos 7 et 13 · fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "L'apprentissage par observation…",
         options: [
           "est aussi appelé apprentissage social",
@@ -1220,6 +1228,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-cloche",
         q: "Un apprentissage, au sens du cours…",
         options: ["est une modification durable du comportement ou des connaissances", "est dû à l'expérience", "peut s'expliquer par la fatigue", "peut être associatif ou non associatif", "suppose toujours une récompense"],
         answer: [0, 1, 3],
@@ -1227,6 +1236,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Dans l'expérience de Pavlov, avant l'apprentissage…",
         options: ["la viande est un SI", "la salivation à la viande est une RI", "la cloche est un SC", "la cloche ne déclenche pas de salivation", "la salivation à la cloche est une RC"],
         answer: [0, 1, 3],
@@ -1234,6 +1244,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Une punition négative…",
         options: ["retire quelque chose", "diminue le comportement", "ajoute quelque chose de désagréable", "augmente le comportement", "relève du conditionnement opérant"],
         answer: [0, 1, 4],
@@ -1241,6 +1252,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Le rat qui appuie sur un levier pour obtenir de la nourriture…",
         options: ["est actif : son action provoque la conséquence", "illustre le conditionnement classique", "reçoit un renforcement positif", "appuiera plus souvent sur le levier", "apprend un lien entre deux stimuli sans rien faire"],
         answer: [0, 2, 3],
@@ -1248,6 +1260,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-habitude",
         q: "Dans l'expérience du réflexe abdominal enregistré par EMG…",
         options: ["on stimule un point A toutes les 30 s", "le muscle finit par ne plus répondre au point A", "le muscle ne répond plus non plus au point B", "la réponse au point B montre que ce n'est pas de la fatigue", "on observe une sensibilisation"],
         answer: [0, 1, 3],
@@ -1255,6 +1268,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-habitude",
         q: "Le recouvrement spontané…",
         options: ["fait revenir la réaction après une pause sans stimulation", "est provoqué par un stimulus nouveau", "s'observe quand le sursaut revient après 3 jours sans le son", "est la même chose que la déshabituation", "est plus lent quand l'habituation est robuste"],
         answer: [0, 2, 4],
@@ -1262,6 +1276,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-habitude",
         q: "La sensibilisation…",
         options: ["demande deux stimuli, un ST et un SS", "est plus forte quand le SS est intense", "dure indéfiniment", "est un apprentissage associatif", "chez l'humain, est plus forte et plus longue après 10 chocs qu'après 3"],
         answer: [0, 1, 4],
@@ -1269,6 +1284,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-habitude",
         q: "Chez l'Aplysie…",
         options: ["un jet d'eau provoque le retrait des branchies", "le retrait faiblit quand le jet d'eau est répété", "après un choc électrique, elle retire davantage ses branchies au jet d'eau", "le choc électrique est le stimulus test", "il s'agit d'un vertébré marin"],
         answer: [0, 1, 2],
@@ -1276,6 +1292,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "L'apprentissage social repose sur…",
         options: ["l'observation de ce que fait l'autre", "l'imitation de son comportement", "l'observation des conséquences de son action", "l'association d'une cloche et de nourriture", "l'habituation au comportement de l'autre"],
         answer: [0, 1, 2],
@@ -1283,20 +1300,21 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Dans le conditionnement sans chevauchement (contiguïté)…",
         options: ["le SI arrive juste quand le SN s'arrête", "une pause sépare la fin du SN et le SI", "le SN et le SI se chevauchent puis s'arrêtent ensemble", "le diaporama peut l'appeler « délai 2 »", "il s'agit d'un protocole de conditionnement opérant"],
         answer: [0, 3],
         why: "B : c'est le conditionnement à la trace. C : c'est le conditionnement au délai. E : ces trois protocoles relèvent du conditionnement classique.",
         src: "fiche CM1",
       },
-      { q: "Le conditionnement opérant est aussi appelé…", options: ["instrumental", "skinnérien, ou de type R (type II)", "thorndikien, ou par essai-erreur", "pavlovien", "de type I"], answer: [0, 1, 2], why: "D et E : c'est le conditionnement classique.", src: "diapo 4 · fiche CM1" },
-      { q: "La loi de l'effet de Thorndike dit que…", options: ["un comportement suivi d'une conséquence satisfaisante se renforce", "un comportement puni disparaît toujours aussitôt", "la conséquence d'un comportement change sa probabilité", "seul le stimulus inconditionnel compte", "elle ne concerne que l'humain"], answer: [0, 2], why: "B : la punition diminue le comportement, mais pas forcément « aussitôt » ni « toujours ». E : le conditionnement opérant concerne toutes les espèces.", src: "notes du Drive · fiche CM1" },
-      { q: "Dans la boîte de Skinner…", options: ["un rat appuie sur un levier pour obtenir de la nourriture", "un pigeon donne un coup de bec sur un carré lumineux pour obtenir de la nourriture", "le sujet est passif", "la nourriture arrive avant toute action", "c'est un exemple de conditionnement classique"], answer: [0, 1], why: "C, D et E : c'est le conditionnement classique, où le sujet n'a rien à faire.", src: "diapo 5 · notes du Drive" },
-      { q: "Pour mesurer une sensibilisation…", options: ["la réaction de départ au stimulus test doit être faible", "sinon, on ne pourrait pas mesurer de hausse (effet plafond)", "il faut un stimulus sensibilisant", "le stimulus test doit être de même nature que le stimulus sensibilisant", "il faut une réaction de départ maximale"], answer: [0, 1, 2], why: "D : ils peuvent être de nature différente (jet d'eau et choc). E : c'est l'inverse.", src: "notes du Drive · fiche CM1" },
-      { q: "Après une sensibilisation, si l'on continue à présenter le stimulus test seul…", options: ["la sensibilisation diminue avec le temps", "la réaction peut finir par s'habituer", "la réaction augmente sans fin", "on obtient un conditionnement classique", "la réaction devient une RC"], answer: [0, 1], why: "C : elle diminue. D, E : il n'y a pas d'association entre deux stimuli.", src: "notes du Drive · fiche CM1" },
-      { q: "Dans l'expérience de la boîte transparente (Crawford et Spence, 1939, vidéo du cours)…", options: ["le chimpanzé saute les gestes inutiles et va droit à la porte", "l'enfant reproduit tous les gestes, même inutiles", "l'enfant saute les gestes inutiles", "le chimpanzé n'arrive pas à ouvrir la boîte", "il s'agit d'un apprentissage non associatif"], answer: [0, 1], why: "C et D : le résultat est inversé. E : c'est un apprentissage social, par observation.", src: "vidéo du cours · fiche CM1" },
-      { q: "Dans le conditionnement classique au délai…", options: ["le SI arrive pendant que le SN est encore présent", "les deux stimuli s'arrêtent ensemble", "une pause sépare la fin du SN et le SI", "le sujet doit garder une trace du SN pendant la pause", "l'association est facile à établir"], answer: [0, 1, 4], why: "C et D : c'est le conditionnement à la trace.", src: "diapo 3 · fiche CM1" },
-      { q: "Le recouvrement spontané et la déshabituation…", options: ["font tous deux revenir la réaction", "le recouvrement demande seulement du temps sans stimulation", "la déshabituation demande un autre stimulus, souvent nouveau ou intense", "sont la même chose", "sont des formes de sensibilisation"], answer: [0, 1, 2], why: "D : ils diffèrent par ce qui fait revenir la réaction. E : ce sont des propriétés de l'habituation.", src: "diapo 6 · fiche CM1" },
+      { lab: "neu-cloche", q: "Le conditionnement opérant est aussi appelé…", options: ["instrumental", "skinnérien, ou de type R (type II)", "thorndikien, ou par essai-erreur", "pavlovien", "de type I"], answer: [0, 1, 2], why: "D et E : c'est le conditionnement classique.", src: "diapo 4 · fiche CM1" },
+      { lab: "neu-cloche", q: "La loi de l'effet de Thorndike dit que…", options: ["un comportement suivi d'une conséquence satisfaisante se renforce", "un comportement puni disparaît toujours aussitôt", "la conséquence d'un comportement change sa probabilité", "seul le stimulus inconditionnel compte", "elle ne concerne que l'humain"], answer: [0, 2], why: "B : la punition diminue le comportement, mais pas forcément « aussitôt » ni « toujours ». E : le conditionnement opérant concerne toutes les espèces.", src: "notes du Drive · fiche CM1" },
+      { lab: "neu-cloche", q: "Dans la boîte de Skinner…", options: ["un rat appuie sur un levier pour obtenir de la nourriture", "un pigeon donne un coup de bec sur un carré lumineux pour obtenir de la nourriture", "le sujet est passif", "la nourriture arrive avant toute action", "c'est un exemple de conditionnement classique"], answer: [0, 1], why: "C, D et E : c'est le conditionnement classique, où le sujet n'a rien à faire.", src: "diapo 5 · notes du Drive" },
+      { lab: "neu-habitude", q: "Pour mesurer une sensibilisation…", options: ["la réaction de départ au stimulus test doit être faible", "sinon, on ne pourrait pas mesurer de hausse (effet plafond)", "il faut un stimulus sensibilisant", "le stimulus test doit être de même nature que le stimulus sensibilisant", "il faut une réaction de départ maximale"], answer: [0, 1, 2], why: "D : ils peuvent être de nature différente (jet d'eau et choc). E : c'est l'inverse.", src: "notes du Drive · fiche CM1" },
+      { lab: "neu-habitude", q: "Après une sensibilisation, si l'on continue à présenter le stimulus test seul…", options: ["la sensibilisation diminue avec le temps", "la réaction peut finir par s'habituer", "la réaction augmente sans fin", "on obtient un conditionnement classique", "la réaction devient une RC"], answer: [0, 1], why: "C : elle diminue. D, E : il n'y a pas d'association entre deux stimuli.", src: "notes du Drive · fiche CM1" },
+      { lab: "neu-cloche", q: "Dans l'expérience de la boîte transparente (Crawford et Spence, 1939, vidéo du cours)…", options: ["le chimpanzé saute les gestes inutiles et va droit à la porte", "l'enfant reproduit tous les gestes, même inutiles", "l'enfant saute les gestes inutiles", "le chimpanzé n'arrive pas à ouvrir la boîte", "il s'agit d'un apprentissage non associatif"], answer: [0, 1], why: "C et D : le résultat est inversé. E : c'est un apprentissage social, par observation.", src: "vidéo du cours · fiche CM1" },
+      { lab: "neu-cloche", q: "Dans le conditionnement classique au délai…", options: ["le SI arrive pendant que le SN est encore présent", "les deux stimuli s'arrêtent ensemble", "une pause sépare la fin du SN et le SI", "le sujet doit garder une trace du SN pendant la pause", "l'association est facile à établir"], answer: [0, 1, 4], why: "C et D : c'est le conditionnement à la trace.", src: "diapo 3 · fiche CM1" },
+      { lab: "neu-habitude", q: "Le recouvrement spontané et la déshabituation…", options: ["font tous deux revenir la réaction", "le recouvrement demande seulement du temps sans stimulation", "la déshabituation demande un autre stimulus, souvent nouveau ou intense", "sont la même chose", "sont des formes de sensibilisation"], answer: [0, 1, 2], why: "D : ils diffèrent par ce qui fait revenir la réaction. E : ce sont des propriétés de l'habituation.", src: "diapo 6 · fiche CM1" },
     ],
   },
 

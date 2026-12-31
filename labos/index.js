@@ -1,9 +1,11 @@
 import blocs from "./blocs.js";
+import cloche from "./cloche.js";
 import complots from "./complots.js";
 import conditions from "./conditions.js";
 import droite from "./droite.js";
 import gain from "./gain.js";
 import groupes from "./groupes.js";
+import habitude from "./habitude.js";
 import lecture from "./lecture.js";
 import lien from "./lien.js";
 import moderation from "./moderation.js";
@@ -12,6 +14,8 @@ import plusieurs from "./plusieurs.js";
 
 // In the order of the courses.
 export const LABS = {
+  "neu-cloche": cloche,
+  "neu-habitude": habitude,
   "sta-droite": droite,
   "sta-lien": lien,
   "sta-groupes": groupes,

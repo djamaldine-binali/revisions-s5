@@ -49,7 +49,7 @@ const SERIES = { three: [60, 48, 30, 16, 6, 0, 0], ten: [70, 65, 58, 50, 42, 34,
 export default {
   title: "S'habituer, ou s'alarmer",
   course: "CM1",
-  scope: "l'habituation et la sensibilisation, du mollusque à l'humain",
+  scope: "les apprentissages non associatifs (habituation, sensibilisation)",
   quiz: "neu-a",
   start: () => ({ jets: 1, point: false, tried: [], given: false, shocks: null, seenShocks: [], level: 30, sorted: {} }),
   steps: [

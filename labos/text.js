@@ -40,3 +40,5 @@ export const recap = (scene, top, entries) => ({
   scene,
   beats: [() => `${top}<dl class="lab-list">${entries.map(([tone, sign, name, text]) => `<div class="${tone}"><dt><span class="lab-sign">${sign}</span>${name}</dt><dd>${text}</dd></div>`).join("")}</dl>`],
 });
+
+export const lowerFirst = (words) => words.charAt(0).toLowerCase() + words.slice(1);

@@ -3,7 +3,7 @@ import { cheer, cheerText } from "./cheer.js";
 import { badge, celebrate, dragStar, dye, followMouse, placedStar, splash, star, twinkle, wonCard } from "./stars.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { EXAMS } from "./exams.js";
-import { LABS, mountLab } from "./labo.js";
+import { LABS, labName, labNumber, lowerFirst, mountLab } from "./labo.js";
 import { DOC_PAGES, DOC_VERSION } from "./docs/pages.js";
 import { GLOSSARY } from "./docs/glossary.js";
 import { ME, OPENING, CLOSING, PARTS } from "./trame.js";
@@ -119,10 +119,6 @@ function daysBetween(from, to) {
 
 function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
-}
-
-function lowerFirst(text) {
-  return text.charAt(0).toLowerCase() + text.slice(1);
 }
 
 function longDate(key) {
@@ -332,10 +328,11 @@ function linkHref(link, task) {
   return link.url;
 }
 
-const ARTICLES = { Fiche: "la", Diaporama: "le", Trame: "la", CM: "le", TD: "le", Vidéo: "la", Biblio: "la", Consigne: "la", Examen: "l'", QCM: "le", Page: "la", Labo: "le" };
+const ARTICLES = { Fiche: "la", Diaporama: "le", Trame: "la", CM: "le", TD: "le", Vidéo: "la", Biblio: "la", Consigne: "la", Examen: "l'", QCM: "le", Page: "la" };
 
 function openLabel(link) {
   if (link.quiz) return EXAMS[link.quiz] ? "Faire l'examen blanc" : `Faire ${quizName(link.quiz)}`;
+  if (link.lab) return `Ouvrir le ${lowerFirst(labNumber(link.lab))}`;
   const article = ARTICLES[link.label.split(" ")[0]];
   if (!article) return `Ouvrir ${link.label}`;
   const label = lowerFirst(link.label);
@@ -348,7 +345,7 @@ function linkInfo(link) {
   if (QUIZZES[link.quiz]) return quizSize(QUIZZES[link.quiz]);
   if (link.quiz?.startsWith("a-revoir")) return "Tes questions à revoir";
   if (link.quiz) return "quiz complet";
-  if (link.lab) return `Leçon à manipuler, ${LABS[link.lab].steps.length} étapes`;
+  if (link.lab) return `${capitalize(LABS[link.lab].scope)}, en ${LABS[link.lab].steps.length} étapes`;
   if (link.page) return "Dans l'app";
   return "AMeTICE";
 }
@@ -810,7 +807,7 @@ function renderQuizList(main) {
     return foldCard(subject, blot(subject, 28), SUBJECTS[subject], total ? `${total} questions` : plural(parts.length, "exercice", "exercices"),
       el("div", { class: "kv", style: "border-bottom: 1px solid var(--line)" }, el("span", { class: "k" }, "Examen"), el("span", { class: "v" }, capitalize(EXAM_FORMATS[subject]))),
       Object.entries(LABS).filter(([, lab]) => QUIZZES[lab.quiz].subject === subject).map(([id, lab]) => el("a", { class: "li", href: `#labo/${id}` },
-        el("span", { class: "txt" }, el("span", { class: "t2 one", style: "font-weight: 600" }, `Labo : ${lowerFirst(lab.title)}`), el("span", { class: "t1" }, `${lab.course}, ${lab.scope}`)),
+        el("span", { class: "txt" }, el("span", { class: "t2", style: "font-weight: 600" }, labName(id)), el("span", { class: "t1" }, `${lab.course}, ${lab.scope}`)),
         el("span", { class: "end" }, `${lab.steps.length} étapes`),
         icon("chevron", "chev"),
       )),
@@ -1089,7 +1086,7 @@ function renderLab(main, id) {
     );
     if (focused) bar.querySelector(`[data-focus="${focused}"]`)?.focus({ preventScroll: true });
   };
-  main.replaceChildren(topbar("#aujourdhui", `Labo : ${lowerFirst(lab.title)}`, `${SUBJECTS[QUIZZES[lab.quiz].subject]} · ${lab.course}`), host, el("div", { class: "bar" }, bar));
+  main.replaceChildren(topbar("#aujourdhui", lab.title, `${labNumber(id)} · ${SUBJECTS[QUIZZES[lab.quiz].subject]} · ${lab.course}`), host, el("div", { class: "bar" }, bar));
   const lesson = mountLab(host, id, update);
 }
 

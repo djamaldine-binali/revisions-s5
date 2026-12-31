@@ -19,6 +19,7 @@ import plusieurs from "./plusieurs.js";
 import synapse from "./synapse.js";
 import trace from "./trace.js";
 import volume from "./volume.js";
+import { lowerFirst } from "./text.js";
 
 // In the order of the courses.
 export const LABS = {
@@ -44,3 +45,11 @@ export const LABS = {
   "sta-moderation": moderation,
   "sta-complots": complots,
 };
+
+// « Labo 2 sur 3 » when several labs share a session.
+export function labNumber(id) {
+  const session = Object.keys(LABS).filter((other) => LABS[other].quiz === LABS[id].quiz);
+  return session.length > 1 ? `Labo ${session.indexOf(id) + 1} sur ${session.length}` : "Labo";
+}
+
+export const labName = (id) => `${labNumber(id)} : ${lowerFirst(LABS[id].title)}`;

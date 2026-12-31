@@ -94,12 +94,12 @@ export const PLAN = [
   { date: "2026-12-18", kind: "exam", subjects: ["ter"], title: "Oral du TER", note: "Sur Zoom, au créneau du groupe. Pas de stage ni de révision aujourd'hui." },
   { date: "2026-12-19", tasks: [
     { s: "cli", text: "CM2 : les grandes conceptions aliénistes", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b-court", "Réponses courtes"), quiz("cli-b", "Mini-examen")] },
-    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
+    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
   { date: "2026-12-20", tasks: [
     { s: "ppo", text: "CM1 + TD1 : psychologie sociale appliquée, le stage", learn: "CM1 + TD1", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz pour retenir"), quiz("ppo-a", "Mini-examen")] },
-    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
+    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
     { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c-court", "Réponses courtes"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-21", tasks: [
@@ -109,12 +109,12 @@ export const PLAN = [
   ] },
   { date: "2026-12-22", tasks: [
     { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d-court", "Réponses courtes"), quiz("cli-d", "Mini-examen")] },
-    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
+    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
   { date: "2026-12-23", tasks: [
     { s: "ppo", text: "CM1 + TD1 : psychologie sociale appliquée, le stage", learn: "CM1 + TD1", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz pour retenir"), quiz("ppo-a", "Mini-examen")] },
-    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
+    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
     { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2"), quiz("soc-b", "Mini-examen")] },
   ] },
   { date: "2026-12-24", note: "Deux séances seulement, c'est le réveillon.", tasks: [
@@ -147,8 +147,8 @@ export const PLAN = [
     { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), quiz("mep-e", "Mini-examen")] },
   ] },
   { date: "2026-12-31", note: "Toute la neuro aujourd'hui. Points négatifs à l'examen : dans le doute, ne coche pas.", tasks: [
-    { s: "neu", tag: "2e tour", text: "Les apprentissages, diapos 1 à 18", links: [doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
-    { s: "neu", tag: "2e tour", text: "La mémoire, diapos 19 à 41", links: [doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
+    { s: "neu", tag: "2e tour", text: "Les apprentissages, diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
+    { s: "neu", tag: "2e tour", text: "La mémoire, diapos 19 à 41", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "Vidéos 1a et 1b : le cerveau se transforme, diapos 43 à 71", links: [doc("neu-vid1", "Fiche vidéos 1a et 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet, le QCM d'entraînement d'AMeTICE, puis toutes les questions ratées", links: [quiz("neu", "Quiz complet"), mod("quiz", 5032011, "QCM d'entraînement"), quiz("a-revoir-neu", "À revoir")] },

@@ -1,6 +1,6 @@
 import { arrow, card, line, text } from "./figure.js";
 import { aside, B, live, miss, model, number, recap, result, term } from "./text.js";
-import { choice, choose, thirdVariable } from "./scenes.js";
+import { choice, choose, sorting, thirdVariable } from "./scenes.js";
 
 const truth = (link, tappable = true) => ({
   id: "truth",
@@ -63,23 +63,15 @@ export default {
           ${aside("Tester une médiation, c'est le CM6. Il n'est pas à l'examen.")}`,
       ],
     },
-    {
+    sorting({
       title: "Quand, ou pourquoi ?",
       ask: "Classe chaque phrase.",
-      scene: ({ sorted }) => ({
-        id: "sentences",
-        table: {
-          words: true,
-          rows: SENTENCES.map(([key, sentence, right]) => [sentence, choice(sorted, key, "when", "quand", right === "when"), choice(sorted, key, "why", "pourquoi", right === "why")]),
-        },
-      }),
-      tap: ({ sorted }, target) => choose(sorted, target),
-      ready: ({ sorted }) => SENTENCES.every(([key, , right]) => sorted[key] === right),
-      show: ({ sorted }) => { for (const [key, , right] of SENTENCES) sorted[key] = right; },
+      rows: SENTENCES,
+      names: [["when", "quand"], ["why", "pourquoi"]],
       beats: [() => `<p>« surtout si », « sauf si », « chez » annoncent une <strong>modération</strong> : l'effet change selon le cas.</p>
         <p>« parce que », « en faisant », « à cause de » annoncent une <strong>médiation</strong> : la troisième variable est sur le chemin.</p>
         ${aside("Les phrases sont inventées.")}`],
-    },
+    }),
     {
       title: "Les cigognes apportent-elles les bébés ?",
       ask: "Agrandis le village.",

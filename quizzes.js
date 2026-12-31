@@ -1112,6 +1112,7 @@ export const QUIZZES = {
     questions: [
       {
         base: true,
+        lab: "neu-cloche",
         q: "Dans le conditionnement classique…",
         options: [
           "le SI déclenche naturellement la RI",
@@ -1125,20 +1126,23 @@ export const QUIZZES = {
         src: "diapos 2-3 · fiche CM1",
       },
       {
+        id: "1xaa2km",
+        lab: "neu-cloche",
         q: "Conditionnement au délai et à la trace…",
         options: [
           "au délai, le SI arrive alors que le SN est encore présent",
           "à la trace, un intervalle sépare la fin du SN et l'arrivée du SI",
           "à la trace, SN et SI commencent exactement en même temps",
-          "dans la classification de Zola et Squire, le conditionnement classique au délai fait partie de la mémoire non déclarative",
+          "au délai, le SN et le SI peuvent s'arrêter en même temps",
           "à la trace, la durée de l'intervalle n'a aucune influence",
         ],
         answer: [0, 1, 3],
         why: "C : c'est l'inverse, une pause sépare les deux. E : la durée de la pause influence l'apprentissage, le sujet doit garder une trace du SN.",
-        src: "diapo 3 et diapo 23 (Zola et Squire, 1996)",
+        src: "diapo 3 · fiche CM1",
       },
       {
         base: true,
+        lab: "neu-cloche",
         q: "Le conditionnement opérant…",
         options: [
           "modifie la probabilité d'apparition d'un comportement en fonction de ses conséquences",
@@ -1153,6 +1157,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-habitude",
         q: "L'habituation…",
         options: [
           "est d'autant plus rapide que le stimulus est fort",
@@ -1167,6 +1172,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-habitude",
         q: "La sensibilisation…",
         options: [
           "est l'augmentation d'une réponse après un stimulus sensibilisant",
@@ -1180,6 +1186,7 @@ export const QUIZZES = {
         src: "diapo 12",
       },
       {
+        lab: "neu-habitude",
         q: "Les expériences de Carew et Kandel (1974) sur l'Aplysie…",
         options: [
           "utilisent un jet d'eau comme stimulus test",
@@ -1193,6 +1200,7 @@ export const QUIZZES = {
         src: "diapos 10-11 et 16",
       },
       {
+        lab: "neu-habitude",
         q: "Hagbarth et Kugelberg (1958)…",
         options: [
           "ont étudié le réflexe abdominal chez l'humain",
@@ -1206,6 +1214,7 @@ export const QUIZZES = {
         src: "diapos 7 et 13 · fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "L'apprentissage par observation…",
         options: [
           "est aussi appelé apprentissage social",
@@ -1220,6 +1229,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-cloche",
         q: "Un apprentissage, au sens du cours…",
         options: ["est une modification durable du comportement ou des connaissances", "est dû à l'expérience", "peut s'expliquer par la fatigue", "peut être associatif ou non associatif", "suppose toujours une récompense"],
         answer: [0, 1, 3],
@@ -1227,6 +1237,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Dans l'expérience de Pavlov, avant l'apprentissage…",
         options: ["la viande est un SI", "la salivation à la viande est une RI", "la cloche est un SC", "la cloche ne déclenche pas de salivation", "la salivation à la cloche est une RC"],
         answer: [0, 1, 3],
@@ -1234,6 +1245,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Une punition négative…",
         options: ["retire quelque chose", "diminue le comportement", "ajoute quelque chose de désagréable", "augmente le comportement", "relève du conditionnement opérant"],
         answer: [0, 1, 4],
@@ -1241,6 +1253,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Le rat qui appuie sur un levier pour obtenir de la nourriture…",
         options: ["est actif : son action provoque la conséquence", "illustre le conditionnement classique", "reçoit un renforcement positif", "appuiera plus souvent sur le levier", "apprend un lien entre deux stimuli sans rien faire"],
         answer: [0, 2, 3],
@@ -1248,13 +1261,16 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
-        q: "Dans l'expérience du réflexe abdominal enregistré par EMG…",
+        id: "122ksfi",
+        lab: "neu-habitude",
+        q: "Réflexe abdominal enregistré par EMG : on stimule un point A de façon répétée, puis un point B…",
         options: ["on stimule un point A toutes les 30 s", "le muscle finit par ne plus répondre au point A", "le muscle ne répond plus non plus au point B", "la réponse au point B montre que ce n'est pas de la fatigue", "on observe une sensibilisation"],
         answer: [0, 1, 3],
-        why: "C : il répond toujours au point B, le point contrôle. E : la réponse diminue : c'est une habituation.",
+        why: "C : il répond toujours au point B, le point contrôle. E : ici, la réponse diminue : c'est une habituation. La sensibilisation de ce réflexe, c'est une autre expérience, avec 3 ou 10 chocs.",
         src: "fiche CM1",
       },
       {
+        lab: "neu-habitude",
         q: "Le recouvrement spontané…",
         options: ["fait revenir la réaction après une pause sans stimulation", "est provoqué par un stimulus nouveau", "s'observe quand le sursaut revient après 3 jours sans le son", "est la même chose que la déshabituation", "est plus lent quand l'habituation est robuste"],
         answer: [0, 2, 4],
@@ -1262,6 +1278,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-habitude",
         q: "La sensibilisation…",
         options: ["demande deux stimuli, un ST et un SS", "est plus forte quand le SS est intense", "dure indéfiniment", "est un apprentissage associatif", "chez l'humain, est plus forte et plus longue après 10 chocs qu'après 3"],
         answer: [0, 1, 4],
@@ -1269,6 +1286,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-habitude",
         q: "Chez l'Aplysie…",
         options: ["un jet d'eau provoque le retrait des branchies", "le retrait faiblit quand le jet d'eau est répété", "après un choc électrique, elle retire davantage ses branchies au jet d'eau", "le choc électrique est le stimulus test", "il s'agit d'un vertébré marin"],
         answer: [0, 1, 2],
@@ -1276,6 +1294,7 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "L'apprentissage social repose sur…",
         options: ["l'observation de ce que fait l'autre", "l'imitation de son comportement", "l'observation des conséquences de son action", "l'association d'une cloche et de nourriture", "l'habituation au comportement de l'autre"],
         answer: [0, 1, 2],
@@ -1283,20 +1302,21 @@ export const QUIZZES = {
         src: "fiche CM1",
       },
       {
+        lab: "neu-cloche",
         q: "Dans le conditionnement sans chevauchement (contiguïté)…",
         options: ["le SI arrive juste quand le SN s'arrête", "une pause sépare la fin du SN et le SI", "le SN et le SI se chevauchent puis s'arrêtent ensemble", "le diaporama peut l'appeler « délai 2 »", "il s'agit d'un protocole de conditionnement opérant"],
         answer: [0, 3],
         why: "B : c'est le conditionnement à la trace. C : c'est le conditionnement au délai. E : ces trois protocoles relèvent du conditionnement classique.",
         src: "fiche CM1",
       },
-      { q: "Le conditionnement opérant est aussi appelé…", options: ["instrumental", "skinnérien, ou de type R (type II)", "thorndikien, ou par essai-erreur", "pavlovien", "de type I"], answer: [0, 1, 2], why: "D et E : c'est le conditionnement classique.", src: "diapo 4 · fiche CM1" },
-      { q: "La loi de l'effet de Thorndike dit que…", options: ["un comportement suivi d'une conséquence satisfaisante se renforce", "un comportement puni disparaît toujours aussitôt", "la conséquence d'un comportement change sa probabilité", "seul le stimulus inconditionnel compte", "elle ne concerne que l'humain"], answer: [0, 2], why: "B : la punition diminue le comportement, mais pas forcément « aussitôt » ni « toujours ». E : le conditionnement opérant concerne toutes les espèces.", src: "notes du Drive · fiche CM1" },
-      { q: "Dans la boîte de Skinner…", options: ["un rat appuie sur un levier pour obtenir de la nourriture", "un pigeon donne un coup de bec sur un carré lumineux pour obtenir de la nourriture", "le sujet est passif", "la nourriture arrive avant toute action", "c'est un exemple de conditionnement classique"], answer: [0, 1], why: "C, D et E : c'est le conditionnement classique, où le sujet n'a rien à faire.", src: "diapo 5 · notes du Drive" },
-      { q: "Pour mesurer une sensibilisation…", options: ["la réaction de départ au stimulus test doit être faible", "sinon, on ne pourrait pas mesurer de hausse (effet plafond)", "il faut un stimulus sensibilisant", "le stimulus test doit être de même nature que le stimulus sensibilisant", "il faut une réaction de départ maximale"], answer: [0, 1, 2], why: "D : ils peuvent être de nature différente (jet d'eau et choc). E : c'est l'inverse.", src: "notes du Drive · fiche CM1" },
-      { q: "Après une sensibilisation, si l'on continue à présenter le stimulus test seul…", options: ["la sensibilisation diminue avec le temps", "la réaction peut finir par s'habituer", "la réaction augmente sans fin", "on obtient un conditionnement classique", "la réaction devient une RC"], answer: [0, 1], why: "C : elle diminue. D, E : il n'y a pas d'association entre deux stimuli.", src: "notes du Drive · fiche CM1" },
-      { q: "Dans l'expérience de la boîte transparente (Crawford et Spence, 1939, vidéo du cours)…", options: ["le chimpanzé saute les gestes inutiles et va droit à la porte", "l'enfant reproduit tous les gestes, même inutiles", "l'enfant saute les gestes inutiles", "le chimpanzé n'arrive pas à ouvrir la boîte", "il s'agit d'un apprentissage non associatif"], answer: [0, 1], why: "C et D : le résultat est inversé. E : c'est un apprentissage social, par observation.", src: "vidéo du cours · fiche CM1" },
-      { q: "Dans le conditionnement classique au délai…", options: ["le SI arrive pendant que le SN est encore présent", "les deux stimuli s'arrêtent ensemble", "une pause sépare la fin du SN et le SI", "le sujet doit garder une trace du SN pendant la pause", "l'association est facile à établir"], answer: [0, 1, 4], why: "C et D : c'est le conditionnement à la trace.", src: "diapo 3 · fiche CM1" },
-      { q: "Le recouvrement spontané et la déshabituation…", options: ["font tous deux revenir la réaction", "le recouvrement demande seulement du temps sans stimulation", "la déshabituation demande un autre stimulus, souvent nouveau ou intense", "sont la même chose", "sont des formes de sensibilisation"], answer: [0, 1, 2], why: "D : ils diffèrent par ce qui fait revenir la réaction. E : ce sont des propriétés de l'habituation.", src: "diapo 6 · fiche CM1" },
+      { lab: "neu-cloche", q: "Le conditionnement opérant est aussi appelé…", options: ["instrumental", "skinnérien, ou de type R (type II)", "thorndikien, ou par essai-erreur", "pavlovien", "de type I"], answer: [0, 1, 2], why: "D et E : c'est le conditionnement classique.", src: "diapo 4 · fiche CM1" },
+      { lab: "neu-cloche", q: "La loi de l'effet de Thorndike dit que…", options: ["un comportement suivi d'une conséquence satisfaisante se renforce", "un comportement puni disparaît toujours aussitôt", "la conséquence d'un comportement change sa probabilité", "seul le stimulus inconditionnel compte", "elle ne concerne que l'humain"], answer: [0, 2], why: "B : la punition diminue le comportement, mais pas forcément « aussitôt » ni « toujours ». E : le conditionnement opérant concerne toutes les espèces.", src: "notes du Drive · fiche CM1" },
+      { lab: "neu-cloche", q: "Dans la boîte de Skinner…", options: ["un rat appuie sur un levier pour obtenir de la nourriture", "un pigeon donne un coup de bec sur un carré lumineux pour obtenir de la nourriture", "le sujet est passif", "la nourriture arrive avant toute action", "c'est un exemple de conditionnement classique"], answer: [0, 1], why: "C, D et E : c'est le conditionnement classique, où le sujet n'a rien à faire.", src: "diapo 5 · notes du Drive" },
+      { lab: "neu-habitude", q: "Pour mesurer une sensibilisation…", options: ["la réaction de départ au stimulus test doit être faible", "sinon, on ne pourrait pas mesurer de hausse (effet plafond)", "il faut un stimulus sensibilisant", "le stimulus test doit être de même nature que le stimulus sensibilisant", "il faut une réaction de départ maximale"], answer: [0, 1, 2], why: "D : ils peuvent être de nature différente (jet d'eau et choc). E : c'est l'inverse.", src: "notes du Drive · fiche CM1" },
+      { lab: "neu-habitude", q: "Après une sensibilisation, si l'on continue à présenter le stimulus test seul…", options: ["la sensibilisation diminue avec le temps", "la réaction peut finir par s'habituer", "la réaction augmente sans fin", "on obtient un conditionnement classique", "la réaction devient une RC"], answer: [0, 1], why: "C : elle diminue. D, E : il n'y a pas d'association entre deux stimuli.", src: "notes du Drive · fiche CM1" },
+      { lab: "neu-cloche", q: "Dans l'expérience de la boîte transparente (Crawford et Spence, 1939, vidéo du cours)…", options: ["le chimpanzé saute les gestes inutiles et va droit à la porte", "l'enfant reproduit tous les gestes, même inutiles", "l'enfant saute les gestes inutiles", "le chimpanzé n'arrive pas à ouvrir la boîte", "il s'agit d'un apprentissage non associatif"], answer: [0, 1], why: "C et D : le résultat est inversé. E : c'est un apprentissage social, par observation.", src: "vidéo du cours · fiche CM1" },
+      { lab: "neu-cloche", q: "Dans le conditionnement classique au délai…", options: ["le SI arrive pendant que le SN est encore présent", "les deux stimuli s'arrêtent ensemble", "une pause sépare la fin du SN et le SI", "le sujet doit garder une trace du SN pendant la pause", "l'association est facile à établir"], answer: [0, 1, 4], why: "C et D : c'est le conditionnement à la trace.", src: "diapo 3 · fiche CM1" },
+      { lab: "neu-habitude", q: "Le recouvrement spontané et la déshabituation…", options: ["font tous deux revenir la réaction", "le recouvrement demande seulement du temps sans stimulation", "la déshabituation demande un autre stimulus, souvent nouveau ou intense", "sont la même chose", "sont des formes de sensibilisation"], answer: [0, 1, 2], why: "D : ils diffèrent par ce qui fait revenir la réaction. E : ce sont des propriétés de l'habituation.", src: "diapo 6 · fiche CM1" },
     ],
   },
 
@@ -1308,6 +1328,7 @@ export const QUIZZES = {
     questions: [
       {
         base: true,
+        lab: "neu-liste",
         q: "La mémoire à court terme (MCT) et à long terme (MLT)…",
         options: [
           "la MCT a une faible capacité : 7 ± 2 éléments (chunks)",
@@ -1321,6 +1342,7 @@ export const QUIZZES = {
         src: "diapo 19",
       },
       {
+        lab: "neu-liste",
         q: "Glanzer et Cunitz (1966), listes de mots chez l'humain…",
         options: [
           "un mot est présenté toutes les 3 secondes",
@@ -1334,6 +1356,7 @@ export const QUIZZES = {
         src: "diapo 20",
       },
       {
+        lab: "neu-liste",
         q: "Kesner et Novak (1982), chez le rat…",
         options: [
           "les rats sains montrent un effet de primauté et un effet de récence",
@@ -1348,6 +1371,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-memoires",
         q: "Dans la dichotomie de la MLT selon Zola et Squire (1996)…",
         options: [
           "la mémoire déclarative comprend la mémoire épisodique et la mémoire sémantique",
@@ -1361,6 +1385,7 @@ export const QUIZZES = {
         src: "diapo 23",
       },
       {
+        lab: "neu-memoires",
         q: "Les sous-types de mémoire…",
         options: [
           "la mémoire épisodique répond à : quoi ? où ? quand ?",
@@ -1374,6 +1399,7 @@ export const QUIZZES = {
         src: "diapo 24",
       },
       {
+        lab: "neu-liste",
         q: "Le patient H.M…",
         options: [
           "s'appelait Henry Gustav Molaison",
@@ -1388,6 +1414,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-liste",
         q: "L'amnésie…",
         options: [
           "antérograde : impossible de former de nouveaux souvenirs",
@@ -1401,6 +1428,7 @@ export const QUIZZES = {
         src: "diapos 25, 28-29 (Baddeley et Warrington, 1970)",
       },
       {
+        lab: "neu-memoires",
         q: "Le dessin en miroir chez des patients amnésiques (Milner, 1962)…",
         options: [
           "leurs erreurs diminuent au fil des 3 jours",
@@ -1414,6 +1442,7 @@ export const QUIZZES = {
         src: "diapos 33-34",
       },
       {
+        lab: "neu-memoires",
         q: "Packard et al. (1989), labyrinthe radial chez le rat…",
         options: [
           "la tâche win-shift est hippocampo-dépendante",
@@ -1427,6 +1456,7 @@ export const QUIZZES = {
         src: "diapos 36-38",
       },
       {
+        lab: "neu-memoires",
         q: "Les geais de Clayton et Dickinson (1998)…",
         options: [
           "se souviennent de ce qu'ils ont caché, où et quand",
@@ -1441,6 +1471,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-liste",
         q: "L'effet de récence…",
         options: ["concerne les mots de fin de liste", "est la trace d'une mémoire à court terme", "concerne les mots de début de liste", "disparaît après un délai chez les témoins", "est absent chez les amnésiques type H.M en rappel immédiat"],
         answer: [0, 1, 3],
@@ -1448,6 +1479,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "D'après le cours, les mots du milieu d'une liste sont moins bien rappelés parce que…",
         options: ["on n'a pas eu le temps de les répéter", "leur durée en mémoire à court terme est dépassée", "les mots suivants perturbent la mémoire à court terme", "ce sont des mots plus difficiles", "ils passent en mémoire procédurale"],
         answer: [0, 1, 2],
@@ -1456,6 +1488,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-memoires",
         q: "La mémoire sémantique…",
         options: ["contient les connaissances générales et les concepts", "n'a pas de repère de temps ni de lieu", "fait partie de la mémoire déclarative", "répond à quoi ? où ? quand ?", "s'exprime sans qu'on puisse la dire"],
         answer: [0, 1, 2],
@@ -1463,6 +1496,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-memoires",
         q: "L'amorçage (priming)…",
         options: ["fait partie de la mémoire non déclarative", "aide à identifier un stimulus vu récemment", "se fait sans qu'on en ait conscience", "est associé au striatum", "suppose qu'on puisse raconter le souvenir"],
         answer: [0, 1, 2],
@@ -1470,6 +1504,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "La consolidation…",
         options: ["désigne les processus qui stabilisent un souvenir", "aide à garder un souvenir à long terme", "fait passer en mémoire à long terme tout ce qui est en mémoire à court terme", "ne concerne que la mémoire procédurale", "est une distinction de nature entre deux mémoires"],
         answer: [0, 1],
@@ -1477,6 +1512,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "Chez les amnésiques type H.M, en rappel immédiat…",
         options: ["l'effet de récence est conservé", "l'effet de primauté est déficitaire", "les mots du milieu sont très mal retenus", "l'effet de récence disparaît", "les résultats sont ceux des témoins"],
         answer: [0, 1, 2],
@@ -1484,6 +1520,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "En rappel différé…",
         options: ["chez les témoins, l'effet de récence disparaît", "chez les témoins, l'effet de primauté reste", "chez les amnésiques, le déficit de primauté est encore plus fort", "chez les témoins, l'effet de primauté disparaît", "chez le rat sain, l'effet de récence se renforce"],
         answer: [0, 1, 2],
@@ -1491,6 +1528,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-liste",
         q: "Dans le labyrinthe à branches chez le rat…",
         options: ["le rat visite des branches par paires pendant l'apprentissage", "au rappel, on ouvre une brèche et on regarde la branche choisie en premier", "sans délai, les scores sont bons pour la 1re et la dernière paire", "avec délai, l'effet de primauté disparaît", "sans délai, les paires du milieu sont au hasard"],
         answer: [0, 1, 2, 4],
@@ -1498,6 +1536,7 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-memoires",
         q: "Pour attribuer un type de mémoire à une structure du cerveau…",
         options: ["une lésion de cette structure doit toucher ce type de mémoire seulement", "il suffit qu'une lésion touche plusieurs mémoires à la fois", "le dessin en miroir en donne un exemple", "on compare un groupe contrôle et un groupe amnésique", "un groupe contrôle est inutile"],
         answer: [0, 2, 3],
@@ -1505,22 +1544,23 @@ export const QUIZZES = {
         src: "fiche CM2",
       },
       {
+        lab: "neu-memoires",
         q: "Dans le dessin en miroir, le jour 2…",
         options: ["dès le 1er essai, il y a beaucoup moins d'erreurs qu'au début du jour 1", "montre que l'apprentissage est gardé 24 h", "relève d'une mémoire à moyen ou long terme", "les amnésiques repartent de zéro", "les erreurs sont plus nombreuses qu'au jour 1"],
         answer: [0, 1, 2],
         why: "D : les amnésiques gardent l'apprentissage procédural d'un jour à l'autre. E : il y en a beaucoup moins.",
         src: "fiche CM2",
       },
-      { q: "Dans l'expérience de Packard et al. (1989), le groupe « sham »…", options: ["subit la même opération que les autres, sans lésion", "sert à vérifier que l'opération seule ne change rien", "a une lésion du fornix", "n'existe pas : il n'y a que deux groupes", "a une lésion du noyau caudé"], answer: [0, 1], why: "Il y a 4 groupes : contrôles, sham, lésion du fornix, lésion du noyau caudé.", src: "diapos 36-38" },
-      { q: "Le fornix…", options: ["est un faisceau de fibres qui sort de l'hippocampe", "est plus simple à couper que de retirer les 2 hippocampes", "fait partie du striatum", "est le siège de la mémoire procédurale", "est lésé chez H.M seulement"], answer: [0, 1], why: "C, D : le striatum (noyau caudé) sous-tend les procédures. E : chez H.M, c'est le lobe temporal médian qui a été retiré.", src: "diapos 36-38" },
-      { q: "Dans la tâche win-stay (Packard et al., 1989)…", options: ["4 bras sur 8 ont de la nourriture et sont éclairés", "la lumière s'éteint une fois le bras visité", "il y a une série d'essais par jour pendant 15 jours", "le rat doit visiter les 8 bras sans revenir dans un bras vide", "c'est une tâche hippocampo-dépendante"], answer: [0, 1, 2], why: "D et E : c'est le win-shift, qui dépend de l'hippocampe. Le win-stay est une procédure (striatum).", src: "diapo 37" },
-      { q: "Résultats de Packard et al. (1989) :", options: ["la lésion du noyau caudé perturbe le win-stay", "la lésion du fornix perturbe le win-shift", "les rats lésés au fornix apprennent le win-stay mieux que les contrôles", "la lésion du noyau caudé perturbe le win-shift", "chaque lésion touche les deux tâches"], answer: [0, 1, 2], why: "D, E : chaque lésion ne touche qu'une tâche : c'est une double dissociation.", src: "diapo 38" },
-      { q: "Chez le geai (Clayton et Dickinson, 1998)…", options: ["il préfère les vers aux cacahuètes", "les vers pourrissent, les cacahuètes non", "quand les vers ont été cachés 4 h avant, 80 % des geais vont d'abord vers une cache de vers", "quand les vers ont 124 h, 0 % commencent par les vers", "il retrouve la nourriture à l'odeur"], answer: [0, 1, 2, 3], why: "E : le sable empêche de sentir la nourriture : il s'en souvient.", src: "diapos 39-41" },
-      { q: "Selon Zola et Squire (1996)…", options: ["le conditionnement au délai passe par l'amygdale (réponse émotionnelle) et le cervelet (muscles)", "les apprentissages non associatifs passent par des voies réflexes", "la mémoire déclarative est associée au système limbique", "l'amorçage est associé au striatum", "la mémoire sémantique est non déclarative"], answer: [0, 1, 2], why: "D : l'amorçage, c'est le néocortex (aires sensorielles) ; le striatum, la procédurale. E : la sémantique est déclarative.", src: "diapo 23" },
-      { q: "L'opération du patient H.M…", options: ["est décrite par Scoville et Milner (1957)", "retire le lobe temporal médian des deux côtés", "concerne Henry Gustav Molaison (1926-2008)", "le guérit de son épilepsie et laisse sa mémoire intacte", "est faite à 17 ans"], answer: [0, 1, 2], why: "D : plus de crises, mais une amnésie antérograde et rétrograde. E : il a 27 ans.", src: "diapos 26-27" },
-      { q: "Chez Glanzer et Cunitz (1966)…", options: ["un mot est présenté toutes les 3 secondes", "en rappel immédiat de 20 mots, on voit primauté et récence", "avec 15 mots et un délai de 30 s, la récence disparaît", "avec un délai de 10 s, la récence s'affaiblit", "avec un délai, c'est la primauté qui disparaît"], answer: [0, 1, 2, 3], why: "E : la primauté (long terme) résiste au délai.", src: "diapo 20" },
-      { q: "Baddeley et Warrington (1970)…", options: ["comparent des témoins et des amnésiques", "utilisent 10 listes de 10 mots, chaque mot présenté 3 s", "testent aussi un rappel différé de 30 s", "montrent que les amnésiques gardent l'effet de récence en rappel immédiat", "travaillent sur des rats"], answer: [0, 1, 2, 3], why: "E : chez le rat, c'est Kesner et Novak (1982).", src: "diapos 28-29" },
-      { q: "Le dessin en miroir (Milner, 1962)…", options: ["comprend une séance de 10 essais par jour pendant 3 jours", "compte comme erreur chaque débordement du tracé", "pose des questions sur les séances 10 minutes après la dernière", "montre que les amnésiques n'apprennent pas le geste", "teste la mémoire sémantique"], answer: [0, 1, 2], why: "D : ils apprennent le geste (procédural intact), mais oublient les séances (épisodique touché).", src: "diapos 33-34" },
+      { lab: "neu-memoires", q: "Dans l'expérience de Packard et al. (1989), le groupe « sham »…", options: ["subit la même opération que les autres, sans lésion", "sert à vérifier que l'opération seule ne change rien", "a une lésion du fornix", "n'existe pas : il n'y a que deux groupes", "a une lésion du noyau caudé"], answer: [0, 1], why: "Il y a 4 groupes : contrôles, sham, lésion du fornix, lésion du noyau caudé.", src: "diapos 36-38" },
+      { lab: "neu-memoires", q: "Le fornix…", options: ["est un faisceau de fibres qui sort de l'hippocampe", "est plus simple à couper que de retirer les 2 hippocampes", "fait partie du striatum", "est le siège de la mémoire procédurale", "est lésé chez H.M seulement"], answer: [0, 1], why: "C, D : le striatum (noyau caudé) sous-tend les procédures. E : chez H.M, c'est le lobe temporal médian qui a été retiré.", src: "diapos 36-38" },
+      { lab: "neu-memoires", q: "Dans la tâche win-stay (Packard et al., 1989)…", options: ["4 bras sur 8 ont de la nourriture et sont éclairés", "la lumière s'éteint une fois le bras visité", "il y a une série d'essais par jour pendant 15 jours", "le rat doit visiter les 8 bras sans revenir dans un bras vide", "c'est une tâche hippocampo-dépendante"], answer: [0, 1, 2], why: "D et E : c'est le win-shift, qui dépend de l'hippocampe. Le win-stay est une procédure (striatum).", src: "diapo 37" },
+      { id: "1ow0re1", lab: "neu-memoires", q: "Résultats de Packard et al. (1989) :", options: ["la lésion du noyau caudé perturbe le win-stay", "la lésion du fornix perturbe le win-shift", "les rats lésés au fornix apprennent le win-stay mieux que les contrôles", "la lésion du noyau caudé perturbe le win-shift", "chaque lésion abîme les deux tâches"], answer: [0, 1, 2], why: "D, E : chaque lésion n'abîme qu'une tâche : c'est une double dissociation.", src: "diapo 38" },
+      { lab: "neu-memoires", q: "Chez le geai (Clayton et Dickinson, 1998)…", options: ["il préfère les vers aux cacahuètes", "les vers pourrissent, les cacahuètes non", "quand les vers ont été cachés 4 h avant, 80 % des geais vont d'abord vers une cache de vers", "quand les vers ont 124 h, 0 % commencent par les vers", "il retrouve la nourriture à l'odeur"], answer: [0, 1, 2, 3], why: "E : le sable empêche de sentir la nourriture : il s'en souvient.", src: "diapos 39-41" },
+      { lab: "neu-memoires", q: "Selon Zola et Squire (1996)…", options: ["le conditionnement au délai passe par l'amygdale (réponse émotionnelle) et le cervelet (muscles)", "les apprentissages non associatifs passent par des voies réflexes", "la mémoire déclarative est associée au système limbique", "l'amorçage est associé au striatum", "la mémoire sémantique est non déclarative"], answer: [0, 1, 2], why: "D : l'amorçage, c'est le néocortex (aires sensorielles) ; le striatum, la procédurale. E : la sémantique est déclarative.", src: "diapo 23" },
+      { lab: "neu-liste", q: "L'opération du patient H.M…", options: ["est décrite par Scoville et Milner (1957)", "retire le lobe temporal médian des deux côtés", "concerne Henry Gustav Molaison (1926-2008)", "le guérit de son épilepsie et laisse sa mémoire intacte", "est faite à 17 ans"], answer: [0, 1, 2], why: "D : plus de crises, mais une amnésie antérograde et rétrograde. E : il a 27 ans.", src: "diapos 26-27" },
+      { lab: "neu-liste", q: "Chez Glanzer et Cunitz (1966)…", options: ["un mot est présenté toutes les 3 secondes", "en rappel immédiat de 20 mots, on voit primauté et récence", "avec 15 mots et un délai de 30 s, la récence disparaît", "avec un délai de 10 s, la récence s'affaiblit", "avec un délai, c'est la primauté qui disparaît"], answer: [0, 1, 2, 3], why: "E : la primauté (long terme) résiste au délai.", src: "diapo 20" },
+      { lab: "neu-liste", q: "Baddeley et Warrington (1970)…", options: ["comparent des témoins et des amnésiques", "utilisent 10 listes de 10 mots, chaque mot présenté 3 s", "testent aussi un rappel différé de 30 s", "montrent que les amnésiques gardent l'effet de récence en rappel immédiat", "travaillent sur des rats"], answer: [0, 1, 2, 3], why: "E : chez le rat, c'est Kesner et Novak (1982).", src: "diapos 28-29" },
+      { lab: "neu-memoires", q: "Le dessin en miroir (Milner, 1962)…", options: ["comprend une séance de 10 essais par jour pendant 3 jours", "compte comme erreur chaque débordement du tracé", "pose des questions sur les séances 10 minutes après la dernière", "montre que les amnésiques n'apprennent pas le geste", "teste la mémoire sémantique"], answer: [0, 1, 2], why: "D : ils apprennent le geste (procédural intact), mais oublient les séances (épisodique touché).", src: "diapos 33-34" },
     ],
   },
 

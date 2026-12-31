@@ -71,8 +71,8 @@ export default {
       show: (state) => { state.shocks = BASE.length; },
       beats: [
         () => `<p>Avec un simple choc toutes les <strong>30 secondes</strong> (15 dans l'expérience à deux voies, S1 et S2, que tu verras plus loin), la réponse est toujours la même. C'est la <strong>ligne de base</strong> : le point de départ.</p>
-          <p>Cette réponse, c'est le PPSE d'un groupe de neurones, ou <strong>potentiel évoqué</strong>. On peut la suivre pendant des <strong>heures</strong>.</p>`,
-        () => `${term("seen", "Le circuit trisynaptique", "", "Le chemin de l'information dans l'hippocampe, en trois relais : gyrus denté, puis CA3, puis CA1.")}
+          <p>Cette réponse, c'est le PPSE d'un groupe de neurones, ou <strong>potentiel évoqué</strong>. On peut la suivre pendant des <strong>heures</strong>. Le choc active ces neurones en même temps, et leurs réponses s'additionnent.</p>`,
+        () => `${term("seen", "Le circuit trisynaptique", "", "Le chemin de l'information dans l'hippocampe, en trois synapses : cortex entorhinal vers gyrus denté, gyrus denté vers CA3, CA3 vers CA1.")}
           <p>C'est dans ce circuit qu'on étudie la suite.</p>`,
       ],
     },
@@ -88,10 +88,11 @@ export default {
         return live(speed === "high" ? model("la réponse reste plus grande") : miss("la réponse reste plus petite"));
       },
       beats: [
-        () => `${term("model", "La PLT", "", "Potentialisation à long terme. Après une stimulation de haute fréquence (SHF), le PPSE augmente pour des heures.")}
+        () => `${term("model", "La PLT", "", "Potentialisation à long terme. Après une stimulation de haute fréquence (SHF), le PPSE augmente, d'environ 40 % ici, pour des heures.")}
           ${term("miss", "La DLT", "", "Dépression à long terme. Après une stimulation de basse fréquence (SBF), le PPSE diminue durablement.")}`,
-        () => `<p>La stimulation de haute fréquence s'appelle le <strong>tétanus</strong> : par exemple <strong>200 Hz pendant 1 seconde</strong>, soit 200 chocs en une seconde. La basse fréquence, c'est par exemple <strong>1 choc par seconde pendant 10 minutes</strong>.</p>
-          <p>« Dépression » n'est pas la maladie : ici, ça veut dire « baisse ». La DLT est normale et utile. L'exemple du cours : <strong>Dudek et Bear, 1992</strong>.</p>
+        () => `<p>La stimulation de haute fréquence s'appelle le <strong>tétanus</strong> : par exemple <strong>200 Hz pendant 1 seconde</strong>, soit 200 chocs en une seconde. Ensuite, on reprend un simple choc toutes les 30 secondes pour mesurer la réponse. La basse fréquence, c'est par exemple <strong>1 choc par seconde pendant 10 minutes</strong>.</p>
+          <p>Une même synapse peut être affaiblie, puis renforcée ensuite.</p>
+          <p>« Dépression » n'est pas la maladie : ici, ça veut dire « baisse ». La DLT est normale et utile. Un autre exemple du cours : <strong>Dudek et Bear, 1992</strong>, basse fréquence pendant 15 minutes.</p>
           ${aside("Courbes simplifiées, d'après celles du cours.")}`,
       ],
     }),
@@ -163,7 +164,8 @@ export default {
         () => `${term("model", "Le glutamate", "", "Le neurotransmetteur de ces synapses. Il se fixe sur les deux récepteurs.")}
           ${term("seen", "Le récepteur AMPA", "", "Il laisse entrer le sodium (Na⁺) et donne le PPSE habituel.")}
           ${term("miss", "Le récepteur NMDA", "", "Il laisse entrer le calcium (Ca²⁺), mais seulement si le neurone qui reçoit est déjà assez actif.")}`,
-        () => `<p>« Assez actif » se dit aussi <strong>assez dépolarisé</strong>. Au repos, un bouchon de magnésium (Mg²⁺) ferme le NMDA. Quand le neurone est dépolarisé, le bouchon saute.</p>
+        () => `<p>« Assez actif » se dit aussi <strong>assez dépolarisé</strong>. Au repos, un bouchon de magnésium (Mg²⁺) ferme le NMDA. Quand le neurone est dépolarisé, le bouchon saute. Il faut donc les deux : le glutamate <strong>et</strong> la dépolarisation.</p>
+          <p>Une fois ouvert, le NMDA laisse aussi entrer du sodium. Mais ce qui compte ici, c'est son calcium.</p>
           <p>Le <strong>GABA</strong> n'a rien à faire ici : c'est un autre produit, que tu verras au prochain labo.</p>`,
       ],
     },
@@ -180,8 +182,8 @@ export default {
       },
       beats: [() => `<p>Même récepteur, même calcium. C'est la <strong>quantité</strong> qui décide :</p>
         <ul class="lab-points"><li>haute fréquence, <strong>beaucoup</strong> de calcium : PLT ;</li><li>basse fréquence, <strong>peu</strong> de calcium : DLT.</li></ul>
-        <p>C'est le <strong>modèle unificateur</strong> de <strong>Michmizos et al., 2011</strong> : un seul mécanisme relie PLT et DLT.</p>
-        <p>Et pour que ça dure ? Après une SHF, le neurone qui reçoit porte <strong>davantage de récepteurs AMPA</strong>. Après une SBF, il en porte moins.</p>
+        <p>C'est le <strong>modèle unificateur</strong> de <strong>Michmizos et al., 2011</strong> : un seul mécanisme relie PLT et DLT. Il y a deux <strong>seuils</strong> : sous le premier, rien ne change ; entre les deux, DLT ; au-dessus du second, PLT.</p>
+        <p>À court terme, les récepteurs AMPA déjà là deviennent plus efficaces (PLT) ou moins efficaces (DLT). À long terme, il y a <strong>davantage de récepteurs AMPA</strong> face à la synapse après une SHF ; après une SBF, ils s'en éloignent.</p>
         ${aside("La forme de la courbe est simplifiée.")}`],
     },
     sorting({
@@ -194,7 +196,7 @@ export default {
         ["bigger", "le PPSE reste plus grand", "ltp"],
       ],
       names: [["ltp", "PLT"], ["ltd", "DLT"]],
-      beats: [() => `<p>Ne confonds pas avec l'Aplysie : l'habituation se voit dans un <strong>réflexe</strong>, la DLT se mesure sur une <strong>synapse</strong>. La PLT et la DLT du cours sont étudiées dans l'<strong>hippocampe</strong>.</p>
+      beats: [() => `<p>Ne confonds pas avec l'Aplysie : l'habituation se voit dans un <strong>réflexe</strong>, la DLT se mesure sur une <strong>synapse</strong>. Et chez l'Aplysie, le calcium entre dans le neurone <strong>présynaptique</strong> ; pour la PLT et la DLT, dans le neurone <strong>postsynaptique</strong>. La PLT et la DLT du cours sont étudiées dans l'<strong>hippocampe</strong>.</p>
         <p>Et retrouve la règle de Hebb : le NMDA s'ouvre quand les deux neurones sont actifs en même temps.</p>`],
     }),
     recap(() => balance(9, undefined), "", [

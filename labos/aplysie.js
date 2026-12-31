@@ -132,7 +132,7 @@ export default {
       show: (state) => { state.shocked = true; },
       live: ({ shocked }) => live(`contraction ${shocked ? model("forte") : seen("normale")}`),
       beats: [
-        () => `<p>C'est la <strong>sensibilisation</strong>. Le choc active un troisième neurone :</p>
+        () => `<p>C'est la <strong>sensibilisation</strong>. Le choc sur la tête active un autre neurone sensoriel, qui active à son tour un interneurone :</p>
           ${term("seen", "L'interneurone L29", "", "Un neurone placé entre deux autres. On le dit facilitateur : il aide le message à passer.")}
           ${term("seen", "La sérotonine", "5-HT", "Le produit que L29 libère sur le neurone sensoriel.")}`,
         () => `<p>Résultat : <strong>plus</strong> de calcium entre, plus de neurotransmetteur sort, le PPSE est plus grand. La contraction est forte.</p>

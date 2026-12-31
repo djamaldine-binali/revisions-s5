@@ -113,7 +113,7 @@ export default {
       live: ({ tried }) => (tried.length ? `<p>${BACK[tried.at(-1)]}</p>` : ""),
       beats: [
         () => `${term("model", "Le recouvrement spontané", "", "On arrête le stimulus assez longtemps. Quand on le présente à nouveau, la réaction est revenue.")}
-          ${term("miss", "La déshabituation", "", "Un autre stimulus, souvent désagréable (« aversif »), fait revenir la réaction au premier, avant que le temps ne l'ait fait.")}`,
+          ${term("miss", "La déshabituation", "", "Un autre stimulus, souvent nocif ou désagréable (« aversif »), fait revenir la réaction au premier, avant que le temps ne l'ait fait.")}`,
         () => `<p>Le résultat est le même, mais pas la cause : <strong>le temps</strong>, ou <strong>un autre stimulus</strong>. C'est un piège classique du QCM. Tous deux sont des propriétés de l'habituation.</p>
           ${term("seen", "La robustesse", "", "Combien de temps l'habituation dure. Si elle est robuste, le recouvrement est plus lent.")}
           ${aside("La hauteur des barres est inventée. Les 3 jours viennent du cours.")}`,
@@ -130,7 +130,7 @@ export default {
       beats: [
         () => `${term("model", "La sensibilisation", "", "Une réponse augmente, parce qu'un autre stimulus est venu avant.")}
           ${term("seen", "Le stimulus test", "ST", "Le jet d'eau, toujours le même. On mesure la réaction qu'il provoque.")}
-          ${term("miss", "Le stimulus sensibilisant", "SS", "Le choc. C'est lui qui augmente la réaction.")}`,
+          ${term("miss", "Le stimulus sensibilisant", "SS", "Le choc, donné sur la queue. C'est lui qui augmente la réaction.")}`,
         () => `<p>Il faut donc <strong>deux stimuli</strong>, et ils peuvent être très différents : de l'eau et de l'électricité. Mais elle n'apprend pas de lien entre eux : c'est aussi <strong>non associatif</strong>.</p>
           <p>Ensuite, l'effet <strong>diminue</strong>. Si on continue le jet d'eau seul, elle finit même par s'y habituer. Plus tard, après une pause, la réaction est revenue à son niveau de départ.</p>`,
       ],
@@ -153,9 +153,9 @@ export default {
       tap: (state, key) => { state.shocks = key; state.seenShocks.push(key); },
       ready: ({ seenShocks }) => seenShocks.includes("three") && seenShocks.includes("ten"),
       show: (state) => { Object.assign(state, { shocks: "ten", seenShocks: ["three", "ten"] }); },
-      beats: [() => `<p>Avec 10 chocs, la réaction dure bien plus <strong>longtemps</strong>.</p>
-        <p>C'est la règle du cours : plus le stimulus sensibilisant est fort, plus la sensibilisation est <strong>forte et durable</strong>.</p>
-        <p>C'est encore Hagbarth et Kugelberg, 1958 : ils ont montré l'habituation <strong>et</strong> la sensibilisation.</p>
+      beats: [() => `<p>Avec 10 chocs, la réaction dure bien plus <strong>longtemps</strong>. Le stimulus test est mécanique, le stimulus sensibilisant est électrique : ils sont de nature différente.</p>
+        <p>C'est la règle du cours : plus le stimulus sensibilisant est fort, plus la sensibilisation est <strong>forte et durable</strong>. Elle l'est donc plus avec 10 chocs qu'avec 3.</p>
+        <p>C'est encore Hagbarth et Kugelberg, 1958 : ils ont montré l'habituation <strong>et</strong> la sensibilisation. Un stimulus intense, ou même des paroles (stimulus verbal), peut aussi sensibiliser ce réflexe.</p>
         ${aside("Les barres montrent l'idée, pas les mesures exactes.")}`],
     },
     {

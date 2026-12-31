@@ -103,7 +103,7 @@ export default {
       ...visiting("litArms", LIT),
       title: "Premier jeu : suis la lumière",
       ask: "4 bras sur 8 sont éclairés et ont de la nourriture. Visite-les.",
-      beats: [() => `<p>La lumière s'éteint une fois le bras visité. Le rat joue chaque jour, pendant <strong>15 jours</strong>.</p>
+      beats: [() => `<p>La lumière s'éteint une fois le bras visité. Le rat fait une série d'essais par jour, pendant <strong>15 jours</strong>.</p>
         ${term("seen", "La tâche win-stay", "", "« Je gagne, je reste » : lumière égale nourriture. Cela devient automatique, donc c'est une mémoire procédurale.")}`],
     },
     {
@@ -121,7 +121,7 @@ export default {
       ...visiting("allArms", ARMS.map((_, i) => i)),
       title: "Deuxième jeu : jamais deux fois",
       ask: "Cette fois, les 8 bras ont de la nourriture. Visite-les tous.",
-      beats: [() => `<p>Ici, les bras visités s'effacent. Le rat, lui, doit s'en souvenir, avec les <strong>repères de la pièce</strong>. Il s'entraîne une fois par jour.</p>
+      beats: [() => `<p>Ici, les bras visités s'effacent. Le rat, lui, doit s'en souvenir, avec les <strong>repères de la pièce</strong>. Il fait un essai par jour, pendant <strong>4 jours</strong>.</p>
         ${term("model", "La tâche win-shift", "", "« Je gagne, je change » : ne pas revenir dans un bras déjà vidé. C'est une mémoire épisodique et spatiale.")}
         <p>Elle a besoin de l'hippocampe. On dit qu'elle est <strong>hippocampo-dépendante</strong>.</p>`],
     },
@@ -162,7 +162,9 @@ export default {
       beats: [
         () => `<p>Il sait <strong>quoi</strong> est caché, <strong>où</strong>, et <strong>quand</strong> : après 124 heures, il sait que les vers ne sont plus bons. Le sable des caches absorbe les odeurs : c'est donc son souvenir qui le guide.</p>
           <p>Il présente donc les caractéristiques d'une mémoire <strong>déclarative épisodique</strong>.</p>`,
-        () => `<p>L'étude est de <strong>Clayton et Dickinson, 1998</strong>. Le geai cache un aliment, attend 120 heures, puis cache l'autre. Quatre heures après, il peut fouiller partout.</p>
+        () => `<p>L'étude est de <strong>Clayton et Dickinson, 1998</strong>. Le geai cache un aliment, attend 120 heures, puis cache l'autre. Pendant ce temps, il retourne dans sa volière, et une partie des caches est fermée quand il cache. Quatre heures après, tout est ouvert, et on regarde la première qu'il choisit.</p>
+          <p>On fait les <strong>deux ordres</strong> : vers d'abord, ou cacahuètes d'abord. C'est ce qui donne des vers de 4 heures ou de 124 heures.</p>
+          <p>En moyenne, il fouille plus les caches de vers à 4 heures, et plus celles de cacahuètes à 124 heures.</p>
           <p>Un animal ne peut pas raconter : on regarde donc ce qu'il fait.</p>
           ${aside("Hauteur des barres lue sur le graphique du cours, à peu près. Les 80 % et 0 % sont écrits sur la diapo.")}`,
       ],

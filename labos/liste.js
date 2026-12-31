@@ -58,7 +58,7 @@ export default {
       show: (state) => { state.items = 12; },
       live: ({ items }) => live(`${number(items)} dictés, ${items > KEPT ? model("environ 7 gardés") : model("tous gardés")}`),
       beats: [
-        () => `${term("model", "La mémoire à court terme", "MCT", "Peu d'éléments : 7 ± 2, donc entre 5 et 9. Elle dure quelques dizaines de secondes.")}
+        () => `${term("model", "La mémoire à court terme", "MCT", "Peu d'éléments : 7 ± 2, donc entre 5 et 9. Elle dure quelques dizaines de secondes. Ce nombre d'éléments s'appelle l'empan.")}
           <p>Elle est <strong>fragile</strong> : si on te distrait, tu perds tout.</p>`,
         () => `${term("seen", "La mémoire à long terme", "MLT", "Une grande capacité, et elle dure des années. On garde l'essentiel, on perd les détails.")}
           ${term("seen", "Un chunk", "", "Un paquet d'informations liées. « 06 12 34 » compte pour 3 paquets, pas pour 6 chiffres.")}
@@ -164,7 +164,7 @@ export default {
       show: (state) => { state.removed = ["left", "right"]; },
       beats: [
         () => `${term("model", "Le lobe temporal médian", "", "La partie intérieure du lobe situé vers les tempes. Il contient l'hippocampe, une structure du cerveau présente de chaque côté.")}
-          <p>H.M a perdu ses <strong>deux hippocampes</strong>. Ses crises s'arrêtent, mais il ne forme presque plus de souvenirs.</p>
+          <p>H.M a perdu ses <strong>deux hippocampes</strong>. Ses crises s'arrêtent, mais il ne forme presque plus de souvenirs. Cet ensemble de troubles de la mémoire s'appelle un <strong>syndrome amnésique</strong>.</p>
           ${aside("Le dessin est très simplifié.")}`,
         () => `<p>H.M, c'est <strong>Henry Gustav Molaison</strong> (1926-2008). Son cas est décrit par <strong>Scoville et Milner, 1957</strong>.</p>
           <p>Retirer une partie du corps en l'opérant s'appelle une <strong>exérèse</strong>. Une zone du cerveau abîmée ou retirée, c'est une <strong>lésion</strong>. Ici, elle est <strong>bilatérale</strong> : des deux côtés.</p>`,
@@ -211,8 +211,8 @@ export default {
       beats: [
         () => `<p>La <strong>récence est normale</strong> : la mémoire à court terme marche. La <strong>primauté est abîmée</strong> : l'information ne passe pas à long terme. Le milieu est presque perdu.</p>
           <p>L'étude : <strong>Baddeley et Warrington, 1970</strong>. 10 listes de 10 mots, 3 secondes par mot.</p>`,
-        () => `<p><strong>En rappel différé</strong>, 30 secondes après, les témoins perdent la récence et gardent la primauté. Chez les amnésiques, le manque de primauté est encore plus fort.</p>
-          <p><strong>Chez le rat</strong> sans hippocampes, testé tout de suite, c'est comme chez les amnésiques : la primauté a disparu, la récence est là. C'est encore Kesner et Novak, 1982.</p>`,
+        () => `<p><strong>En rappel différé</strong>, 30 secondes après, les témoins perdent la récence et gardent la primauté. Sur ce graphique, leur courbe est presque plate. Chez les amnésiques, le manque de primauté est encore plus fort, et le dernier mot chute aussi : d'environ 95 % à 30 %.</p>
+          <p><strong>Chez le rat</strong> sans hippocampes, testé tout de suite, c'est comme chez les amnésiques : la primauté a disparu, la récence est là. Avec un délai, la récence disparaît aussi : tout est proche du hasard. C'est encore Kesner et Novak, 1982.</p>`,
       ],
     },
     sorting({
@@ -229,7 +229,7 @@ export default {
           <p>Sans hippocampe, c'est donc le <strong>long terme</strong> qui est touché, mais pas tout le long terme.</p>`,
         () => `${term("model", "La consolidation", "", "Les processus qui stabilisent un souvenir, pour le garder longtemps. Elle ne se limite pas à la mémoire procédurale.")}
           <p>Le piège : tout ce qui est en mémoire à court terme ne passe <strong>pas</strong> forcément à long terme. Une information peut disparaître sans être gardée.</p>
-          <p>Court terme et long terme, c'est une différence de <strong>durée</strong>. Le prochain labo parle de différences de <strong>nature</strong>.</p>`,
+          <p>Court terme et long terme, c'est une séparation en deux selon la <strong>durée</strong> : le cours dit « dichotomie temporelle ». Le prochain labo sépare selon la <strong>nature</strong> : « dichotomie qualitative ».</p>`,
       ],
     }),
     recap(() => twenty(Object.keys(PART)), "", [

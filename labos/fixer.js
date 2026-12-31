@@ -8,7 +8,7 @@ const INJECTED = { hours: ["0 h", "3 h", "24 h"], control: [79, 82, 82], drug: [
 
 const fear = (id, { hours, control, drug }, step, axis, set) => ({
   id,
-  label: "Le temps que le rat passe figé, avec et sans anisomycine",
+  label: "Le temps que l'animal passe figé, avec et sans anisomycine",
   axes: { x: axis, y: "Temps où il reste figé, en %", xTicks: hours.map((hour, i) => [i + 1, hour]) },
   view: { x0: 0.7, x1: 3.3, y0: -16, y1: 104 },
   marks: [
@@ -74,10 +74,10 @@ export default {
       live: (state) => (state.cages.length ? "<p>En milliers de synapses par neurone.</p>" : ""),
       beats: [
         () => `${term("model", "Le milieu enrichi", "", "La cage complexe : plusieurs rats, des objets, des échelles, des jeux.")}
-          <p>C'est là qu'il y a le plus de synapses par neurone, puis dans la cage à deux (« sociale »), puis dans la cage seule (« individuelle »). La différence nette, c'est la cage complexe contre les deux autres.</p>
+          <p>C'est là qu'il y a le plus de synapses par neurone, puis dans la cage à deux (« sociale »), puis dans la cage seule (« individuelle »). La différence nette, c'est la cage complexe contre les deux autres. Il y a aussi plus de synapses par mm³.</p>
           <p>L'étude est de <strong>Turner et Greenough, 1985</strong>, dans le cortex occipital, celui de la vision.</p>`,
         () => `<p><strong>Leggio et al., 2005</strong> comparent, chez le rat, un milieu enrichi et un milieu standard. Au microscope, les neurones du milieu enrichi portent plus d'<strong>épines</strong>, les petites bosses où se font les synapses.</p>
-          <p>Le milieu <strong>enrichi</strong> développe aussi l'<strong>arborisation</strong>, c'est-à-dire les branches du neurone. Le milieu appauvri, non.</p>
+          <p>Le milieu <strong>enrichi</strong> développe aussi l'<strong>arborisation</strong>, c'est-à-dire les branches du neurone. Le milieu appauvri, non. C'est la <strong>forme</strong> des neurones qui change : une modification <strong>morphologique</strong>.</p>
           ${aside("Nombres lus sur le graphique du cours, à peu près.")}`,
       ],
     },
@@ -100,7 +100,7 @@ export default {
       ],
       names: [["one", "1re"], ["two", "2e"]],
       beats: [() => `<p>La première est la <strong>transcription</strong>, la deuxième la <strong>traduction</strong>. Les deux ensemble, c'est la <strong>synthèse protéique</strong>.</p>
-        <p>L'<strong>ADN</strong>, c'est le plan de la cellule. L'<strong>ARN</strong>, c'est la copie d'un morceau de ce plan.</p>
+        <p>L'<strong>ADN</strong>, c'est le plan de la cellule. L'<strong>ARN</strong> messager (ARNm), c'est la copie d'un morceau de ce plan. La copie se fait dans le noyau ; la protéine se fabrique ensuite hors du noyau, sur un <strong>ribosome</strong>, qui assemble des acides aminés.</p>
         <p>Question de l'étude : faut-il fabriquer des protéines pour garder un souvenir ?</p>
         ${term("miss", "L'anisomycine", "", "Un produit qui bloque la synthèse des protéines.")}`],
     }),
@@ -145,7 +145,8 @@ export default {
       beats: [
         () => `${term("model", "La neurogenèse", "", "La naissance de nouveaux neurones.")}
           ${term("model", "Le BrdU", "", "Il se glisse dans l'ADN à la place de la thymine, une des briques de l'ADN. Il marque seulement les cellules qui se divisent ; les autres restent grises. Sans marquage, on ne peut pas les reconnaître.")}`,
-        () => `<p>Chez l'adulte, elle a lieu dans la <strong>zone sous-granulaire</strong> de l'hippocampe (<strong>SGZ</strong>), au bord du gyrus denté, la partie qui contient les cellules granulaires.</p>`,
+        () => `<p>Chez l'adulte, elle a lieu dans la <strong>zone sous-granulaire</strong> de l'hippocampe (<strong>SGZ</strong>), au bord du gyrus denté, la partie qui contient les cellules granulaires.</p>
+          <p>Les étapes : une cellule souche, un précurseur qui se divise (IPC), un neuroblaste, un neurone immature, puis une cellule granulaire reliée à CA3.</p>`,
       ],
     },
     {
@@ -190,7 +191,8 @@ export default {
         return live(rich === "born" ? `${seen("presque pareil")} au départ` : `${model("presque deux fois plus")} de survivants`);
       },
       beats: [() => `<p>Le milieu enrichi n'aide pas les neurones à <strong>naître</strong>, il les aide à <strong>survivre</strong>.</p>
-        <p>L'étude est de <strong>Kempermann et al., 1997</strong>. Le milieu commence au premier jour (<strong>J0</strong>), avec du BrdU chaque jour. Une partie des souris est étudiée tout de suite, les autres 4 semaines plus tard.</p>
+        <p>L'étude est de <strong>Kempermann et al., 1997</strong>. Le milieu commence au premier jour (<strong>J0</strong>), avec du BrdU chaque jour. Il est injecté de J0 à J15. Une partie des souris est mise à mort tout de suite (prolifération), les autres 4 semaines plus tard (survie).</p>
+        <p>À la fin, le gyrus denté des souris enrichies est plus <strong>gros</strong>, avec plus de cellules granulaires.</p>
         ${aside("Hauteurs lues sur les graphiques du cours, à peu près.")}`],
     }),
     comparing("mice", ["born", "kept"], {
@@ -200,7 +202,8 @@ export default {
       live: (state) => (state.mice ? `<p>En violet, les groupes qui font mieux que les contrôles : ${state.mice === "born" ? model("la course seulement") : model("la course et le milieu enrichi")}.</p>` : ""),
       beats: [() => `<p>La <strong>course</strong>, une activité physique non stressante, augmente la naissance <strong>et</strong> la survie. Le <strong>milieu enrichi</strong>, la survie seulement.</p>
         <p>La nage et le labyrinthe ne changent rien ici : ils n'augmentent pas la neurogenèse, et ne la suppriment pas non plus.</p>
-        <p>L'étude est de <strong>Van Praag et al., 1999</strong>, chez des souris adultes.</p>
+        <p>L'étude est de <strong>Van Praag et al., 1999</strong>, chez des souris adultes. BrdU de J1 à J13 ; la moitié des souris est mise à mort à J13, le reste à J43.</p>
+        <p>Attention au mot : sur cette diapo, « augmente la neurogenèse » veut dire la <strong>prolifération</strong>, la naissance.</p>
         ${aside("Hauteurs lues sur les graphiques du cours, à peu près.")}`],
     }),
     comparing("blink", ["delay", "trace"], {
@@ -220,9 +223,10 @@ export default {
       }),
       beats: [
         () => `<p>Seule la <strong>trace</strong> aide les neurones à survivre. Souviens-toi : une pause sépare le son et le choc, il faut garder une trace du son. C'est l'<strong>hippocampe</strong> qui le fait.</p>
-          <p>Un apprentissage <strong>hippocampo-dépendant</strong> améliore donc la survie. Au délai, il n'y a pas de pause : pas besoin de lui.</p>`,
+          <p>Un apprentissage <strong>hippocampo-dépendant</strong> améliore donc la survie. Au délai, il n'y a pas de pause : pas besoin de lui.</p>
+          <p>Pourtant, les rats apprennent dans les deux cas. Et les deux sont des conditionnements classiques, donc <strong>associatifs</strong> : le son est le SN, le choc est le SI.</p>`,
         () => `<p>Les détails de <strong>Gould et al., 1999</strong>, chez le rat :</p>
-          <ul class="lab-points"><li>à la trace, <strong>500 ms</strong> entre la fin du son et le choc ;</li><li><strong>200 essais par jour, 4 jours</strong> ;</li><li>le groupe contrôle <strong>non apparié</strong> (unpaired) reçoit les mêmes stimuli, mais jamais liés l'un à l'autre ;</li><li>le BrdU est injecté <strong>avant</strong> l'apprentissage. Les cellules étaient déjà nées : on mesure la <strong>survie</strong>.</li></ul>
+          <ul class="lab-points"><li>à la trace, un son de 250 ms, <strong>500 ms</strong> de vide, puis un choc de 100 ms ;</li><li>au délai, un son de 320 ms et un choc de 80 ms ;</li><li>le son fait 83 dB, le choc 0,7 mA, avec environ 20 secondes entre deux essais ;</li><li><strong>200 essais par jour, 4 jours</strong> ;</li><li>le groupe contrôle <strong>non apparié</strong> (unpaired) reçoit les mêmes stimuli, mais jamais liés l'un à l'autre ;</li><li>le BrdU est injecté <strong>avant</strong> l'apprentissage. Les cellules étaient déjà nées : on mesure la <strong>survie</strong>.</li></ul>
           ${aside("Hauteurs lues sur les graphiques du cours, à peu près.")}`,
       ],
     }),

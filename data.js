@@ -36,6 +36,7 @@ export const DOCS = {
   "cli-textes": { subject: "cli", title: "Clinique · Les textes des CM1 à CM3, à citer" },
   "neu-cm1": { subject: "neu", title: "Neuro · CM1 · Les apprentissages" },
   "neu-cm2": { subject: "neu", title: "Neuro · CM2 · La mémoire" },
+  "neu-cm3": { subject: "neu", title: "Neuro · CM3 · De la mémoire à sa trace" },
   "neu-vid1": { subject: "neu", title: "Neuro · Vidéos 1a et 1b · Le cerveau se transforme" },
   "neu-vid2": { subject: "neu", title: "Neuro · Vidéos 2 et 3 · La synapse s'ajuste" },
   "mep-cm1": { subject: "mep", title: "MEP · CM1 · Évaluer, pour quoi faire ?" },
@@ -119,7 +120,7 @@ export const PLAN = [
   ] },
   { date: "2026-12-24", note: "Deux séances seulement, c'est le réveillon.", tasks: [
     { s: "ppo", text: "CM2 + TD2 : préparer, vivre et raconter son stage", learn: "CM2 + TD2", links: [doc("ppo-cm2", "Fiche CM2"), quiz("ppo-b-quiz", "Quiz pour retenir"), quiz("ppo-b", "Mini-examen")] },
-    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [lab("neu-trace", "Labo : la trace d'un souvenir"), lab("neu-fixer", "Labo : fixer, puis garder"), doc("neu-vid1", "Fiche vidéos 1"), mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
+    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [lab("neu-trace", "Labo : la trace d'un souvenir"), lab("neu-fixer", "Labo : le cerveau se transforme"), doc("neu-vid1", "Fiche vidéos 1"), mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
   ] },
   { date: "2026-12-25", kind: "rest", title: "Noël" },
   { date: "2026-12-26", tasks: [
@@ -147,9 +148,10 @@ export const PLAN = [
     { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), quiz("mep-e", "Mini-examen")] },
   ] },
   { date: "2026-12-31", note: "Toute la neuro aujourd'hui. Points négatifs à l'examen : dans le doute, ne coche pas.", tasks: [
-    { s: "neu", tag: "2e tour", text: "Les apprentissages, diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
-    { s: "neu", tag: "2e tour", text: "La mémoire, diapos 19 à 41", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
-    { s: "neu", tag: "2e tour", text: "Vidéos 1a et 1b : le cerveau se transforme, diapos 43 à 71", links: [lab("neu-trace", "Labo : la trace d'un souvenir"), lab("neu-fixer", "Labo : fixer, puis garder"), doc("neu-vid1", "Fiche vidéos 1a et 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
+    { s: "neu", tag: "2e tour", id: "Les apprentissages, diapos 1 à 18", text: "CM1 : les apprentissages, diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
+    { s: "neu", tag: "2e tour", id: "La mémoire, diapos 19 à 41", text: "CM2 : la mémoire, diapos 19 à 34", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
+    { s: "neu", tag: "2e tour", text: "CM3 : le rat, le geai et la trace d'un souvenir, diapos 35 à 56", links: [lab("neu-labyrinthe", "Labo : le rat et le geai"), lab("neu-trace", "Labo : la trace d'un souvenir"), doc("neu-cm3", "Fiche CM3"), neuroSlides, quiz("neu-cm3", "Quiz")] },
+    { s: "neu", tag: "2e tour", id: "Vidéos 1a et 1b : le cerveau se transforme, diapos 43 à 71", text: "Vidéos 1a et 1b : le cerveau se transforme, diapos 57 à 71", links: [lab("neu-fixer", "Labo : le cerveau se transforme"), doc("neu-vid1", "Fiche vidéos 1a et 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [lab("neu-aplysie", "Labo : l'Aplysie"), lab("neu-synapse", "Labo : plus fort, plus faible"), lab("neu-volume", "Labo : le bouton de volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet, le QCM d'entraînement d'AMeTICE, puis toutes les questions ratées", links: [quiz("neu", "Quiz complet"), mod("quiz", 5032011, "QCM d'entraînement"), quiz("a-revoir-neu", "À revoir")] },
   ] },

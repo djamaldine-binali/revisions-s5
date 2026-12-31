@@ -1,6 +1,6 @@
 import { box, card, dot, line, text } from "./figure.js";
 import { aside, live, miss, model, number, recap, seen, term } from "./text.js";
-import { choices, comparing, curve, revealing, sorting } from "./scenes.js";
+import { bars, choices, comparing, curve, revealing, sorting } from "./scenes.js";
 
 // Bourtchouladze et al. (1998), slide 66: time spent frozen, in %.
 const TESTED = { hours: ["1 h", "6 h", "24 h"], control: [88, 85, 86], drug: [78, 18, 18] };
@@ -43,13 +43,44 @@ const mice = (shown, cards = []) => ({
   ],
 });
 
+// Turner and Greenough (1985), slide 58: thousands of synapses per neuron.
+const CAGES = [["alone", "seule", 7.7], ["pair", "à deux", 8.3], ["rich", "enrichie", 9.6]];
+
+const cages = (open) => ({
+  id: "cages",
+  label: "Les synapses par neurone selon la cage",
+  view: { x0: 0.4, x1: 3.6, y0: -4.6, y1: 11 },
+  marks: [
+    ...bars(CAGES.map(([key, , count]) => (open.includes(key) ? count : 0)), { tone: "model" }),
+    ...CAGES.map(([key, , count], i) => text(`count-${key}`, `${number(count, 1)}`, [i + 1, count], { dy: -8, anchor: "middle", tone: "model", dim: open.includes(key) ? 1 : 0 })),
+    ...CAGES.map(([key, name], i) => card(key, name, [i + 1, -2.6], { w: 88, h: 46, tone: "model", tap: open.includes(key) ? undefined : key, on: open.includes(key) })),
+  ],
+});
+
 export default {
-  title: "Fixer, puis garder",
+  title: "Le cerveau se transforme",
   course: "Vidéos 1a et 1b",
-  scope: "les protéines qui fixent un souvenir, et les neurones qui naissent chez l'adulte",
+  scope: "le milieu de vie, les protéines qui fixent un souvenir, et les neurones qui naissent",
   quiz: "neu-c",
-  start: () => ({ opened: [], sorted: {}, tested: 1, injected: 1, marked: false, weeks: 0, rich: null, mice: null, blink: null, compared: [] }),
+  start: () => ({ cages: [], opened: [], sorted: {}, tested: 1, injected: 1, marked: false, weeks: 0, rich: null, mice: null, blink: null, compared: [] }),
   steps: [
+    {
+      title: "La cage change le cerveau",
+      ask: "Des rats grandissent 40 semaines dans trois sortes de cages. Dans laquelle auront-ils le plus de synapses ? Touche les trois.",
+      scene: (state) => cages(state.cages),
+      tap: (state, cage) => { state.cages.push(cage); },
+      ready: (state) => state.cages.length === 3,
+      show: (state) => { state.cages = CAGES.map(([key]) => key); },
+      live: (state) => (state.cages.length ? "<p>En milliers de synapses par neurone.</p>" : ""),
+      beats: [
+        () => `${term("model", "Le milieu enrichi", "", "La cage complexe : plusieurs rats, des objets, des échelles, des jeux.")}
+          <p>C'est là qu'il y a le plus de synapses par neurone, puis dans la cage à deux (« sociale »), puis dans la cage seule (« individuelle »). La différence nette, c'est la cage complexe contre les deux autres.</p>
+          <p>L'étude est de <strong>Turner et Greenough, 1985</strong>, dans le cortex occipital, celui de la vision.</p>`,
+        () => `<p><strong>Leggio et al., 2005</strong> comparent, chez le rat, un milieu enrichi et un milieu standard. Au microscope, les neurones du milieu enrichi portent plus d'<strong>épines</strong>, les petites bosses où se font les synapses.</p>
+          <p>Le milieu <strong>enrichi</strong> développe aussi l'<strong>arborisation</strong>, c'est-à-dire les branches du neurone. Le milieu appauvri, non.</p>
+          ${aside("Nombres lus sur le graphique du cours, à peu près.")}`,
+      ],
+    },
     revealing({
       title: "Un animal apprend à avoir peur",
       ask: "Dans une cage, un rongeur entend un son, puis reçoit un petit choc électrique. Le lendemain, que fait-il ? Touche chaque ligne.",
@@ -208,6 +239,7 @@ export default {
         ${aside("Pour la trace, l'étude a mesuré seulement la survie.")}`],
     }),
     recap(() => mice("kept"), "", [
+      ["model", "", "Milieu enrichi", "plus de synapses par neurone"],
       ["", "", "Synthèse protéique", "transcription (ADN vers ARN), puis traduction (ARN vers protéine)"],
       ["miss", "", "Anisomycine", "elle bloque la synthèse des protéines"],
       ["", "", "Court terme", "pas besoin de nouvelles protéines"],
@@ -217,6 +249,8 @@ export default {
       ["model", "", "BrdU", "il marque les cellules qui se divisent"],
       ["", "", "Prolifération", "combien sont nés"],
       ["", "", "Survie", "combien sont restés"],
+      ["", "", "Turner et Greenough, 1985", "trois cages, 40 semaines"],
+      ["", "", "Leggio et al., 2005", "enrichi ou standard : plus d'épines"],
       ["", "", "Bourtchouladze et al., 1998", "la peur et l'anisomycine"],
       ["", "", "Kempermann et al., 1997", "souris : l'enrichi aide la survie"],
       ["", "", "Van Praag et al., 1999", "souris : la course aide les deux"],

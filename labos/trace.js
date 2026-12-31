@@ -1,6 +1,6 @@
 import { arrow, card, disc, line, tag, text } from "./figure.js";
-import { aside, number, recap, term } from "./text.js";
-import { bars, sorting } from "./scenes.js";
+import { aside, recap, term } from "./text.js";
+import { sorting } from "./scenes.js";
 
 const INPUTS = [["S1", 3], ["S2", 2], ["S3", 1], ["S4", 0]].map(([name, y]) => ({ name, at: [0.3, y] }));
 const CELLS = [2.6, 1.5, 0.4].map((y, i) => ({ name: `cell-${i}`, at: [2, y] }));
@@ -27,26 +27,12 @@ const MEMORIES = {
 
 const SPROUT = { young: 4.6, adult: 1.7 };
 
-// Turner and Greenough (1985), slide 58: thousands of synapses per neuron.
-const CAGES = [["alone", "seule", 7.7], ["pair", "à deux", 8.3], ["rich", "enrichie", 9.6]];
-
-const cages = (open) => ({
-  id: "cages",
-  label: "Les synapses par neurone selon la cage",
-  view: { x0: 0.4, x1: 3.6, y0: -4.6, y1: 11 },
-  marks: [
-    ...bars(CAGES.map(([key, , count]) => (open.includes(key) ? count : 0)), { tone: "model" }),
-    ...CAGES.map(([key, , count], i) => text(`count-${key}`, `${number(count, 1)}`, [i + 1, count], { dy: -8, anchor: "middle", tone: "model", dim: open.includes(key) ? 1 : 0 })),
-    ...CAGES.map(([key, name], i) => card(key, name, [i + 1, -2.6], { w: 88, h: 46, tone: "model", tap: open.includes(key) ? undefined : key, on: open.includes(key) })),
-  ],
-});
-
 export default {
   title: "La trace d'un souvenir",
-  course: "Vidéos 1a et 1b",
-  scope: "l'engramme, Hebb, et le cerveau qui change de forme",
-  quiz: "neu-c",
-  start: () => ({ fired: 0, sorted: {}, learnt: [], recalled: [], memory: null, memories: [], age: null, ages: [], cages: [] }),
+  course: "CM3",
+  scope: "Hebb et l'engramme, puis une lésion et la période critique",
+  quiz: "neu-cm3",
+  start: () => ({ fired: 0, sorted: {}, learnt: [], recalled: [], memory: null, memories: [], age: null, ages: [] }),
   steps: [
     {
       title: "Deux neurones qui travaillent ensemble",
@@ -85,7 +71,7 @@ export default {
       names: [["shape", "forme"], ["work", "fonction"]],
       beats: [() => `${term("model", "La plasticité morphologique", "", "C'est la forme qui change. On dit aussi structurale.")}
         ${term("seen", "La plasticité fonctionnelle", "", "Un neurone active l'autre plus ou moins facilement.")}
-        <p>Ce labo parle de la forme. Le cours y range aussi la <strong>neurogenèse</strong>, la naissance de nouveaux neurones : c'est le prochain labo.</p>`],
+        <p>La lésion, plus loin dans ce labo, montre un changement de forme. Le cours y range aussi la <strong>neurogenèse</strong>, la naissance de nouveaux neurones : c'est le prochain labo.</p>`],
     }),
     {
       title: "Un souvenir entre dans le réseau",
@@ -162,23 +148,6 @@ export default {
           ${aside("Dessin simplifié, d'après la figure 12 du cours.")}`,
       ],
     },
-    {
-      title: "La cage change le cerveau",
-      ask: "Des rats grandissent 40 semaines dans trois sortes de cages. Dans laquelle auront-ils le plus de synapses ? Touche les trois.",
-      scene: (state) => cages(state.cages),
-      tap: (state, cage) => { state.cages.push(cage); },
-      ready: (state) => state.cages.length === 3,
-      show: (state) => { state.cages = CAGES.map(([key]) => key); },
-      live: (state) => (state.cages.length ? "<p>En milliers de synapses par neurone.</p>" : ""),
-      beats: [
-        () => `${term("model", "Le milieu enrichi", "", "La cage complexe : plusieurs rats, des objets, des échelles, des jeux.")}
-          <p>C'est là qu'il y a le plus de synapses par neurone, puis dans la cage à deux (« sociale »), puis dans la cage seule (« individuelle »). La différence nette, c'est la cage complexe contre les deux autres.</p>
-          <p>L'étude est de <strong>Turner et Greenough, 1985</strong>, dans le cortex occipital, celui de la vision.</p>`,
-        () => `<p><strong>Leggio et al., 2005</strong> comparent, chez le rat, un milieu enrichi et un milieu standard. Au microscope, les neurones du milieu enrichi portent plus d'<strong>épines</strong>, les petites bosses où se font les synapses.</p>
-          <p>Le milieu <strong>enrichi</strong> développe aussi l'<strong>arborisation</strong>, c'est-à-dire les branches du neurone. Le milieu appauvri, non.</p>
-          ${aside("Nombres lus sur le graphique du cours, à peu près.")}`,
-      ],
-    },
     sorting({
       title: "Le chaton et les barres",
       ask: "Un chaton grandit en ne voyant que des barres verticales. Plus tard, que détecte-t-il ?",
@@ -203,10 +172,7 @@ export default {
       ["miss", "", "Voie perforante", "du cortex entorhinal à l'hippocampe : celle qu'on coupe"],
       ["model", "", "Voie commissurale / associative", "celle qui bourgeonne"],
       ["model", "", "Bourgeonnement", "la voie intacte pousse vers la place libre"],
-      ["model", "", "Milieu enrichi", "plus de synapses par neurone"],
       ["miss", "", "Période critique", "le moment où il faut recevoir les bons stimuli"],
-      ["", "", "Turner et Greenough, 1985", "trois cages, 40 semaines"],
-      ["", "", "Leggio et al., 2005", "enrichi ou standard : plus d'épines"],
     ]),
   ],
 };

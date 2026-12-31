@@ -227,8 +227,9 @@ function recallDates(task, learnDate) {
   return RECALL_OFFSETS.map((offset) => recallDate(learnDate, offset)).filter((key) => key < examDate(task.s));
 }
 
+// `id` keeps the tick when the wording of a session changes.
 function taskKey(date, task) {
-  return `${date}:${task.s}:${task.learn ?? task.text}`;
+  return `${date}:${task.s}:${task.id ?? task.learn ?? task.text}`;
 }
 
 // What was ticked that day, or everything planned when nothing was ticked.

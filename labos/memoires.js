@@ -61,6 +61,7 @@ export default {
       ],
       names: [["when", "oui"], ["none", "non"]],
       beats: [() => `${term("model", "La mémoire épisodique", "", "Les épisodes de ta vie, avec un moment et un lieu. Elle répond à : quoi ? où ? quand ?")}
+        <p>Le cours l'appelle aussi « mémoire des faits », avec des repères de temps, de lieu et de contexte. Une diapo écrit « quoi ? quand ? comment ? ».</p>
         ${term("model", "La mémoire sémantique", "", "Les connaissances générales et les concepts, sans moment ni lieu.")}
         <p>Les <strong>deux</strong> sont déclaratives.</p>`],
     }),
@@ -73,8 +74,8 @@ export default {
       ],
       names: [["habit", "geste"], ["hint", "coup de pouce"]],
       beats: [
-        () => `${term("seen", "La mémoire procédurale", "", "Des gestes devenus automatiques.")}
-          ${term("seen", "L'amorçage", "", "Identifier plus vite, sans en avoir conscience, ce qu'on a vu récemment, grâce à un indice. En anglais : priming.")}`,
+        () => `${term("seen", "La mémoire procédurale", "", "Des gestes devenus automatiques. Le cours dit : automatisation de séquences motrices.")}
+          ${term("seen", "L'amorçage", "", "Identifier plus vite, sans en avoir conscience, ce qu'on a vu récemment, grâce à un indice, l'amorce. En anglais : priming.")}`,
         () => `<p>Deux autres sont aussi non déclaratives, et tu les as vues au CM1 :</p>
           <ul class="lab-points"><li>le <strong>conditionnement classique au délai</strong> : la cloche et la viande, sans pause ;</li><li>les <strong>apprentissages non associatifs</strong> : habituation et sensibilisation.</li></ul>`,
       ],
@@ -118,7 +119,7 @@ export default {
       names: [["kept", "gardé"], ["lost", "perdu"]],
       beats: [
         () => `<p>Pour eux, ces séances n'ont pas eu lieu. La mémoire <strong>épisodique</strong> est touchée, la mémoire <strong>procédurale</strong> est intacte.</p>
-          <p>L'hippocampe sert donc à la première, pas à la seconde.</p>`,
+          <p>L'hippocampe sert donc à la première, pas à la seconde. Quand l'une est touchée et l'autre intacte, on parle de <strong>dissociation</strong>.</p>`,
         () => `<p>Retiens la méthode. Pour dire qu'une mémoire dépend d'une structure :</p>
           <ul class="lab-points"><li>on compare un groupe <strong>contrôle</strong>, sans lésion, et un groupe avec la lésion ;</li><li>la lésion doit toucher <strong>cette mémoire seulement</strong>. Si elle en abîme plusieurs, on ne peut pas conclure.</li></ul>`,
       ],

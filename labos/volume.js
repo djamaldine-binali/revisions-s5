@@ -50,7 +50,7 @@ export default {
       show: (state) => { state.volume = 10; },
       beats: [
         () => `${term("miss", "Un système modulateur", "", "Il n'est pas à l'endroit où la synapse change, mais il peut modifier ce changement.")}
-          <p>C'est la définition de <strong>Krasne, 1978</strong>. Moduler, c'est ajuster, comme un bouton de volume : il ne joue pas la musique, il la règle.</p>`,
+          <p>C'est la définition de <strong>Krasne, 1978</strong>. Moduler, c'est ajuster, ou adapter à des circonstances particulières, comme un bouton de volume : il ne joue pas la musique, il la règle.</p>`,
         () => `<p>Il peut agir sur trois moments de la plasticité : son <strong>développement</strong>, son <strong>maintien</strong> et son <strong>expression</strong>, c'est-à-dire le moment où elle se voit.</p>`,
       ],
     },
@@ -87,8 +87,9 @@ export default {
         ["ht", "Sérotonine (5-HT)", "noyaux du raphé"],
         ["ach", "Acétylcholine (ACh)", "noyaux du pont"],
       ],
-      beats: [() => `<p>Ces quatre systèmes sont <strong>excitateurs</strong>. Le cinquième, le <strong>GABA</strong>, est <strong>inhibiteur</strong> : il freine.</p>
-        <p>Ce tableau est à savoir par cœur. Remarque : la dopamine a <strong>deux</strong> origines.</p>`],
+      beats: [() => `<p>Ces quatre systèmes sont <strong>excitateurs</strong>. Le cinquième, le <strong>GABA</strong> (acide gamma-aminobutyrique), est <strong>inhibiteur</strong> : il freine.</p>
+        <p>Ce tableau est à savoir par cœur. Remarque : la dopamine a <strong>deux</strong> origines.</p>
+        <p>On dit système <strong>noradrénergique</strong>, <strong>dopaminergique</strong>, <strong>sérotoninergique</strong>, <strong>cholinergique</strong> (acétylcholine) et <strong>GABAergique</strong>.</p>`],
     }),
     sorting({
       title: "Vérifie que tu les tiens",
@@ -124,7 +125,7 @@ export default {
         if (!help) return "";
         return live(help === "alone" ? `une ${seen("PLT")}` : `une PLT ${model("plus forte")}, surtout au début`);
       },
-      beats: [() => `<p>Le locus coeruleus libère de la <strong>noradrénaline</strong>, et la PLT est plus forte. Il ne crée pas le changement, il le règle.</p>
+      beats: [() => `<p>Le locus coeruleus libère de la <strong>noradrénaline</strong>, et la PLT est plus forte. Il ne crée pas le changement, il le règle. L'écart est net au début ; au bout d'une heure, les deux courbes se rejoignent.</p>
         <p>L'étude est de <strong>Lim et al., 2010</strong>.</p>
         ${aside("Hauteurs lues sur le graphique du cours, à peu près.")}`],
     }),
@@ -143,7 +144,7 @@ export default {
         () => `${term("miss", "La clonidine", "", "Elle diminue la noradrénaline disponible.")}
           ${term("model", "La nisoxétine", "", "Elle bloque la recapture de la noradrénaline : il en reste davantage.")}
           ${term("seen", "La recapture", "", "Le neurone reprend le produit qu'il a libéré.")}`,
-        () => `<p>D'après la diapo, les <strong>antidépresseurs</strong>, la <strong>cocaïne</strong> et les <strong>amphétamines</strong> ont le même effet que la nisoxétine, une PLT plus forte : ils jouent sur la recapture des <strong>monoamines</strong>.</p>
+        () => `<p>D'après la diapo, les <strong>antidépresseurs</strong>, la <strong>cocaïne</strong> et les <strong>amphétamines</strong> ont le même effet que la nisoxétine, une PLT plus forte : elle les présente comme des produits qui <strong>bloquent la recapture</strong> des <strong>monoamines</strong>.</p>
           <p>Les monoamines, c'est la famille de la noradrénaline, de la dopamine et de la sérotonine. La diapo cite aussi les <strong>IMAO</strong> : des antidépresseurs qui empêchent de les détruire.</p>
           ${aside("Hauteurs lues sur le graphique du cours, à peu près.")}`,
       ],

@@ -52,8 +52,8 @@ export default {
       ready: ({ fired }) => fired >= 4,
       show: (state) => { state.fired = 5; },
       beats: [
-        () => `${term("seen", "Un neurone", "", "Une cellule qui reçoit et envoie des messages. Son axone est le long fil par lequel le message part.")}
-          ${term("model", "Une synapse", "", "La jonction entre deux neurones. C'est là que le message passe.")}`,
+        () => `${term("seen", "Un neurone", "", "Une cellule qui reçoit et envoie des messages. Ses dendrites, les petites branches, reçoivent le message. Son axone, le long fil, l'envoie.")}
+          ${term("model", "Une synapse", "", "La jonction entre deux neurones. Le message y passe grâce à un produit, le neurotransmetteur, qui se fixe sur des récepteurs.")}`,
         () => `<p>À force d'être actifs ensemble, A et B renforcent leur synapse. C'est la <strong>théorie de Hebb, 1949</strong>.</p>
           <p>Pour lui, une même information active toujours les mêmes neurones et les mêmes synapses. Les activer souvent finit par les modifier.</p>
           ${term("model", "La plasticité synaptique", "", "Une synapse se modifie avec l'expérience, durablement.")}
@@ -91,7 +91,7 @@ export default {
       tap: ({ recalled }, input) => { recalled.push(input); },
       ready: ({ recalled }) => recalled.includes("S1") && recalled.includes("S3"),
       show: (state) => { state.recalled = ["S1", "S3"]; },
-      beats: [() => `<p>S2 et S4 restent éteints : ces stimuli ne sont pas là. Mais tout le reste du réseau se rallume. <strong>Une partie de l'information suffit</strong> à retrouver le souvenir entier : une odeur de crêpes, et toute la scène chez ta grand-mère revient.</p>
+      beats: [() => `<p>S2 et S4 restent éteints : ces stimuli ne sont pas là. Mais tout le reste du réseau se rallume, car les neurones d'un même réseau s'activent plus facilement entre eux. <strong>Une partie de l'information suffit</strong> à retrouver le souvenir entier : une odeur de crêpes, et toute la scène chez ta grand-mère revient. L'information entière marche aussi, et c'est toujours le même réseau : il ne s'en crée pas un nouveau.</p>
         ${term("model", "Le rappel", "", "Réactiver le réseau. Il ne disparaît pas quand on s'en sert.")}`],
     },
     {
@@ -114,7 +114,7 @@ export default {
       tap: (state, name) => { state.memory = name; state.memories.push(name); },
       ready: ({ memories }) => memories.includes("A") && memories.includes("B"),
       show: (state) => { Object.assign(state, { memory: "B", memories: ["A", "B"] }); },
-      beats: [() => `<p>Ce sont les <strong>mêmes neurones</strong>, mais pas les mêmes <strong>synapses</strong> renforcées. Un même ensemble de neurones peut donc garder plusieurs informations.</p>
+      beats: [() => `<p>Ce sont les <strong>mêmes neurones</strong>, mais pas les mêmes <strong>synapses</strong> renforcées. Un même ensemble de neurones peut donc garder plusieurs informations. Sur la diapo, quelques neurones ne servent qu'à A, ou qu'à B.</p>
         <p>Et ce réseau n'est pas dans un seul endroit : il peut relier l'hippocampe, le néocortex et le cervelet.</p>
         ${aside("Le tracé des deux réseaux est inventé.")}`],
     },
@@ -142,7 +142,7 @@ export default {
       show: (state) => { Object.assign(state, { age: "adult", ages: ["young", "adult"] }); },
       beats: [
         () => `${term("model", "Le bourgeonnement", "", "La voie restée intacte pousse de nouvelles branches vers la place libre.")}
-          <p>C'est très fort chez le <strong>jeune</strong>, plus faible mais <strong>présent chez l'adulte</strong>. Le cerveau change donc de forme après une lésion : c'est la plasticité morphologique <strong>post-lésionnelle</strong>.</p>`,
+          <p>C'est très fort chez le <strong>jeune</strong>, plus faible mais <strong>présent chez l'adulte</strong>. L'étude compare une lésion entre 0 et 14 jours, à 21 jours, ou à l'âge adulte : plus elle est précoce, plus ça repousse. Le cerveau change donc de forme après une lésion : c'est la plasticité morphologique <strong>post-lésionnelle</strong>.</p>`,
         () => `<p>Les noms à retenir :</p>
           <ul class="lab-points"><li><strong>cellules granulaires</strong> : celles qui perdent des entrées ;</li><li><strong>voie perforante</strong> : elle vient du <strong>cortex entorhinal</strong>, la région voisine. C'est elle qu'on coupe ;</li><li><strong>voie commissurale / associative</strong> : elle vient de l'hippocampe, du même côté et de l'autre côté. C'est elle qui bourgeonne.</li></ul>
           ${aside("Dessin simplifié, d'après la figure 12 du cours.")}`,
@@ -156,9 +156,9 @@ export default {
         ["horizontal", "une barre horizontale", "bad"],
       ],
       names: [["good", "bien"], ["bad", "mal"]],
-      beats: [() => `<p>Ses yeux vont bien. C'est son <strong>cerveau</strong> qui n'a pas appris à traiter l'horizontal.</p>
+      beats: [() => `<p>Ses yeux vont bien, et il n'a aucune lésion. C'est son <strong>cerveau</strong> qui n'a pas appris à traiter l'horizontal.</p>
         ${term("miss", "La période critique", "", "Un moment du développement où il faut recevoir certains stimuli. Après, c'est trop tard pour bien l'apprendre.")}
-        <p>Elle ne dure donc pas toute la vie.</p>`],
+        <p>Elle ne dure donc pas toute la vie. Pendant le développement, le cerveau est très plastique ; ensuite, la plasticité diminue, mais il en reste toujours.</p>`],
     }),
     recap(() => network({ id: "recap", lit: ["S1", "S3"], whole: true, kept: true }), "", [
       ["seen", "", "Neurone", "une cellule qui reçoit et envoie des messages"],

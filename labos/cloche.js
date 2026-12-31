@@ -24,11 +24,11 @@ const SALIVA = [0, 18, 42, 64, 80, 88];
 
 const moment = (meat) => {
   if (meat < BELL_END - 0.15) return "délai";
-  return meat < BELL_END + 0.35 ? "délai 2" : "trace";
+  return meat < BELL_END + 0.35 ? "contigu" : "trace";
 };
 const MOMENTS = {
   "délai": "<strong>Au délai</strong> : la viande arrive pendant que la cloche sonne encore.",
-  "délai 2": "<strong>Sans chevauchement</strong> : la viande arrive juste quand la cloche s'arrête.",
+  "contigu": "<strong>Sans chevauchement</strong> : la viande arrive juste quand la cloche s'arrête.",
   trace: "<strong>À la trace</strong> : la cloche s'arrête, il y a une pause, puis la viande arrive.",
 };
 
@@ -133,7 +133,7 @@ export default {
         () => `${term("miss", "Le conditionnement à la trace", "", "Quand la viande arrive, la cloche est finie. Il faut en garder une trace en mémoire pour faire le lien.")}
           <p>La durée de la pause change l'apprentissage.</p>`,
         () => `${term("model", "Le conditionnement au délai", "", "Sans pause, comme au départ : la viande arrive pendant la cloche, et les deux s'arrêtent ensemble. Le lien est facile à faire.")}
-          <p>Un deuxième cas est aussi « au délai » : la viande arrive juste quand la cloche s'arrête, sans chevauchement. On parle de <strong>contiguïté</strong>, ou de « délai 2 ».</p>
+          <p>Un deuxième cas est aussi « au délai » : la viande arrive juste quand la cloche s'arrête, sans chevauchement. On parle de <strong>contiguïté</strong>.</p>
           <p>Ramène la viande vers la gauche pour revoir les deux.</p>`,
       ],
     },
@@ -180,7 +180,7 @@ export default {
           <p>Le rat est <strong>actif</strong> : c'est son action qui provoque la suite.</p>
           ${aside("Les moments des appuis sont inventés.")}`,
         () => `${term("model", "La loi de l'effet", "", "De Thorndike : un comportement suivi d'une conséquence satisfaisante se renforce.")}
-          <p>Skinner l'étudie dans sa boîte, avec un rat et un levier, ou un pigeon qui donne un coup de bec sur un carré lumineux. (La diapo écrit « pingouin ».)</p>
+          <p>Skinner l'étudie dans sa boîte, avec un rat et un levier, ou un pigeon qui donne un coup de bec sur un carré lumineux. Le cours montre un pigeon, un rat et un pingouin.</p>
           <p>D'où ses autres noms : <strong>instrumental</strong>, <strong>thorndikien</strong>, <strong>skinnérien</strong>, de <strong>type R</strong> ou de <strong>type II</strong>, par <strong>essai-erreur</strong>.</p>`,
       ],
     },
@@ -226,7 +226,7 @@ export default {
       names: [["child", "enfant"], ["chimp", "chimpanzé"]],
       beats: [() => `<p>C'est la vidéo du cours (Crawford et Spence, 1939). Les deux ont appris en regardant, mais l'enfant copie tout. Le chimpanzé, un « primate non humain », ne garde que l'utile.</p>
         ${term("seen", "L'apprentissage social", "", "On observe ce que fait l'autre, on voit ce que ça entraîne, puis on l'imite. On dit aussi : apprentissage par observation.")}
-        <p>Le cours le range à part : ni associatif, ni non associatif.</p>`],
+        <p>Le premier sommaire du cours le range à part : ni associatif, ni non associatif. Attention, les sommaires suivants l'écrivent dans la liste des <strong>non associatifs</strong>.</p>`],
     }),
     recap(() => timeline(7), "", [
       ["", "", "Un apprentissage", "un changement durable, dû à l'expérience"],

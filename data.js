@@ -65,7 +65,7 @@ const neuroSlides = mod("resource", 5031985, "Diaporama complet");
 
 // Opened by the gift stars, counted since the first one. Without a name, a reward stays a surprise.
 export const REWARDS = [
-  { stars: 1, name: "Une tarte framboise pistache" },
+  { stars: 1, name: "Une tarte pistache framboise", photo: "rewards/tarte.webp" },
   { stars: 5 },
 ];
 

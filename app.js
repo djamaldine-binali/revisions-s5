@@ -1,6 +1,6 @@
 import { SUBJECTS, DOCS, MERGED_DOCS, PLAN, REWARDS, STAGE } from "./data.js";
 import { cheer, cheerText } from "./cheer.js";
-import { badge, celebrate, dragStar, dye, followMouse, giftStar, placedStar, splash, star, twinkle, unwrap, wonCard } from "./stars.js";
+import { badge, celebrate, dragStar, dye, followMouse, giftStar, placedStar, showTicket, splash, star, twinkle, wonCard } from "./stars.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { EXAMS } from "./exams.js";
 import { LABS, labName, labNumber, lowerFirst, mountLab } from "./labo.js";
@@ -1894,17 +1894,17 @@ function openReward(reward) {
   openedRewards.push(reward.stars);
   save("rewards", openedRewards);
   route();
-  const ticket = document.querySelector(`[data-reward="${reward.stars}"]`);
-  ticket.querySelector("strong").focus({ preventScroll: true });
-  unwrap(ticket);
+  document.querySelector(`[data-reward="${reward.stars}"] button`).focus({ preventScroll: true });
+  showTicket(reward);
 }
 
 function rewardTicket(reward) {
-  const { stars: goal, name } = reward;
+  const { stars: goal, name, photo } = reward;
+  const opened = openedRewards.includes(goal);
   const missing = goal - gifts.length;
   let words = null;
-  if (openedRewards.includes(goal)) {
-    words = [el("span", {}, "Bon pour"), el("strong", { tabindex: "-1" }, name), el("span", {}, "Montre-moi ce ticket quand tu en as envie.")];
+  if (opened) {
+    words = [el("span", {}, "Bon pour"), el("strong", {}, name), el("button", { type: "button", class: "btn", onclick: () => showTicket(reward) }, "Voir mon ticket")];
   } else if (missing > 0) {
     words = [
       el("strong", {}, "Récompense surprise"),
@@ -1916,7 +1916,7 @@ function rewardTicket(reward) {
   } else {
     words = [el("strong", {}, "Récompense débloquée"), el("span", {}, "Elle se prépare, tu la découvriras bientôt.")];
   }
-  return el("div", { class: missing > 0 ? "ticket closed" : "ticket", "data-reward": goal }, el("span", { class: "stub" }, star(44)), el("div", { class: "words" }, words));
+  return el("div", { class: missing > 0 ? "ticket closed" : "ticket", "data-reward": goal }, el("span", { class: "stub" }, opened && photo ? el("img", { src: photo, alt: "" }) : star(44)), el("div", { class: "words" }, words));
 }
 
 function rewardsCard() {

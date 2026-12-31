@@ -72,7 +72,7 @@ function settle(host) {
 // Its 25 rendered lightings make the pink and green lights slide over the gold.
 function sway(panel) {
   const gem = panel.querySelector(".gem");
-  const lightings = gem.firstElementChild;
+  const lightings = gem.querySelector("i");
   const beams = panel.querySelector(".beams");
   const sparks = panel.querySelector(".burst");
   let x = 0;
@@ -96,7 +96,7 @@ function sway(panel) {
     beams.style.transform = `translate3d(${x * -46}px, ${y * -30}px, 0)`;
     sparks.style.transform = `translate3d(${x * 14}px, ${y * 14}px, 0)`;
     const lighting = Math.round(clamp((x + 1) / 2, 0, 1) * 24);
-    if (lighting !== shown) {
+    if (lightings && lighting !== shown) {
       shown = lighting;
       lightings.style.transform = `translate3d(${(lighting % 5) * -20}%, ${Math.floor(lighting / 5) * -20}%, 0)`;
     }
@@ -151,26 +151,36 @@ export function wonCard(over, title, text, label, onclick, otherAction) {
 
 // ---------- The star offered, and the ticket it opens
 
-export function giftStar(title, reason, onclose) {
-  const dialog = node('<dialog class="gift" aria-label="Étoile cadeau"></dialog>');
-  const later = node('<button type="button" class="btn2">Plus tard</button>');
-  later.addEventListener("click", () => dialog.close());
-  dialog.append(wonCard("Étoile cadeau", title, reason, "Voir mes récompenses", () => dialog.close("look"), later));
+function openPanel(label, panel, onclose) {
+  const dialog = node(`<dialog class="gift" aria-label="${label}"></dialog>`);
+  dialog.append(panel);
   dialog.addEventListener("close", () => {
     dialog.remove();
-    onclose(dialog.returnValue === "look");
+    onclose?.(dialog.returnValue === "look");
   });
   document.body.append(dialog);
   dialog.showModal();
   dialog.querySelector(".big").focus();
 }
 
-export function unwrap(ticket) {
-  if (calm.matches) return;
-  const host = node('<span class="burst"></span>');
-  ticket.append(host);
-  glitter(host, ticket.offsetWidth * .5, 24, VIVID);
-  ticket.animate([{ transform: "perspective(900px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.2, .8, .3, 1)" });
+const closePanel = (event) => event.target.closest("dialog").close();
+
+export function giftStar(title, reason, onclose) {
+  const later = node('<button type="button" class="btn2">Plus tard</button>');
+  later.addEventListener("click", closePanel);
+  const look = (event) => event.target.closest("dialog").close("look");
+  openPanel("Étoile cadeau", wonCard("Étoile cadeau", title, reason, "Voir mes récompenses", look, later), onclose);
+}
+
+// The reward takes the place of the big star, in the same lights.
+export function showTicket({ name, photo }) {
+  const panel = wonCard("Bon pour", name, "Montre-moi ce ticket quand tu en as envie.", "Garder mon ticket", closePanel);
+  if (photo) {
+    const gem = panel.querySelector(".gem");
+    gem.classList.add("photo");
+    gem.replaceChildren(node(`<img src="${photo}" alt="" draggable="false">`));
+  }
+  openPanel("Ma récompense", panel);
 }
 
 // ---------- Placing a star

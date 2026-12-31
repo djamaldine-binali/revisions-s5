@@ -60,6 +60,7 @@ const SHELL = [
   "stars/badge-mep.webp",
   "stars/badge-sta.webp",
   "stars/badge-ang.webp",
+  "rewards/tarte.webp",
   "icons/icon.svg",
   "icons/icon-192.png",
   "icons/apple-touch-icon.png",

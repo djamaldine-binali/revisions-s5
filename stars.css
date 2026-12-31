@@ -158,7 +158,7 @@
 }
 
 /* The page that asks to be told when a ticket is used */
-.alerts { align-items: flex-start; }
+.wrap.alerts { align-items: flex-start; padding-top: calc(32px + env(safe-area-inset-top)); }
 .alerts h1 { font-family: var(--serif); font-size: 32px; line-height: 1.1; }
 .alerts .state { font-weight: 600; }
 .alerts .state:empty { display: none; }

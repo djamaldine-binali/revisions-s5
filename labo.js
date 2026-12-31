@@ -2,10 +2,10 @@
 // it, and the word before the sign used in the formulas.
 
 import { createFigure } from "./labos/figure.js";
-import { LABS } from "./labos/index.js";
-import { tidy } from "./labos/text.js";
+import { LABS, labName, labNumber } from "./labos/index.js";
+import { lowerFirst, tidy } from "./labos/text.js";
 
-export { LABS };
+export { LABS, labName, labNumber, lowerFirst };
 
 // One lesson at a time stays in memory, so she finds it where she left it after a quiz.
 let kept = null;

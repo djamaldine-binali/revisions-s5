@@ -1,5 +1,7 @@
 // The whole revision plan, in the order of the official exam calendar of 15/12.
 
+import { labName } from "./labos/index.js";
+
 const AMETICE = "https://ametice.univ-amu.fr";
 const mod = (type, id, label) => ({ url: `${AMETICE}/mod/${type}/view.php?id=${id}`, label });
 const section = (id, label) => ({ url: `${AMETICE}/course/section.php?id=${id}`, label });
@@ -7,7 +9,7 @@ const course = (id, label) => ({ url: `${AMETICE}/course/view.php?id=${id}`, lab
 const doc = (id, label) => ({ doc: id, label });
 const trame = { page: "trame", label: "Trame de l'oral" };
 const quiz = (id, label) => ({ quiz: id, label });
-const lab = (id, label) => ({ lab: id, label });
+const lab = (id) => ({ lab: id, label: labName(id) });
 
 export const SUBJECTS = {
   ter: "TER",
@@ -95,12 +97,12 @@ export const PLAN = [
   { date: "2026-12-18", kind: "exam", subjects: ["ter"], title: "Oral du TER", note: "Sur Zoom, au créneau du groupe. Pas de stage ni de révision aujourd'hui." },
   { date: "2026-12-19", tasks: [
     { s: "cli", text: "CM2 : les grandes conceptions aliénistes", learn: "CM2", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz pour retenir"), quiz("cli-b-court", "Réponses courtes"), quiz("cli-b", "Mini-examen")] },
-    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
+    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [lab("neu-cloche"), lab("neu-habitude"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
   { date: "2026-12-20", tasks: [
     { s: "ppo", text: "CM1 + TD1 : psychologie sociale appliquée, le stage", learn: "CM1 + TD1", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz pour retenir"), quiz("ppo-a", "Mini-examen")] },
-    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
+    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [lab("neu-liste"), lab("neu-memoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
     { s: "cli", text: "TD1 : la folie et la normalité (Schreber), en lien avec le CM1", learn: "TD1", links: [doc("cli-td1", "Fiche TD1"), quiz("cli-c-quiz", "Quiz pour retenir"), quiz("cli-c-court", "Réponses courtes"), quiz("cli-c", "Mini-examen")] },
   ] },
   { date: "2026-12-21", tasks: [
@@ -110,35 +112,35 @@ export const PLAN = [
   ] },
   { date: "2026-12-22", tasks: [
     { s: "cli", text: "CM3 : l'approche phénoménologique des psychoses + le texte de Cermolacce et al.", learn: "CM3", links: [doc("cli-cm3", "Fiche CM3"), doc("cli-textes", "Fiche des textes"), quiz("cli-d-quiz", "Quiz pour retenir"), quiz("cli-d-court", "Réponses courtes"), quiz("cli-d", "Mini-examen")] },
-    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
+    { s: "neu", text: "Diapos 1 à 18 : les apprentissages, avec la fiche CM1", learn: "diapos 1 à 18", links: [lab("neu-cloche"), lab("neu-habitude"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Mini-examen")] },
     { s: "soc", text: "CM1 : les facteurs généraux de la communication", learn: "CM1", links: [doc("soc-ch1", "Fiche chapitre 1"), mod("resource", 5057926, "CM 1"), quiz("soc-a", "Mini-examen")] },
   ] },
   { date: "2026-12-23", tasks: [
     { s: "ppo", text: "CM1 + TD1 : psychologie sociale appliquée, le stage", learn: "CM1 + TD1", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz pour retenir"), quiz("ppo-a", "Mini-examen")] },
-    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
+    { s: "neu", text: "Diapos 19 à 41 : la mémoire, avec la fiche CM2", learn: "diapos 19 à 41", links: [lab("neu-liste"), lab("neu-memoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Mini-examen")] },
     { s: "soc", text: "CM2 : influence et communication persuasive", learn: "CM2", links: [doc("soc-ch2", "Fiche chapitre 2"), mod("resource", 5071091, "CM 2"), quiz("soc-b", "Mini-examen")] },
   ] },
   { date: "2026-12-24", note: "Deux séances seulement, c'est le réveillon.", tasks: [
     { s: "ppo", text: "CM2 + TD2 : préparer, vivre et raconter son stage", learn: "CM2 + TD2", links: [doc("ppo-cm2", "Fiche CM2"), quiz("ppo-b-quiz", "Quiz pour retenir"), quiz("ppo-b", "Mini-examen")] },
-    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [lab("neu-trace", "Labo : la trace d'un souvenir"), lab("neu-fixer", "Labo : le cerveau se transforme"), doc("neu-vid1", "Fiche vidéos 1"), mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
+    { s: "neu", text: "Vidéos 1a + 1b, diapos 43 à 71 : engramme, plasticité structurale, neurogenèse", learn: "diapos 43 à 71", links: [lab("neu-trace"), lab("neu-fixer"), doc("neu-vid1", "Fiche vidéos 1"), mod("url", 5154759, "Vidéo 1a"), mod("url", 5094389, "Vidéo 1b"), neuroSlides, quiz("neu-c", "Mini-examen")] },
   ] },
   { date: "2026-12-25", kind: "rest", title: "Noël" },
   { date: "2026-12-26", tasks: [
     { s: "soc", text: "CM3 : heuristiques, preuve sociale, réciprocité, consistance, partage des émotions (diapos 1 à 20 environ)", learn: "CM3", links: [doc("soc-cm3", "Fiche CM3"), mod("resource", 5075937, "CM 3"), quiz("soc-c", "Mini-examen")] },
     { s: "ppo", text: "CM3 + TD3 : le Code de déontologie, les avis de la CNCDP", learn: "CM3 + TD3", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis"), quiz("ppo-c-quiz", "Quiz pour retenir"), quiz("ppo-c", "Mini-examen")] },
-    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [lab("neu-aplysie", "Labo : l'Aplysie"), lab("neu-synapse", "Labo : plus fort, plus faible"), lab("neu-volume", "Labo : le bouton de volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
+    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [lab("neu-aplysie"), lab("neu-synapse"), lab("neu-volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
   ] },
   { date: "2026-12-27", tasks: [
     { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
   ] },
   { date: "2026-12-28", tasks: [
-    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [lab("sta-droite", "Labo : la droite"), lab("sta-lien", "Labo : le lien"), lab("sta-groupes", "Labo : deux groupes"), doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Mini-examen")] },
+    { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [lab("sta-droite"), lab("sta-lien"), lab("sta-groupes"), doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Mini-examen")] },
   ] },
   { date: "2026-12-29", note: "On finit les stats aujourd'hui : fais une vraie pause entre deux séances.", tasks: [
-    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [lab("sta-gain", "Labo : le gain"), lab("sta-conditions", "Labo : les conditions"), doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Mini-examen")] },
-    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [lab("sta-plusieurs", "Labo : plusieurs VI"), lab("sta-lecture", "Labo : lire un modèle"), doc("sta-cm3", "Fiche CM3 et TD3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
-    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [lab("sta-blocs", "Labo : étape par étape"), lab("sta-parents", "Labo : mère et père"), doc("sta-cm4", "Fiche CM4 et TD4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
-    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [lab("sta-moderation", "Labo : ça dépend"), lab("sta-complots", "Labo : les complots"), doc("sta-cm5", "Fiche CM5 et TD5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
+    { s: "sta", text: "CM2 + TD2 : tester une régression simple", learn: "CM2 + TD2", links: [lab("sta-gain"), lab("sta-conditions"), doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Mini-examen")] },
+    { s: "sta", text: "CM3 + TD3 : régression multiple, modélisation globale", learn: "CM3 + TD3", links: [lab("sta-plusieurs"), lab("sta-lecture"), doc("sta-cm3", "Fiche CM3 et TD3"), mod("folder", 4746706, "CM 3"), section(1447509, "TD 3"), quiz("sta-b", "Mini-examen")] },
+    { s: "sta", text: "CM4 + TD4 : régression par blocs (correction du TD4 en ligne)", learn: "CM4 + TD4", links: [lab("sta-blocs"), lab("sta-parents"), doc("sta-cm4", "Fiche CM4 et TD4"), mod("folder", 4746707, "CM 4"), section(1447512, "TD 4"), quiz("sta-c", "Mini-examen")] },
+    { s: "sta", text: "CM5 + TD5 : la modération (pas le CM6)", learn: "CM5 + TD5", links: [lab("sta-moderation"), lab("sta-complots"), doc("sta-cm5", "Fiche CM5 et TD5"), mod("folder", 4746708, "CM 5"), section(1447514, "TD 5"), quiz("sta-d", "Mini-examen")] },
   ] },
   { date: "2026-12-30", note: "Toute la MEP aujourd'hui. Si tu manques de temps, le CM et le quiz passent avant le TD ; le reste se rattrape le 8.", tasks: [
     { s: "mep", text: "CM1 : évaluer, le test, la sensibilité", learn: "CM1", links: [doc("mep-cm1", "Fiche CM1"), mod("resource", 5001779, "CM 1"), mod("resource", 5105260, "TD WAIS/WISC, si tu as le temps"), quiz("mep-a", "Mini-examen")] },
@@ -148,11 +150,11 @@ export const PLAN = [
     { s: "mep", text: "Partie 2 : développement d'une échelle (les 6 étapes de Mackenzie) et autoévaluation", learn: "partie 2", links: [doc("mep-partie2", "Fiche partie 2"), mod("resource", 5175654, "Partie 2"), mod("resource", 5186392, "Autoévaluation"), quiz("mep-e", "Mini-examen")] },
   ] },
   { date: "2026-12-31", note: "Toute la neuro aujourd'hui. Points négatifs à l'examen : dans le doute, ne coche pas.", tasks: [
-    { s: "neu", tag: "2e tour", id: "Les apprentissages, diapos 1 à 18", text: "CM1 : les apprentissages, diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
-    { s: "neu", tag: "2e tour", id: "La mémoire, diapos 19 à 41", text: "CM2 : la mémoire, diapos 19 à 34", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
-    { s: "neu", tag: "2e tour", text: "CM3 : le rat, le geai et la trace d'un souvenir, diapos 35 à 56", links: [lab("neu-labyrinthe", "Labo : le rat et le geai"), lab("neu-trace", "Labo : la trace d'un souvenir"), doc("neu-cm3", "Fiche CM3"), neuroSlides, quiz("neu-cm3", "Quiz")] },
-    { s: "neu", tag: "2e tour", id: "Vidéos 1a et 1b : le cerveau se transforme, diapos 43 à 71", text: "Vidéos 1a et 1b : le cerveau se transforme, diapos 57 à 71", links: [lab("neu-fixer", "Labo : le cerveau se transforme"), doc("neu-vid1", "Fiche vidéos 1a et 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
-    { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [lab("neu-aplysie", "Labo : l'Aplysie"), lab("neu-synapse", "Labo : plus fort, plus faible"), lab("neu-volume", "Labo : le bouton de volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
+    { s: "neu", tag: "2e tour", id: "Les apprentissages, diapos 1 à 18", text: "CM1 : les apprentissages, diapos 1 à 18", links: [lab("neu-cloche"), lab("neu-habitude"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
+    { s: "neu", tag: "2e tour", id: "La mémoire, diapos 19 à 41", text: "CM2 : la mémoire, diapos 19 à 34", links: [lab("neu-liste"), lab("neu-memoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
+    { s: "neu", tag: "2e tour", text: "CM3 : le rat, le geai et la trace d'un souvenir, diapos 35 à 56", links: [lab("neu-labyrinthe"), lab("neu-trace"), doc("neu-cm3", "Fiche CM3"), neuroSlides, quiz("neu-cm3", "Quiz")] },
+    { s: "neu", tag: "2e tour", id: "Vidéos 1a et 1b : le cerveau se transforme, diapos 43 à 71", text: "Vidéos 1a et 1b : le cerveau se transforme, diapos 57 à 71", links: [lab("neu-fixer"), doc("neu-vid1", "Fiche vidéos 1a et 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
+    { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [lab("neu-aplysie"), lab("neu-synapse"), lab("neu-volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet, le QCM d'entraînement d'AMeTICE, puis toutes les questions ratées", links: [quiz("neu", "Quiz complet"), mod("quiz", 5032011, "QCM d'entraînement"), quiz("a-revoir-neu", "À revoir")] },
   ] },
   { date: "2027-01-01", note: "Bonne année ! Toute la clinique aujourd'hui : l'examen est lundi.", tasks: [
@@ -180,11 +182,11 @@ export const PLAN = [
   { date: "2027-01-05", kind: "exam", subjects: ["soc"], title: "Examen de Sociale A", note: "11h-12h30, au gymnase, CSU C. L'après-midi : les fiches de PPO et les articles clés du Code, puis le quiz complet de neuro." },
   { date: "2027-01-06", kind: "exam", subjects: ["ppo", "neu"], title: "Examens de PPO et de neuro", note: "PPO 13h30-15h, CSU B, puis neuro 16h-17h30, CSU C, au gymnase. Le matin : relire seulement tes fiches." },
   { date: "2027-01-07", note: "Toutes les stats, 2e tour.", tasks: [
-    { s: "sta", tag: "2e tour", text: "CM1 et TD1 : le modèle linéaire, comparer des groupes", links: [lab("sta-droite", "Labo : la droite"), lab("sta-lien", "Labo : le lien"), lab("sta-groupes", "Labo : deux groupes"), doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM2 et TD2 : la régression simple", links: [lab("sta-gain", "Labo : le gain"), lab("sta-conditions", "Labo : les conditions"), doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM3 et TD3 : la régression multiple", links: [lab("sta-plusieurs", "Labo : plusieurs VI"), lab("sta-lecture", "Labo : lire un modèle"), doc("sta-cm3", "Fiche CM3 et TD3"), section(1447509, "TD 3"), quiz("sta-b", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM4 et TD4 : la régression par blocs", links: [lab("sta-blocs", "Labo : étape par étape"), lab("sta-parents", "Labo : mère et père"), doc("sta-cm4", "Fiche CM4 et TD4"), section(1447512, "TD 4"), quiz("sta-c", "Quiz")] },
-    { s: "sta", tag: "2e tour", text: "CM5 et TD5 : la modération", links: [lab("sta-moderation", "Labo : ça dépend"), lab("sta-complots", "Labo : les complots"), doc("sta-cm5", "Fiche CM5 et TD5"), section(1447514, "TD 5"), quiz("sta-d", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM1 et TD1 : le modèle linéaire, comparer des groupes", links: [lab("sta-droite"), lab("sta-lien"), lab("sta-groupes"), doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM2 et TD2 : la régression simple", links: [lab("sta-gain"), lab("sta-conditions"), doc("sta-cm2", "Fiche CM2 et TD2"), quiz("sta-a2", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM3 et TD3 : la régression multiple", links: [lab("sta-plusieurs"), lab("sta-lecture"), doc("sta-cm3", "Fiche CM3 et TD3"), section(1447509, "TD 3"), quiz("sta-b", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM4 et TD4 : la régression par blocs", links: [lab("sta-blocs"), lab("sta-parents"), doc("sta-cm4", "Fiche CM4 et TD4"), section(1447512, "TD 4"), quiz("sta-c", "Quiz")] },
+    { s: "sta", tag: "2e tour", text: "CM5 et TD5 : la modération", links: [lab("sta-moderation"), lab("sta-complots"), doc("sta-cm5", "Fiche CM5 et TD5"), section(1447514, "TD 5"), quiz("sta-d", "Quiz")] },
     { s: "sta", tag: "format examen", text: "Le quiz complet en 1 h, sans notes ni calculatrice, puis lire une sortie JASP", links: [quiz("sta", "Quiz complet"), mod("lti", 4746757, "AMUQuiz"), doc("sta-cm3", "Fiche CM3 et TD3"), doc("sta-cm4", "Fiche CM4 et TD4"), section(1447518, "Activités")] },
   ] },
   { date: "2027-01-08", note: "Toute la MEP, 2e tour.", tasks: [

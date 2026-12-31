@@ -61,7 +61,7 @@ const dealOf = ({ deal }) => (deal.what && deal.kind ? `${deal.what}/${deal.kind
 export default {
   title: "La cloche et le levier",
   course: "CM1",
-  scope: "apprendre un lien : Pavlov, Skinner, puis apprendre en regardant",
+  scope: "les apprentissages associatifs (Pavlov, Skinner), puis apprendre en regardant",
   quiz: "neu-a",
   start: () => ({ heard: [], pairs: 0, sorted: {}, meat: TOGETHER, presses: 0, deal: {}, deals: [] }),
   steps: [

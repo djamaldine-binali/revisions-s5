@@ -1,3 +1,4 @@
+import { el } from "./dom.js";
 import { SUBJECTS, DOCS, MERGED_DOCS, PLAN, REWARDS, STAGE } from "./data.js";
 import { cheer, cheerText } from "./cheer.js";
 import { badge, celebrate, dragStar, dye, followMouse, giftStar, placedStar, showTicket, splash, star, twinkle, wonCard } from "./stars.js";
@@ -57,21 +58,6 @@ const EXAM_FORMATS = {
 };
 
 // ---------- DOM helpers
-
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (value === undefined || value === null || value === false) continue;
-    if (key === "class") node.className = value;
-    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
-    else node.setAttribute(key, value === true ? "" : value);
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child === null || child === undefined || child === false) continue;
-    node.append(child instanceof Node ? child : document.createTextNode(child));
-  }
-  return node;
-}
 
 function svgEl(tag, attrs = {}, ...children) {
   const node = document.createElementNS(SVG, tag);

@@ -1,9 +1,9 @@
 {
-  "name": "Tickets utilisés",
-  "short_name": "Tickets",
+  "name": "Révisions admin",
+  "short_name": "Admin",
   "lang": "fr",
-  "id": "tickets.html",
-  "start_url": "tickets.html",
+  "id": "admin.html",
+  "start_url": "admin.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",

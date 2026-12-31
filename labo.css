@@ -95,6 +95,7 @@ body.lesson main { height: 100vh; height: 100dvh; min-height: 0; padding-bottom:
 .lab-beat > .lab-formula + p:not([class]) { margin-top: 4px; }
 .lab-text strong { white-space: nowrap; }
 .lab-points { margin-top: 10px; padding-left: 20px; list-style: disc; }
+ol.lab-points { list-style: decimal; }
 .lab-points li { margin-top: 4px; }
 .lab-now > p:not([class]) { margin-top: 16px; }
 .lab-aside { margin-top: 20px; font-size: 15px; color: var(--grey); }

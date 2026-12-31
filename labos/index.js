@@ -1,3 +1,4 @@
+import aplysie from "./aplysie.js";
 import blocs from "./blocs.js";
 import cloche from "./cloche.js";
 import complots from "./complots.js";
@@ -14,7 +15,9 @@ import memoires from "./memoires.js";
 import moderation from "./moderation.js";
 import parents from "./parents.js";
 import plusieurs from "./plusieurs.js";
+import synapse from "./synapse.js";
 import trace from "./trace.js";
+import volume from "./volume.js";
 
 // In the order of the courses.
 export const LABS = {
@@ -24,6 +27,9 @@ export const LABS = {
   "neu-memoires": memoires,
   "neu-trace": trace,
   "neu-fixer": fixer,
+  "neu-aplysie": aplysie,
+  "neu-synapse": synapse,
+  "neu-volume": volume,
   "sta-droite": droite,
   "sta-lien": lien,
   "sta-groupes": groupes,

@@ -1872,10 +1872,20 @@ function receiveGift({ id, title, reason }) {
   giftStar(title, reason, (look) => {
     gifts.push(id);
     save("gifts", gifts);
-    if (location.hash === "#etoiles") route();
-    else if (look) location.hash = "#etoiles";
+    showRewards();
+    if (look) location.hash = "#etoiles";
   });
 }
+
+function showRewards() {
+  if (location.hash === "#etoiles") route();
+  else renderBell();
+}
+
+const currentRewards = () => (link?.approved ? server.rewards : REWARDS);
+
+// Unlocked rewards she can still claim, whether or not she has uncovered them.
+const unusedRewards = () => currentRewards().filter(({ stars: goal, name }) => name && goal <= gifts.length && !usedOn(goal));
 
 function openReward(reward) {
   openedRewards.push(reward.stars);
@@ -1890,9 +1900,8 @@ function usedOn(goal) {
 
 function openTicket(reward) {
   showTicket(reward, usedOn(reward.stars), link?.approved && (() => useReward(reward.stars)), () => {
-    if (location.hash !== "#etoiles") return;
-    route();
-    document.querySelector(`[data-reward="${reward.stars}"] button`).focus({ preventScroll: true });
+    showRewards();
+    document.querySelector(`[data-reward="${reward.stars}"] button, .reward-pill`)?.focus({ preventScroll: true });
   });
 }
 
@@ -1919,7 +1928,7 @@ function rewardTicket(reward) {
 }
 
 function rewardsCard() {
-  const rewards = link?.approved ? server.rewards : REWARDS;
+  const rewards = currentRewards();
   const next = rewards.find((reward) => reward.stars > gifts.length);
   const shown = rewards.filter((reward) => reward.stars <= gifts.length || reward === next);
   return card(
@@ -1960,7 +1969,7 @@ async function syncWithServer() {
     server = answer;
     save("server", server);
   }
-  if (location.hash === "#etoiles") route();
+  showRewards();
 }
 
 async function linkDevice() {
@@ -2134,6 +2143,24 @@ function openRecall(date, wait) {
   bellTimers = [setTimeout(() => box.classList.add("squeeze"), wait), setTimeout(go, wait + 440)];
 }
 
+function rewardReminder() {
+  const unused = unusedRewards();
+  if (!unused.length) return "";
+  const open = () => {
+    toggleBell(false);
+    const [reward] = unused;
+    if (unused.length > 1) location.hash = "#etoiles";
+    else if (openedRewards.includes(reward.stars)) openTicket(reward);
+    else openReward(reward);
+  };
+  return el(
+    "button",
+    { type: "button", class: "reward-pill", "data-focus": "reward", "aria-label": plural(unused.length, "récompense à utiliser", "récompenses à utiliser"), onclick: open },
+    star(24, "mini"),
+    el("span", { "aria-hidden": "true" }, unused.length > 1 ? `${unused.length} à utiliser` : "À utiliser"),
+  );
+}
+
 function renderBell() {
   bellTimers.forEach(clearTimeout);
   const box = document.querySelector(".recall");
@@ -2163,6 +2190,7 @@ function renderBell() {
     : el("p", { class: "note" }, "Tous tes rappels sont faits.", next ? ` Le prochain : ${longDate(next.date).toLowerCase()}.` : ""));
   box.replaceChildren(
     el("div", { class: "recall-base" }, pill, pending.length ? el("span", { class: "recall-count", "aria-hidden": "true" }, String(pending.length)) : null),
+    rewardReminder(),
     only ? "" : menu,
   );
 }

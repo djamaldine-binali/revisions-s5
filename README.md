@@ -23,7 +23,7 @@ Put a text and a new `id` in `message.json`, then merge to `main`. The app reads
 
 With `askProgress` instead of `text`, the message has a button that sends her progress (ticked sessions, answers, stars) to the `revision-progress` function of the Supabase project of programme-12-semaines. Nothing is sent before she taps it.
 
-`gifts` offers stars: add `{ "id": "2027-01-05", "title": "…", "reason": "…" }` to the list and leave the earlier ones, so a star sent while the app is closed still arrives. Gift stars open the `REWARDS` of `data.js`, counted since the first one: the reward stays hidden until then, and until it has a `name`. Its `photo` (cut out, in `rewards/`, also listed in the `SHELL` of `sw.js`) takes the place of the big star. Its ticket is claimed in real life.
+`gifts` offers stars: add `{ "id": "2027-01-05", "title": "…", "reason": "…" }` to the list and leave the earlier ones, so a star sent while the app is closed still arrives. Gift stars open the `REWARDS` of `data.js`, counted since the first one: the reward stays hidden until then, and until it has a `name`. Its `photo` (cut out, in `rewards/`, also listed in the `SHELL` of `sw.js`) takes the place of the big star. Its ticket has a « Utiliser » button that calls the `reward-used` function of the same Supabase project: it sends a notification to the phones registered on `tickets.html` and approved in the `reward_alerts` table. Without one, the ticket stays valid.
 
 ## Quizzes
 
@@ -35,7 +35,7 @@ Lessons to handle live in `labos/`, one file each (their shared parts are in `sc
 
 `programme.js` holds « Ce qui tombe » (what each exam covers, key dates, the to-do list) and `trame.js` the TER oral script, split by speaker. What the user ticks (sessions done, to-do items, night mode) stays in the browser's `localStorage`.
 
-The « Sauvegarde » card of the Étoiles tab writes the progress (sessions, to-do items, quiz answers, stars, gifts and rewards) to a JSON file and restores it. Anything new worth keeping goes in `saveBackup`, `isBackup` and `restoreBackup`.
+The « Sauvegarde » card of the Étoiles tab writes the progress (sessions, to-do items, quiz answers, stars, gifts, rewards and used tickets) to a JSON file and restores it. Anything new worth keeping goes in `saveBackup`, `isBackup` and `restoreBackup`.
 
 ## Regenerate the sheet images
 

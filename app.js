@@ -1880,6 +1880,8 @@ function renderStars(main) {
 
 const gifts = load("gifts", []);
 const openedRewards = load("rewards", []);
+const usedRewards = load("usedRewards", {});
+const REWARD_URL = "https://msiavcetapdbbtcjiqan.supabase.co/functions/v1/reward-used";
 
 function receiveGift({ id, title, reason }) {
   giftStar(title, reason, (look) => {
@@ -1893,18 +1895,38 @@ function receiveGift({ id, title, reason }) {
 function openReward(reward) {
   openedRewards.push(reward.stars);
   save("rewards", openedRewards);
-  route();
-  document.querySelector(`[data-reward="${reward.stars}"] button`).focus({ preventScroll: true });
-  showTicket(reward);
+  openTicket(reward);
+}
+
+function openTicket(reward) {
+  const usedOn = usedRewards[reward.stars];
+  showTicket(reward, usedOn && dayMonth(usedOn), () => useReward(reward), () => {
+    if (location.hash !== "#etoiles") return;
+    route();
+    document.querySelector(`[data-reward="${reward.stars}"] button`).focus({ preventScroll: true });
+  });
+}
+
+async function useReward({ stars: goal, name }) {
+  try {
+    const response = await fetch(REWARD_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ app: BACKUP_APP, reward: name }) });
+    if (!response.ok) return false;
+  } catch {
+    return false;
+  }
+  usedRewards[goal] = today();
+  save("usedRewards", usedRewards);
+  return true;
 }
 
 function rewardTicket(reward) {
   const { stars: goal, name, photo } = reward;
   const opened = openedRewards.includes(goal);
+  const usedOn = usedRewards[goal];
   const missing = goal - gifts.length;
   let words = null;
   if (opened) {
-    words = [el("span", {}, "Bon pour"), el("strong", {}, name), el("button", { type: "button", class: "btn", onclick: () => showTicket(reward) }, "Voir mon ticket")];
+    words = [el("span", {}, usedOn ? `Utilisé le ${dayMonth(usedOn)}` : "Bon pour"), el("strong", {}, name), el("button", { type: "button", class: "btn", onclick: () => openTicket(reward) }, "Voir mon ticket")];
   } else if (missing > 0) {
     words = [
       el("strong", {}, "Récompense surprise"),
@@ -1931,9 +1953,10 @@ function rewardsCard() {
 // ---------- Backup: her progress lives only on this device, a file carries it elsewhere
 
 const BACKUP_APP = "revisions-s5";
+const DAY_KEY = /^\d{4}-\d{2}-\d{2}$/;
 let pendingBackup = null;
 
-const currentProgress = () => ({ app: BACKUP_APP, savedOn: today(), done: [...done], todo: [...todoDone], answers, stars, gifts, rewards: openedRewards });
+const currentProgress = () => ({ app: BACKUP_APP, savedOn: today(), done: [...done], todo: [...todoDone], answers, stars, gifts, rewards: openedRewards, usedRewards });
 
 async function saveBackup() {
   const backup = currentProgress();
@@ -1963,7 +1986,7 @@ function isStar(one) {
 function isBackup(backup) {
   return isRecord(backup)
     && backup.app === BACKUP_APP
-    && /^\d{4}-\d{2}-\d{2}$/.test(backup.savedOn)
+    && DAY_KEY.test(backup.savedOn)
     && areTexts(backup.done)
     && areTexts(backup.todo)
     && isRecord(backup.answers)
@@ -1971,7 +1994,8 @@ function isBackup(backup) {
     && Array.isArray(backup.stars)
     && backup.stars.every(isStar)
     && (backup.gifts === undefined || areTexts(backup.gifts))
-    && (backup.rewards === undefined || (Array.isArray(backup.rewards) && backup.rewards.every(Number.isInteger)));
+    && (backup.rewards === undefined || (Array.isArray(backup.rewards) && backup.rewards.every(Number.isInteger)))
+    && (backup.usedRewards === undefined || (isRecord(backup.usedRewards) && Object.values(backup.usedRewards).every((day) => DAY_KEY.test(day))));
 }
 
 async function readBackup(file) {
@@ -1993,7 +2017,7 @@ async function readBackup(file) {
 }
 
 function restoreBackup() {
-  for (const key of ["done", "todo", "answers", "stars", "gifts", "rewards"]) {
+  for (const key of ["done", "todo", "answers", "stars", "gifts", "rewards", "usedRewards"]) {
     // a backup made before the gift stars says nothing about them
     if (pendingBackup[key]) save(key, pendingBackup[key]);
   }

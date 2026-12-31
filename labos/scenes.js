@@ -80,6 +80,20 @@ export const choose = (state, target) => {
   state[key] = value;
 };
 
+// A step where each sentence gets one of the names proposed.
+export const sorting = ({ rows, names, ...step }) => ({
+  scene: ({ sorted }) => ({
+    id: step.title,
+    table: { words: true, rows: rows.map(([key, sentence, right]) => [sentence, ...names.map(([value, label]) => choice(sorted, key, value, label, right === value))]) },
+  }),
+  tap: ({ sorted }, target) => choose(sorted, target),
+  ready: ({ sorted }) => rows.every(([key, , right]) => sorted[key] === right),
+  show: ({ sorted }) => { for (const [key, , right] of rows) sorted[key] = right; },
+  ...step,
+});
+
+export const bars = (heights, { key = "bar", start = 1, wide = 0.6, ...look } = {}) => heights.map((height, i) => box(`${key}-${i}`, [start + i - wide / 2, 0, start + i + wide / 2, height], { tone: "seen", from: { y2: 0 }, ...look }));
+
 export const BAR = { y1: 0.36, y2: 0.62 };
 // A bar cut in two: what is explained, then what is left.
 export const split = (gained, total, { tap = false, picked, labels, handles, tones = ["model", "miss"] } = {}) => ({

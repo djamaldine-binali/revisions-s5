@@ -1858,6 +1858,7 @@ function renderStars(main) {
       el("h3", { class: "part" }, "Quiz sans faute"), rows(quizzes),
       el("h3", { class: "part" }, "Fiches lues"), rows(docs),
     ),
+    linkCard(),
     backupCard(),
   ));
 }
@@ -1879,9 +1880,20 @@ function receiveGift({ id, title, reason }) {
 function openReward(reward) {
   openedRewards.push(reward.stars);
   save("rewards", openedRewards);
-  route();
-  document.querySelector(`[data-reward="${reward.stars}"] button`).focus({ preventScroll: true });
-  showTicket(reward);
+  openTicket(reward);
+}
+
+function usedOn(goal) {
+  const use = server.uses.find((one) => one.stars === goal);
+  return use && dayMonth(dayKey(new Date(use.used_at)));
+}
+
+function openTicket(reward) {
+  showTicket(reward, usedOn(reward.stars), link?.approved && (() => useReward(reward.stars)), () => {
+    if (location.hash !== "#etoiles") return;
+    route();
+    document.querySelector(`[data-reward="${reward.stars}"] button`).focus({ preventScroll: true });
+  });
 }
 
 function rewardTicket(reward) {
@@ -1890,7 +1902,8 @@ function rewardTicket(reward) {
   const missing = goal - gifts.length;
   let words = null;
   if (opened) {
-    words = [el("span", {}, "Bon pour"), el("strong", {}, name), el("button", { type: "button", class: "btn", onclick: () => showTicket(reward) }, "Voir mon ticket")];
+    const used = usedOn(goal);
+    words = [el("span", {}, used ? `Utilisé le ${used}` : "Bon pour"), el("strong", {}, name), el("button", { type: "button", class: "btn", onclick: () => openTicket(reward) }, "Voir mon ticket")];
   } else if (missing > 0) {
     words = [
       el("strong", {}, "Récompense surprise"),
@@ -1906,11 +1919,85 @@ function rewardTicket(reward) {
 }
 
 function rewardsCard() {
-  const next = REWARDS.find((reward) => reward.stars > gifts.length);
-  const shown = REWARDS.filter((reward) => reward.stars <= gifts.length || reward === next);
+  const rewards = link?.approved ? server.rewards : REWARDS;
+  const next = rewards.find((reward) => reward.stars > gifts.length);
+  const shown = rewards.filter((reward) => reward.stars <= gifts.length || reward === next);
   return card(
     el("div", { class: "card-h big" }, el("h2", {}, "Mes récompenses"), el("span", { class: "meta" }, plural(gifts.length, "étoile cadeau", "étoiles cadeau"))),
     el("div", { class: "tickets" }, shown.map(rewardTicket)),
+  );
+}
+
+// ---------- The server: stars, words and tickets, once this device is accepted in admin.html
+
+const SERVER = "https://mnmchzyptqpjmugxnvkt.supabase.co/functions/v1";
+const readWords = load("readWords", []);
+let link = load("link", null);
+let server = load("server", { messages: [], rewards: [], uses: [] });
+
+const linkCode = () => link.token.slice(0, 4).toUpperCase();
+
+function deviceName() {
+  const { userAgent, maxTouchPoints } = navigator;
+  // an iPad presents itself as a Mac
+  if (/iPad/.test(userAgent) || (/Macintosh/.test(userAgent) && maxTouchPoints > 1)) return "iPad";
+  return ["iPhone", "Android", "Mac", "Windows"].find((name) => userAgent.includes(name)) ?? "Appareil";
+}
+
+async function callServer(name, body) {
+  const response = await fetch(`${SERVER}/${name}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: link.token, ...body }) });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+async function syncWithServer() {
+  const { approved, ...answer } = await callServer("device", { label: `${deviceName()}, code ${linkCode()}`, seen: [...gifts, ...readWords], shares: false });
+  const same = approved === link.approved && (!approved || JSON.stringify(answer) === JSON.stringify(server));
+  if (same) return;
+  link.approved = approved;
+  save("link", link);
+  if (approved) {
+    server = answer;
+    save("server", server);
+  }
+  if (location.hash === "#etoiles") route();
+}
+
+async function linkDevice() {
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  link = { token, approved: false };
+  try {
+    await syncWithServer();
+    save("link", link);
+  } catch {
+    link = null;
+    say("La demande n'est pas partie. Réessaie un peu plus tard.");
+  }
+  route();
+}
+
+async function useReward(goal) {
+  try {
+    await callServer("use-ticket", { stars: goal });
+  } catch {
+    return false;
+  }
+  server.uses.push({ stars: goal, used_at: new Date().toISOString() });
+  save("server", server);
+  return true;
+}
+
+function linkCard() {
+  if (link?.approved) {
+    return card(cardHead("Appareil relié"), el("p", { class: "kv" }, "Tes étoiles cadeau arrivent ici, et tu peux utiliser tes tickets."));
+  }
+  if (link) {
+    return card(cardHead("Demande envoyée"), kvRow("Code de cet appareil", linkCode()), el("p", { class: "note" }, "Il sera relié dès que la demande est acceptée."));
+  }
+  return card(
+    cardHead("Relier cet appareil"),
+    el("p", { class: "kv" }, "Pour utiliser tes tickets et recevoir tes étoiles cadeau. Tes réponses et tes séances cochées ne sont pas envoyées."),
+    el("div", { class: "actions" }, el("button", { type: "button", class: "btn2", "data-focus": "link", onclick: linkDevice }, "Relier")),
   );
 }
 
@@ -2191,9 +2278,18 @@ let postponed = null;
 
 function showMessage() {
   if (document.querySelector(".cheer, .party[open], .gift[open]")) return;
-  const gift = message?.gifts?.find((one) => !gifts.includes(one.id));
+  const offered = server.messages.filter(({ kind }) => kind === "star").map(({ id, title, body }) => ({ id, title, reason: body }));
+  const gift = [...(message?.gifts ?? []), ...offered].find((one) => !gifts.includes(one.id));
   if (gift) {
     receiveGift(gift);
+    return;
+  }
+  const word = server.messages.find(({ id, kind }) => kind === "text" && !readWords.includes(id));
+  if (word) {
+    cheer(word.body, "full").querySelector(".cheer-ok").addEventListener("click", () => {
+      readWords.push(word.id);
+      save("readWords", readWords);
+    });
     return;
   }
   if (!(message?.text || message?.askProgress) || message.id === load("message", null)) return;
@@ -2225,6 +2321,7 @@ async function checkMessage() {
   try {
     const response = await fetch("message.json", { cache: "no-cache" });
     if (response.ok) message = await response.json();
+    if (link) await syncWithServer();
   } catch {
     // offline: the next check will get it
   }

@@ -123,14 +123,24 @@ function signInCard() {
   return card("Connexion", null, form);
 }
 
-function sendCard(messages) {
+function starEffect(rewards, starCount) {
+  const next = rewards.find(({ stars }) => stars > starCount);
+  if (!next) return "Aucune récompense n'est prévue après.";
+  if (next.stars === starCount + 1) return `Elle débloque : ${next.name ?? "une récompense que tu n'as pas encore choisie"}.`;
+  return `Prochaine récompense à ${next.stars} étoiles.`;
+}
+
+function sendCard(messages, rewards, starCount) {
   const title = el("input", { name: "title", maxlength: 80, required: true, placeholder: "Bonnes révisions !" });
   const text = el("textarea", { name: "body", maxlength: 300, rows: 3, required: true });
   const titleField = el("label", {}, "Titre", title);
-  const send = el("button", { class: "btn" }, "Envoyer");
-  const kind = (value, label, checked) => el("label", {}, el("input", { type: "radio", name: "kind", value, checked }), label);
+  titleField.hidden = title.disabled = true;
+  const send = el("button", { class: "btn" }, "Envoyer sans étoile");
+  const kind = (value, label, effect, checked) => el("label", {}, el("input", { type: "radio", name: "kind", value, checked }), el("span", {}, el("b", {}, label), el("small", {}, effect)));
   const form = el("form", {},
-    el("fieldset", {}, el("legend", { class: "visually-hidden" }, "Que veux-tu envoyer ?"), kind("star", "Étoile cadeau", true), kind("text", "Message seul", false)),
+    el("fieldset", {}, el("legend", { class: "visually-hidden" }, "Que veux-tu envoyer ?"),
+      kind("text", "Un message, sans étoile ni récompense", "Elle le lit, et c'est tout. Rien ne change dans ses récompenses.", true),
+      kind("star", "Un message avec une étoile cadeau", `Ce sera sa ${starCount ? `${starCount + 1}e` : "1re"} étoile. ${starEffect(rewards, starCount)}`, false)),
     titleField,
     el("label", {}, "Texte", text),
     el("div", { class: "choices" }, send, button("Aperçu", () => {
@@ -138,10 +148,11 @@ function sendCard(messages) {
       if (form.kind.value === "star") giftStar(title.value, text.value);
       else cheer(text.value, "full");
     })));
+  const withOrWithout = () => (form.kind.value === "star" ? "avec une étoile" : "sans étoile");
   let asked = false;
   const askAgain = () => {
     asked = false;
-    send.textContent = "Envoyer";
+    send.textContent = `Envoyer ${withOrWithout()}`;
   };
   form.addEventListener("input", askAgain);
   form.addEventListener("change", () => {
@@ -153,14 +164,14 @@ function sendCard(messages) {
     event.preventDefault();
     if (!asked) {
       asked = true;
-      send.textContent = "Oui, envoyer maintenant";
+      send.textContent = `Oui, envoyer ${withOrWithout()}`;
       return;
     }
     const message = { kind: form.kind.value, title: title.disabled ? "Message" : title.value.trim(), body: text.value.trim() };
     change(send, () => call("/rest/v1/messages", { method: "POST", body: message }), "C'est envoyé.");
   });
   const sent = messages.map(({ kind: sentKind, title: sentTitle, body, sent_at, seen_at }) =>
-    row(sentKind === "star" ? `Étoile : ${sentTitle} ${body}` : body, `Envoyé le ${when(sent_at)}, ${seen_at ? `reçu le ${when(seen_at)}` : "pas encore reçu"}`));
+    row(sentKind === "star" ? `Avec une étoile : ${sentTitle} ${body}` : `Sans étoile : ${body}`, `Envoyé le ${when(sent_at)}, ${seen_at ? `reçu le ${when(seen_at)}` : "pas encore reçu"}`));
   return card("Envoyer", null, form, el("details", {}, el("summary", {}, `Déjà envoyés (${messages.length})`), rows(sent, "Rien pour l'instant.")));
 }
 
@@ -267,7 +278,7 @@ async function render() {
   const starCount = messages.filter(({ kind }) => kind === "star").length;
   page.append(
     el("h1", {}, "Révisions admin"),
-    usesCard(uses), sendCard(messages), rewardsCard(rewards, starCount), devicesCard(devices), await alertsCard(alerts),
+    usesCard(uses), sendCard(messages, rewards, starCount), rewardsCard(rewards, starCount), devicesCard(devices), await alertsCard(alerts),
     button("Me déconnecter", () => { keep(null); render(); }));
   main.replaceChildren(page);
 }

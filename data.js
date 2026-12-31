@@ -36,6 +36,7 @@ export const DOCS = {
   "cli-textes": { subject: "cli", title: "Clinique · Les textes des CM1 à CM3, à citer" },
   "neu-cm1": { subject: "neu", title: "Neuro · CM1 · Les apprentissages" },
   "neu-cm2": { subject: "neu", title: "Neuro · CM2 · La mémoire" },
+  "neu-cm3": { subject: "neu", title: "Neuro · CM3 · De la mémoire à sa trace" },
   "neu-vid1": { subject: "neu", title: "Neuro · Vidéos 1a et 1b · Le cerveau se transforme" },
   "neu-vid2": { subject: "neu", title: "Neuro · Vidéos 2 et 3 · La synapse s'ajuste" },
   "mep-cm1": { subject: "mep", title: "MEP · CM1 · Évaluer, pour quoi faire ?" },

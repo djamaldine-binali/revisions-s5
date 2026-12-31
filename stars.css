@@ -48,6 +48,26 @@
   .won .choices { justify-content: flex-start; }
 }
 
+/* The star offered, and the rewards it opens */
+.gift { width: min(640px, calc(100% - 32px)); max-width: none; margin: auto; padding: 0; border: 0; border-radius: 22px; background: none; }
+.gift::backdrop { background: rgba(30, 10, 25, .5); }
+.tickets { display: grid; gap: 12px; padding: 14px 16px 16px; }
+.ticket { --notch: 9px; position: relative; display: flex; align-items: center; min-height: 104px; border-radius: 12px; background: #ffe1ee; color: #3a1028; }
+.ticket .stub { align-self: stretch; flex: none; display: grid; place-items: center; width: 84px; border-right: 2px dashed #d9588d; }
+.ticket::before, .ticket::after { content: ""; position: absolute; left: calc(83px - var(--notch)); width: calc(var(--notch) * 2); height: var(--notch); background: var(--card); }
+.ticket::before { top: 0; border-radius: 0 0 var(--notch) var(--notch); }
+.ticket::after { bottom: 0; border-radius: var(--notch) var(--notch) 0 0; }
+.ticket .words { display: grid; justify-items: start; gap: 4px; padding: 14px 18px; font-size: 14px; line-height: 1.4; }
+.ticket strong { font-family: var(--serif); font-size: 21px; line-height: 1.15; text-wrap: balance; }
+.ticket strong:focus { outline: none; }
+.ticket .btn { margin-top: 6px; background: #a3174f; color: #fff; }
+.ticket.closed { background: var(--sunk); color: var(--ink); }
+.ticket.closed .words { color: var(--grey); }
+.ticket.closed strong { color: var(--ink); }
+.ticket.closed .stub { border-color: var(--soft); }
+.ticket.closed .stub .star { filter: grayscale(1); opacity: .45; }
+.goal { display: flex; align-items: center; margin-top: 4px; }
+
 /* The board */
 .tray { display: flex; align-items: center; gap: 14px; padding: 10px 16px; }
 .tray .star { cursor: grab; touch-action: none; }

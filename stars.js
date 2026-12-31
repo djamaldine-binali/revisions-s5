@@ -115,7 +115,7 @@ function sway(panel) {
   for (const type of ["pointerleave", "pointercancel"]) panel.addEventListener(type, () => { pointer = null; box = null; });
 }
 
-export function wonCard(over, title, text, onplace, otherAction) {
+export function wonCard(over, title, text, label, onclick, otherAction) {
   const rising = Array.from({ length: 11 }, (_, i) => {
     const left = i % 2 ? 1 + (i * 7) % 13 : 85 + (i * 5) % 13;
     return `<span style="left: ${left}%; --t: ${6 + (i * 5) % 6}s; --late: ${-(i * 1.7)}s; --sway: ${i % 2 ? 14 : -14}px">${starHtml(12 + (i * 7) % 15, "spark", `--f: ${(i * 4) % 13}`, (i + 1) % 3)}</span>`;
@@ -123,12 +123,14 @@ export function wonCard(over, title, text, onplace, otherAction) {
   const panel = node(`<section class="won">
     <div class="rising" aria-hidden="true">${rising}</div>
     <div class="stage" aria-hidden="true"><div class="beams"><i class="beam pink"></i><i class="beam green"></i></div><div class="jewel"><div class="burst"></div><span class="gem"><i></i></span>${'<i class="glint"></i>'.repeat(4)}</div></div>
-    <div class="words"><p class="k"></p><h2 class="big" tabindex="-1"></h2><p class="sub"></p><div class="choices"><button type="button" class="btn gold">Poser mon étoile</button></div></div>
+    <div class="words"><p class="k"></p><h2 class="big" tabindex="-1"></h2><p class="sub"></p><div class="choices"><button type="button" class="btn gold"></button></div></div>
   </section>`);
   panel.querySelector(".k").textContent = over;
   panel.querySelector(".big").textContent = title;
   panel.querySelector(".sub").textContent = text;
-  panel.querySelector("button").addEventListener("click", onplace);
+  const button = panel.querySelector("button");
+  button.textContent = label;
+  button.addEventListener("click", onclick);
   if (otherAction) panel.querySelector(".choices").append(otherAction);
 
   const jewel = panel.querySelector(".jewel");
@@ -145,6 +147,30 @@ export function wonCard(over, title, text, onplace, otherAction) {
   }, { threshold: .4 });
   seen.observe(jewel);
   return panel;
+}
+
+// ---------- The star offered, and the ticket it opens
+
+export function giftStar(title, reason, onclose) {
+  const dialog = node('<dialog class="gift" aria-label="Étoile cadeau"></dialog>');
+  const later = node('<button type="button" class="btn2">Plus tard</button>');
+  later.addEventListener("click", () => dialog.close());
+  dialog.append(wonCard("Étoile cadeau", title, reason, "Voir mes récompenses", () => dialog.close("look"), later));
+  dialog.addEventListener("close", () => {
+    dialog.remove();
+    onclose(dialog.returnValue === "look");
+  });
+  document.body.append(dialog);
+  dialog.showModal();
+  dialog.querySelector(".big").focus();
+}
+
+export function unwrap(ticket) {
+  if (calm.matches) return;
+  const host = node('<span class="burst"></span>');
+  ticket.append(host);
+  glitter(host, ticket.offsetWidth * .5, 24, VIVID);
+  ticket.animate([{ transform: "perspective(900px) rotateX(-90deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: "cubic-bezier(.2, .8, .3, 1)" });
 }
 
 // ---------- Placing a star

@@ -1,6 +1,6 @@
-import { SUBJECTS, DOCS, MERGED_DOCS, PLAN, STAGE } from "./data.js";
+import { SUBJECTS, DOCS, MERGED_DOCS, PLAN, REWARDS, STAGE } from "./data.js";
 import { cheer, cheerText } from "./cheer.js";
-import { badge, celebrate, dragStar, dye, followMouse, placedStar, splash, star, twinkle, wonCard } from "./stars.js";
+import { badge, celebrate, dragStar, dye, followMouse, giftStar, placedStar, splash, star, twinkle, unwrap, wonCard } from "./stars.js";
 import { QUIZZES, FORMATS } from "./quizzes.js";
 import { EXAMS } from "./exams.js";
 import { LABS, labName, labNumber, lowerFirst, mountLab } from "./labo.js";
@@ -1045,7 +1045,7 @@ function renderDoc(main, id, quizId) {
   main.replaceChildren(
     topbar("#aujourdhui", info.title, `Page ${page + 1} sur ${pages.count} · écarte deux doigts pour zoomer${GLOSSARY[id] ? " · touche ce qui est souligné pour voir l'explication" : ""}`),
     el("div", { class: "pages" }, docPage(id, page, pages, `${info.title}, page ${page + 1} sur ${pages.count}`)),
-    last && docState.starred && isWaiting(`doc/${id}`) ? el("div", { class: "wrap narrow" }, wonCard(info.title, "Fiche terminée", "Tu l'as lue jusqu'au bout pour la première fois. Elle te donne une étoile.", () => { location.hash = "#etoiles"; }, QUIZZES[quizId] ? el("a", { class: "btn2", href: `#quiz/${quizId}` }, `Faire ${quizName(quizId)}`) : null)) : "",
+    last && docState.starred && isWaiting(`doc/${id}`) ? el("div", { class: "wrap narrow" }, wonCard(info.title, "Fiche terminée", "Tu l'as lue jusqu'au bout pour la première fois. Elle te donne une étoile.", "Poser mon étoile", () => { location.hash = "#etoiles"; }, QUIZZES[quizId] ? el("a", { class: "btn2", href: `#quiz/${quizId}` }, `Faire ${quizName(quizId)}`) : null)) : "",
     el("div", { class: "bar" }, el("div", { class: "bar-in" },
       el("button", { type: "button", class: "btn2 square", "aria-label": "Page précédente", "data-focus": "doc-prev", disabled: page === 0, onclick: () => go(-1) }, icon("back")),
       el("div", { class: "mid" },
@@ -1637,7 +1637,7 @@ function quizResult() {
     cheer(cheerText(kind, score, scored.length ? sum / scored.length : undefined), exam ? "full" : "bubble");
   }
   return el("div", { class: "wrap narrow quiz-wrap" },
-    run.starred && isWaiting(`quiz/${run.id}`) ? wonCard(run.quiz.title, `${formatPoints(sum)} sur ${scored.length}`, "Sans faute. Ce quiz te donne une étoile.", () => {
+    run.starred && isWaiting(`quiz/${run.id}`) ? wonCard(run.quiz.title, `${formatPoints(sum)} sur ${scored.length}`, "Sans faute. Ce quiz te donne une étoile.", "Poser mon étoile", () => {
       run = null;
       location.replace("#etoiles");
     }) : el("div", { class: "stat score" },
@@ -1865,6 +1865,7 @@ function renderStars(main) {
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead(`${plural(placedCount, "étoile", "étoiles")}, ${plural(STAR_SUBJECTS.filter(hasBadge).length, "badge", "badges")}`, "Mes étoiles"),
     tray,
+    gifts.length ? rewardsCard() : null,
     el("div", { class: "board", onpointermove: followMouse }, cells, el("p", { class: "rule" }, "Une étoile par quiz sans faute, une par fiche lue jusqu'au bout. Toutes réunies : un badge.")),
     card(
       el("div", { class: "card-h big" }, mark, el("h2", {}, SUBJECTS[starSubject]), el("span", { class: "meta" }, `${countedOn(starSubject)} sur ${quizzes.length + docs.length}`)),
@@ -1875,12 +1876,64 @@ function renderStars(main) {
   ));
 }
 
+// ---------- Rewards: opened by the gift stars, then claimed in real life
+
+const gifts = load("gifts", []);
+const openedRewards = load("rewards", []);
+
+function receiveGift({ id, title, reason }) {
+  giftStar(title, reason, (look) => {
+    gifts.push(id);
+    save("gifts", gifts);
+    if (location.hash === "#etoiles") route();
+    else if (look) location.hash = "#etoiles";
+  });
+}
+
+function openReward(reward) {
+  openedRewards.push(reward.stars);
+  save("rewards", openedRewards);
+  route();
+  const ticket = document.querySelector(`[data-reward="${reward.stars}"]`);
+  ticket.querySelector("strong").focus({ preventScroll: true });
+  unwrap(ticket);
+}
+
+function rewardTicket(reward) {
+  const { stars: goal, name } = reward;
+  const missing = goal - gifts.length;
+  let words = null;
+  if (openedRewards.includes(goal)) {
+    words = [el("span", {}, "Bon pour"), el("strong", { tabindex: "-1" }, name), el("span", {}, "Montre-moi ce ticket quand tu en as envie.")];
+  } else if (missing > 0) {
+    words = [
+      el("strong", {}, "Récompense surprise"),
+      el("span", {}, `Encore ${plural(missing, "étoile cadeau", "étoiles cadeau")} et tu la découvres.`),
+      el("span", { class: "goal", "aria-hidden": "true" }, Array.from({ length: goal }, (_, i) => (i < gifts.length ? star(26, "mini") : el("span", { class: "slot" })))),
+    ];
+  } else if (name) {
+    words = [el("strong", {}, "Récompense débloquée"), el("button", { type: "button", class: "btn", onclick: () => openReward(reward) }, "Découvrir")];
+  } else {
+    words = [el("strong", {}, "Récompense débloquée"), el("span", {}, "Elle se prépare, tu la découvriras bientôt.")];
+  }
+  return el("div", { class: missing > 0 ? "ticket closed" : "ticket", "data-reward": goal }, el("span", { class: "stub" }, star(44)), el("div", { class: "words" }, words));
+}
+
+function rewardsCard() {
+  const next = REWARDS.find((reward) => reward.stars > gifts.length);
+  const shown = REWARDS.filter((reward) => reward.stars <= gifts.length || reward === next);
+  return card(
+    el("div", { class: "card-h big" }, el("h2", {}, "Mes récompenses"), el("span", { class: "meta" }, plural(gifts.length, "étoile cadeau", "étoiles cadeau"))),
+    el("div", { class: "tickets" }, shown.map(rewardTicket)),
+  );
+}
+
 // ---------- Backup: her progress lives only on this device, a file carries it elsewhere
 
 const BACKUP_APP = "revisions-s5";
 let pendingBackup = null;
 
-const currentProgress = () => ({ app: BACKUP_APP, savedOn: today(), done: [...done], todo: [...todoDone], answers, stars });
+const currentProgress = () => ({ app: BACKUP_APP, savedOn: today(), done: [...done], todo: [...todoDone], answers, stars, gifts, rewards: openedRewards });
 
 async function saveBackup() {
   const backup = currentProgress();
@@ -1916,7 +1969,9 @@ function isBackup(backup) {
     && isRecord(backup.answers)
     && Object.values(backup.answers).every((one) => typeof one?.right === "boolean" && Number.isFinite(one.at) && [one.left, one.rights].every((count) => count === undefined || Number.isInteger(count)))
     && Array.isArray(backup.stars)
-    && backup.stars.every(isStar);
+    && backup.stars.every(isStar)
+    && (backup.gifts === undefined || areTexts(backup.gifts))
+    && (backup.rewards === undefined || (Array.isArray(backup.rewards) && backup.rewards.every(Number.isInteger)));
 }
 
 async function readBackup(file) {
@@ -1938,7 +1993,10 @@ async function readBackup(file) {
 }
 
 function restoreBackup() {
-  for (const key of ["done", "todo", "answers", "stars"]) save(key, pendingBackup[key]);
+  for (const key of ["done", "todo", "answers", "stars", "gifts", "rewards"]) {
+    // a backup made before the gift stars says nothing about them
+    if (pendingBackup[key]) save(key, pendingBackup[key]);
+  }
   location.reload();
 }
 
@@ -2139,13 +2197,20 @@ window.addEventListener("hashchange", () => {
 // ---------- A word sent through message.json, shown until she taps "Merci !".
 // `askProgress` holds a request to send her progress, instead of `text`:
 // an app still running the older code ignores it rather than showing it as a plain word.
+// `gifts` keeps every star offered, so that one sent while the app is closed is not lost.
 
 const PROGRESS_URL = "https://msiavcetapdbbtcjiqan.supabase.co/functions/v1/revision-progress";
 let message = null;
 let postponed = null;
 
 function showMessage() {
-  if (!(message?.text || message?.askProgress) || message.id === load("message", null) || document.querySelector(".cheer, .party[open]")) return;
+  if (document.querySelector(".cheer, .party[open], .gift[open]")) return;
+  const gift = message?.gifts?.find((one) => !gifts.includes(one.id));
+  if (gift) {
+    receiveGift(gift);
+    return;
+  }
+  if (!(message?.text || message?.askProgress) || message.id === load("message", null)) return;
   const { id, text, askProgress } = message;
   if (!askProgress) {
     cheer(text, "full").querySelector(".cheer-ok").addEventListener("click", () => save("message", id));

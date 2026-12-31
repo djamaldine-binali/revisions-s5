@@ -1,5 +1,5 @@
 import { arrow, box, card, dot, line, text } from "./figure.js";
-import { aside, live, miss, model, recap, seen, term } from "./text.js";
+import { aside, live, miss, model, recap, term } from "./text.js";
 import { bars, choice, choose, sorting } from "./scenes.js";
 
 const BELL_END = 5;
@@ -63,7 +63,7 @@ export default {
   course: "CM1",
   scope: "apprendre un lien : Pavlov, Skinner, puis apprendre en regardant",
   quiz: "neu-a",
-  start: () => ({ heard: [], pairs: 0, sorted: {}, meat: TOGETHER, presses: 1, deal: {}, deals: [] }),
+  start: () => ({ heard: [], pairs: 0, sorted: {}, meat: TOGETHER, presses: 0, deal: {}, deals: [] }),
   steps: [
     {
       title: "Qu'est-ce qui fait saliver le chien ?",
@@ -132,8 +132,9 @@ export default {
       beats: [
         () => `${term("miss", "Le conditionnement à la trace", "", "Quand la viande arrive, la cloche est finie. Il faut en garder une trace en mémoire pour faire le lien.")}
           <p>La durée de la pause change l'apprentissage.</p>`,
-        () => `${term("model", "Le conditionnement au délai", "", "Pas de pause. La viande arrive pendant la cloche, et les deux s'arrêtent ensemble : le lien est facile à faire.")}
-          <p>Si la viande arrive juste à la fin de la cloche, sans pause, c'est aussi « au délai » : le diaporama le montre comme un deuxième cas.</p>`,
+        () => `${term("model", "Le conditionnement au délai", "", "Sans pause, comme au départ : la viande arrive pendant la cloche, et les deux s'arrêtent ensemble. Le lien est facile à faire.")}
+          <p>Un deuxième cas est aussi « au délai » : la viande arrive juste quand la cloche s'arrête, sans chevauchement. On parle de <strong>contiguïté</strong>, ou de « délai 2 ».</p>
+          <p>Ramène la viande vers la gauche pour revoir les deux.</p>`,
       ],
     },
     sorting({
@@ -163,8 +164,8 @@ export default {
         view: { x0: 0, x1: 10, y0: 0, y1: 10 },
         marks: [
           card("lever", "levier", [2.2, 7.6], { w: 118, tone: "model", tap: "lever" }),
-          arrow("gives", [4.2, 7.6, 5.9, 7.6, 4], { tone: "model", dim: presses > 1 ? 1 : 0 }),
-          card("food", "nourriture", [7.9, 7.6], { w: 124, tone: "seen", dim: presses > 1 ? 1 : 0 }),
+          arrow("gives", [4.2, 7.6, 5.9, 7.6, 4], { tone: "model", dim: presses ? 1 : 0 }),
+          card("food", "nourriture", [7.9, 7.6], { w: 124, tone: "seen", dim: presses ? 1 : 0 }),
           line("time", [0.2, 2, 9.8, 2], { look: "thin" }),
           ...PRESSES.map((time, i) => dot(`press-${i}`, [time, 2], { tone: "model", dim: i < presses ? 1 : 0 })),
           text("said", "chaque point est un appui", [0.2, 3], { look: "soft" }),
@@ -176,9 +177,10 @@ export default {
       beats: [
         () => `<p>Les points se rapprochent : la nourriture arrive, donc il appuie de plus en plus souvent.</p>
           ${term("model", "Le conditionnement opérant", "", "Un comportement devient plus ou moins fréquent, ou intense, à cause de ses conséquences.")}
-          <p>Le rat est <strong>actif</strong> : c'est son action qui provoque la suite.</p>`,
+          <p>Le rat est <strong>actif</strong> : c'est son action qui provoque la suite.</p>
+          ${aside("Les moments des appuis sont inventés.")}`,
         () => `${term("model", "La loi de l'effet", "", "De Thorndike : un comportement suivi d'une conséquence satisfaisante se renforce.")}
-          <p>Skinner l'étudie dans sa boîte, avec un rat et un levier, ou un pigeon qui donne un coup de bec sur un carré lumineux.</p>
+          <p>Skinner l'étudie dans sa boîte, avec un rat et un levier, ou un pigeon qui donne un coup de bec sur un carré lumineux. (La diapo écrit « pingouin ».)</p>
           <p>D'où ses autres noms : <strong>instrumental</strong>, <strong>thorndikien</strong>, <strong>skinnérien</strong>, de <strong>type R</strong> ou de <strong>type II</strong>, par <strong>essai-erreur</strong>.</p>`,
       ],
     },
@@ -222,8 +224,8 @@ export default {
         ["door", "Il va droit à la porte.", "chimp"],
       ],
       names: [["child", "enfant"], ["chimp", "chimpanzé"]],
-      beats: [() => `<p>C'est la vidéo du cours (Crawford et Spence, 1939). Les deux ont appris en regardant, mais l'enfant copie tout.</p>
-        ${term("seen", "L'apprentissage social", "", "On observe ce que fait l'autre, on voit ce que ça entraîne, puis on l'imite.")}
+      beats: [() => `<p>C'est la vidéo du cours (Crawford et Spence, 1939). Les deux ont appris en regardant, mais l'enfant copie tout. Le chimpanzé, un « primate non humain », ne garde que l'utile.</p>
+        ${term("seen", "L'apprentissage social", "", "On observe ce que fait l'autre, on voit ce que ça entraîne, puis on l'imite. On dit aussi : apprentissage par observation.")}
         <p>Le cours le range à part : ni associatif, ni non associatif.</p>`],
     }),
     recap(() => timeline(7), "", [

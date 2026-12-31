@@ -11,19 +11,20 @@ const POINT_A = [[1, 95], [3, 38], [12, 14], [29, 2]];
 
 const STARTLE = [90, 66, 42, 22, 10];
 const BACK = {
-  time: "3 jours sans le son, et le sursaut revient tout seul.",
-  other: "Un autre stimulus, fort et désagréable, et le sursaut revient aussitôt.",
+  time: "3 jours sans le son. On le rejoue : le rat <strong>sursaute de nouveau</strong>.",
+  other: "Un autre stimulus, fort et désagréable. On rejoue le son : le rat <strong>sursaute de nouveau</strong>.",
 };
 
 const jump = (state) => ({
   id: "startle",
   label: "Le sursaut du rat à chaque son",
-  view: { x0: 0.3, x1: 7.7, y0: -52, y1: 104 },
+  view: { x0: 0.3, x1: 7.9, y0: -52, y1: 104 },
   marks: [
     ...bars(STARTLE),
     text("sounds", "son répété", [3, 0], { dy: 24, anchor: "middle", look: "soft" }),
-    line("gap", [6, 0, 6, 96], { look: "dotted" }),
-    box("back", [6.7, 0, 7.3, state.tried.length ? 82 : 0], { tone: "model" }),
+    line("gap", [5.8, 0, 5.8, 96], { look: "dotted" }),
+    box("back-time", [6.2, 0, 6.8, state.tried.includes("time") ? 82 : 0], { tone: "model" }),
+    box("back-other", [7.1, 0, 7.7, state.tried.includes("other") ? 82 : 0], { tone: "miss" }),
     card("time", "3 jours sans son", [2, -38], { w: 146, tone: "model", tap: "time", on: state.tried.at(-1) === "time" }),
     card("other", "autre stimulus", [6, -38], { w: 134, tone: "miss", tap: "other", on: state.tried.at(-1) === "other" }),
   ],
@@ -43,7 +44,7 @@ const shocked = (given) => ({
   ],
 });
 
-const SERIES = { three: [60, 48, 30, 16, 6, 0, 0], ten: [84, 74, 62, 50, 40, 30, 20] };
+const SERIES = { three: [60, 48, 30, 16, 6, 0, 0], ten: [70, 65, 58, 50, 42, 34, 26] };
 
 export default {
   title: "S'habituer, ou s'alarmer",
@@ -67,10 +68,13 @@ export default {
       show: (state) => { state.jets = 6; },
       live: ({ jets }) => live(`branchies rentrées à ${number(WITHDRAWN[jets - 1])} %`),
       beats: [
-        () => `${term("model", "L'habituation", "", "Une réponse automatique diminue quand le même stimulus se répète.")}
-          <p>C'est ce qui t'arrive avec le bruit du frigo. Plus le stimulus est <strong>faible</strong>, plus on s'habitue vite.</p>`,
-        () => `<p>On n'associe rien à rien : c'est un apprentissage <strong>non associatif</strong>.</p>
-          <p>L'expérience est de <strong>Carew et Kandel, 1974</strong>. L'Aplysie n'a pas de vertèbres : c'est un invertébré.</p>`,
+        () => `${term("model", "L'habituation", "", "Une réponse automatique, un réflexe, diminue quand le même stimulus se répète.")}
+          <p>Ici, le <strong>stimulus</strong> est le jet d'eau, ce qui provoque la réaction. La <strong>réponse</strong>, c'est rentrer les branchies.</p>
+          <p>C'est ce qui t'arrive avec le bruit du frigo.</p>`,
+        () => `<p>Plus le stimulus est <strong>faible</strong>, plus on s'habitue vite.</p>
+          <p>On n'associe rien à rien : c'est un apprentissage <strong>non associatif</strong>.</p>
+          <p>L'expérience est de <strong>Carew et Kandel, 1974</strong>. L'Aplysie n'a pas de vertèbres : c'est un invertébré.</p>
+          ${aside("Pourcentages lus sur le graphique du cours, à peu près.")}`,
       ],
     },
     {
@@ -108,9 +112,9 @@ export default {
       show: (state) => { state.tried = ["time", "other"]; },
       live: ({ tried }) => (tried.length ? `<p>${BACK[tried.at(-1)]}</p>` : ""),
       beats: [
-        () => `${term("model", "Le recouvrement spontané", "", "Il suffit d'attendre assez longtemps sans le stimulus : la réaction revient seule.")}
-          ${term("miss", "La déshabituation", "", "Un autre stimulus la fait revenir, avant qu'elle soit revenue seule.")}`,
-        () => `<p>Le résultat est le même, mais pas la cause : <strong>le temps</strong>, ou <strong>un autre stimulus</strong>. C'est un piège classique du QCM.</p>
+        () => `${term("model", "Le recouvrement spontané", "", "On arrête le stimulus assez longtemps. Quand on le présente à nouveau, la réaction est revenue.")}
+          ${term("miss", "La déshabituation", "", "Un autre stimulus, souvent désagréable (« aversif »), fait revenir la réaction au premier, avant que le temps ne l'ait fait.")}`,
+        () => `<p>Le résultat est le même, mais pas la cause : <strong>le temps</strong>, ou <strong>un autre stimulus</strong>. C'est un piège classique du QCM. Tous deux sont des propriétés de l'habituation.</p>
           ${term("seen", "La robustesse", "", "Combien de temps l'habituation dure. Si elle est robuste, le recouvrement est plus lent.")}
           ${aside("La hauteur des barres est inventée. Les 3 jours viennent du cours.")}`,
       ],
@@ -128,12 +132,12 @@ export default {
           ${term("seen", "Le stimulus test", "ST", "Le jet d'eau, toujours le même. On mesure la réaction qu'il provoque.")}
           ${term("miss", "Le stimulus sensibilisant", "SS", "Le choc. C'est lui qui augmente la réaction.")}`,
         () => `<p>Il faut donc <strong>deux stimuli</strong>, et ils peuvent être très différents : de l'eau et de l'électricité. Mais elle n'apprend pas de lien entre eux : c'est aussi <strong>non associatif</strong>.</p>
-          <p>Ensuite, l'effet <strong>diminue</strong>. Si on continue le jet d'eau seul, elle finit même par s'y habituer.</p>`,
+          <p>Ensuite, l'effet <strong>diminue</strong>. Si on continue le jet d'eau seul, elle finit même par s'y habituer. Plus tard, après une pause, la réaction est revenue à son niveau de départ.</p>`,
       ],
     },
     {
       title: "Trois chocs, ou dix ?",
-      ask: "Retour chez l'humain, avec le réflexe du ventre. Compare les deux.",
+      ask: "Retour chez l'humain. On donne 3 ou 10 chocs électriques, puis on touche le ventre plusieurs fois. Compare la réaction.",
       scene: ({ shocks }) => ({
         id: "three-ten",
         label: "La réponse du ventre après trois ou dix chocs",
@@ -149,18 +153,18 @@ export default {
       tap: (state, key) => { state.shocks = key; state.seenShocks.push(key); },
       ready: ({ seenShocks }) => seenShocks.includes("three") && seenShocks.includes("ten"),
       show: (state) => { Object.assign(state, { shocks: "ten", seenShocks: ["three", "ten"] }); },
-      beats: [() => `<p>Avec 10 chocs, la réaction est plus <strong>forte</strong> et dure plus <strong>longtemps</strong>.</p>
-        <p>Plus le stimulus sensibilisant est fort, plus la sensibilisation est forte et durable.</p>
+      beats: [() => `<p>Avec 10 chocs, la réaction dure bien plus <strong>longtemps</strong>.</p>
+        <p>C'est la règle du cours : plus le stimulus sensibilisant est fort, plus la sensibilisation est <strong>forte et durable</strong>.</p>
         <p>C'est encore Hagbarth et Kugelberg, 1958 : ils ont montré l'habituation <strong>et</strong> la sensibilisation.</p>
         ${aside("Les barres montrent l'idée, pas les mesures exactes.")}`],
     },
     {
       title: "Et si elle réagissait déjà à fond ?",
-      ask: "En noir, la réaction de départ. En violet, ce que le choc ajoute. Monte la réaction de départ tout en haut.",
+      ask: "En bas, la réaction de départ. Au-dessus, en violet, ce que le choc ajoute. Monte la réaction de départ tout en haut.",
       scene: (state) => ({
         id: "ceiling",
         label: "La réaction de départ et ce que le choc y ajoute",
-        axes: { x: " ", y: "Réaction, en %", xTicks: [] },
+        axes: { y: "Réaction, en %", xTicks: [] },
         view: { x0: 0, x1: 4, y0: 0, y1: 110 },
         marks: [
           box("start", [1.4, 0, 2.6, state.level], { tone: "seen" }),
@@ -196,9 +200,9 @@ export default {
       ["model", "", "L'habituation", "la réaction baisse quand le même stimulus se répète"],
       ["model", "", "La spécificité", "on s'habitue à ce stimulus-là, parfois à un stimulus proche"],
       ["", "", "La robustesse", "la durée de l'habituation"],
-      ["model", "", "Le recouvrement spontané", "la réaction revient avec le temps"],
-      ["miss", "", "La déshabituation", "la réaction revient grâce à un autre stimulus"],
-      ["model", "", "La sensibilisation", "la réaction monte après un stimulus fort"],
+      ["model", "", "Le recouvrement spontané", "après une longue pause, le stimulus fait réagir à nouveau"],
+      ["miss", "", "La déshabituation", "un autre stimulus fait revenir la réaction au premier"],
+      ["model", "", "La sensibilisation", "la réaction à un stimulus monte, car un autre est venu avant"],
       ["seen", "ST", "Le stimulus test", "celui dont on mesure la réaction"],
       ["miss", "SS", "Le stimulus sensibilisant", "celui qui augmente la réaction"],
       ["miss", "", "L'effet plafond", "la réaction est déjà au maximum"],

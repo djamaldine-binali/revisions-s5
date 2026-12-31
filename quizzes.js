@@ -1700,6 +1700,7 @@ export const QUIZZES = {
     scope: "diapos 72 à 114 (vidéos 2 et 3)",
     questions: [
       {
+        lab: "neu-aplysie",
         q: "L'habituation chez l'Aplysie…",
         options: [
           "repose sur des processus « principalement » présynaptiques (vision historique)",
@@ -1714,6 +1715,7 @@ export const QUIZZES = {
       },
       {
         id: "18lxfiy",
+        lab: "neu-aplysie",
         q: "La sensibilisation chez l'Aplysie…",
         options: [
           "un interneurone facilitateur (L29) libère de la sérotonine (5-HT)",
@@ -1727,6 +1729,7 @@ export const QUIZZES = {
         src: "diapos 75-78",
       },
       {
+        lab: "neu-aplysie",
         q: "Les changements morphologiques à long terme chez l'Aplysie…",
         options: [
           "après une sensibilisation à long terme, les contacts entre neurone sensoriel et motoneurone augmentent",
@@ -1741,6 +1744,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-synapse",
         q: "La potentialisation à long terme (PLT)…",
         options: [
           "s'induit par un tétanus : une stimulation haute fréquence (ex. 200 Hz pendant 1 s)",
@@ -1754,6 +1758,7 @@ export const QUIZZES = {
         src: "diapos 82-91",
       },
       {
+        lab: "neu-synapse",
         q: "Les propriétés de la PLT…",
         options: [
           "spécificité : seule la voie stimulée est potentialisée",
@@ -1767,6 +1772,7 @@ export const QUIZZES = {
         src: "diapos 88-94",
       },
       {
+        lab: "neu-synapse",
         q: "Les récepteurs du glutamate…",
         options: [
           "le GABA est le neurotransmetteur de ces synapses",
@@ -1781,6 +1787,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-synapse",
         q: "PLT et DLT…",
         options: [
           "une forte entrée de Ca++ post-synaptique conduit à la PLT",
@@ -1795,6 +1802,7 @@ export const QUIZZES = {
       },
       {
         base: true,
+        lab: "neu-volume",
         q: "Les systèmes modulateurs…",
         options: [
           "ne se trouvent pas là où se produit la plasticité, mais la modifient (Krasne, 1978)",
@@ -1808,6 +1816,7 @@ export const QUIZZES = {
         src: "diapos 108-111",
       },
       {
+        lab: "neu-volume",
         q: "Les origines des neuromodulateurs…",
         options: [
           "noradrénaline : locus coeruleus",
@@ -1821,6 +1830,7 @@ export const QUIZZES = {
         src: "diapos 110-111",
       },
       {
+        lab: "neu-volume",
         q: "La modulation noradrénergique (Lim et al., 2010)…",
         options: [
           "on stimule le locus coeruleus en même temps qu'une SHF de l'hippocampe",
@@ -1833,22 +1843,22 @@ export const QUIZZES = {
         why: "E : c'est tout l'objet de l'expérience : faire varier la NA disponible change la plasticité.",
         src: "diapos 113-114",
       },
-      { q: "Chez l'Aplysie, l'habituation du retrait des branchies…", options: ["s'accompagne d'une baisse de l'entrée de Ca2+ dans le neurone sensoriel", "fait libérer moins de neurotransmetteur", "se traduit à long terme par moins de contacts entre neurone sensoriel et motoneurone", "fait intervenir l'interneurone L29", "augmente le PPSE du motoneurone"], answer: [0, 1, 2], why: "D : L29 intervient dans la sensibilisation. E : le PPSE baisse.", src: "diapos 74 et 79" },
-      { q: "La robustesse de la sensibilisation chez l'Aplysie augmente avec…", options: ["la répétition : 1 choc, puis 4 chocs, puis 4 trains par jour pendant 4 jours", "la baisse de la sérotonine", "l'arrêt de toute stimulation", "l'intensité du stimulus test seulement", "un choc unique très faible"], answer: [0], why: "La diapo 78 compare ces trois conditions : plus on répète, plus c'est robuste.", src: "diapo 78" },
-      { q: "Une stimulation de haute fréquence (tétanus) dans l'hippocampe…", options: ["peut durer 1 s à 200 Hz", "induit une potentialisation à long terme", "est suivie de simples chocs toutes les 30 s pour mesurer la réponse", "induit une dépression à long terme", "diminue l'entrée de Ca2+"], answer: [0, 1, 2], why: "D : la DLT vient d'une stimulation de basse fréquence. E : la PLT suppose une forte entrée de Ca2+.", src: "diapos 83-85" },
-      { q: "La coopérativité de la PLT signifie que…", options: ["une stimulation de trop faible intensité ne potentialise pas", "il faut activer assez de fibres en même temps", "une voie faible associée à une voie forte est renforcée", "seule la voie stimulée change", "la PLT se transmet à tout le cerveau"], answer: [0, 1], why: "C : c'est l'associativité ; D : la spécificité. E : elle est spécifique de la voie stimulée.", src: "diapos 88-94" },
-      { base: true, q: "La dépression à long terme (DLT)…", options: ["suit une stimulation de basse fréquence", "diminue durablement le PPSE", "est spécifique et associative", "suppose une très forte entrée de Ca2+", "n'existe que chez l'Aplysie"], answer: [0, 1, 2], why: "D : une entrée de Ca2+ faible conduit à la DLT. E : elle est étudiée ici dans l'hippocampe.", src: "diapos 96-102" },
-      { base: true, q: "Le récepteur NMDA…", options: ["laisse entrer le Ca2+", "s'ouvre quand le neurone postsynaptique est assez actif", "est un récepteur du glutamate", "fait passer le Na+ qui produit la transmission habituelle", "est un récepteur du GABA"], answer: [0, 1, 2], why: "D : c'est le rôle du récepteur AMPA. E : c'est un récepteur du glutamate.", src: "diapos 99-103" },
-      { q: "Pour Krasne (1978), un système modulateur…", options: ["ne se trouve pas là où la plasticité se produit", "peut en modifier le développement, le maintien et l'expression", "est une synapse entre deux neurones voisins", "agit uniquement sur les muscles", "est un groupe de neurones de l'hippocampe"], answer: [0, 1], why: "Ces systèmes viennent du tronc cérébral, ont peu de neurones et sont divergents.", src: "diapo 108" },
-      { q: "Les systèmes modulateurs excitateurs, et leur origine :", options: ["noradrénaline, locus coeruleus", "sérotonine, noyaux du raphé", "acétylcholine, noyaux du pont", "dopamine, substance noire et aire tegmentale ventrale", "GABA, locus coeruleus"], answer: [0, 1, 2, 3], why: "E : le GABA est le système modulateur inhibiteur.", src: "diapos 110-111" },
-      { q: "Dans l'expérience de Lim et al. (2010)…", options: ["on stimule l'hippocampe à haute fréquence", "on enregistre dans le cortex préfrontal", "stimuler en plus le locus coeruleus renforce la PLT", "la clonidine augmente la noradrénaline disponible", "la nisoxétine bloque la recapture de la noradrénaline"], answer: [0, 1, 2, 4], why: "D : la clonidine diminue la noradrénaline disponible ; la PLT est alors presque absente.", src: "diapos 113-114" },
-      { q: "D'après la diapo 114, jouent aussi sur la recapture des monoamines…", options: ["les antidépresseurs", "la cocaïne", "les amphétamines", "l'anisomycine", "le BrdU"], answer: [0, 1, 2], why: "D : l'anisomycine bloque la synthèse des protéines. E : le BrdU marque les cellules qui se divisent.", src: "diapo 114" },
-      { id: "2fd5cr", q: "Dans la sensibilisation de l'Aplysie, des processus postsynaptiques interviennent aussi :", options: ["l'action de la 5-HT sur le motoneurone", "la modulation des récepteurs AMPA postsynaptiques", "un messager rétrograde qui favorise la plasticité à long terme", "la disparition des synapses du neurone sensoriel", "l'entrée de Ca2+ dans le muscle uniquement"], answer: [0, 1, 2], why: "La vision historique les disait « principalement » présynaptiques ; la diapo 77 ajoute ces processus postsynaptiques.", src: "diapo 77" },
-      { id: "h6c18n", q: "Les deux mécanismes présynaptiques historiques de l'Aplysie :", options: ["l'habituation diminue l'ouverture des canaux Ca2+ voltage-dépendants", "la sensibilisation retarde l'ouverture des canaux K+ voltage-dépendants", "l'habituation retarde l'ouverture des canaux K+", "la sensibilisation diminue l'entrée de Ca2+", "les deux passent par la sérotonine"], answer: [0, 1], why: "C et D : les mécanismes sont inversés. E : seule la sensibilisation passe par la sérotonine (5-HT).", src: "diapo 77" },
-      { q: "Pour étudier la PLT dans l'hippocampe…", options: ["on utilise le circuit trisynaptique classique", "on stimule deux voies, S1 et S2, en simple choc toutes les 15 s, pour avoir une ligne de base", "on mesure le PPSE pendant des heures", "on enregistre dans le cervelet", "on mesure le retrait des branchies"], answer: [0, 1, 2], why: "D : c'est l'hippocampe. E : c'est l'Aplysie.", src: "diapos 82-94" },
-      { q: "Une stimulation de haute fréquence de faible intensité appliquée seule sur S1…", options: ["ne potentialise pas S1", "illustre la coopérativité", "potentialise S1 et S2", "potentialise toujours S1", "illustre la spécificité"], answer: [0, 1], why: "Si on l'associe à une forte stimulation de S2 au même moment, S1 est potentialisée : c'est l'associativité.", src: "diapos 89-94" },
-      { q: "Le « modèle unificateur » de Michmizos et al. (2011)…", options: ["relie PLT et DLT à la quantité de Ca2+ postsynaptique", "prévoit une DLT pour une entrée de Ca2+ faible", "prévoit une PLT pour une entrée de Ca2+ forte", "dit que PLT et DLT n'ont aucun lien", "dit que le Ca2+ n'intervient que dans la DLT"], answer: [0, 1, 2], why: "C'est le schéma [Ca2+] postsynaptique : faible → DLT, forte → PLT.", src: "diapos 104-106" },
-      { q: "Les systèmes neuromodulateurs…", options: ["agissent entre structures et à l'intérieur d'une structure", "comptent un système inhibiteur, le GABA", "partent de quelques milliers de neurones du tronc cérébral", "ont chacun un seul neurone cible", "sont tous des récepteurs ionotropiques"], answer: [0, 1, 2], why: "D : ils sont divergents (1 neurone vers 10⁵). E : ils agissent souvent par des récepteurs métabotropiques.", src: "diapos 109-112" },
+      { lab: "neu-aplysie", q: "Chez l'Aplysie, l'habituation du retrait des branchies…", options: ["s'accompagne d'une baisse de l'entrée de Ca2+ dans le neurone sensoriel", "fait libérer moins de neurotransmetteur", "se traduit à long terme par moins de contacts entre neurone sensoriel et motoneurone", "fait intervenir l'interneurone L29", "augmente le PPSE du motoneurone"], answer: [0, 1, 2], why: "D : L29 intervient dans la sensibilisation. E : le PPSE baisse.", src: "diapos 74 et 79" },
+      { lab: "neu-aplysie", q: "La robustesse de la sensibilisation chez l'Aplysie augmente avec…", options: ["la répétition : 1 choc, puis 4 chocs, puis 4 trains par jour pendant 4 jours", "la baisse de la sérotonine", "l'arrêt de toute stimulation", "l'intensité du stimulus test seulement", "un choc unique très faible"], answer: [0], why: "La diapo 78 compare ces trois conditions : plus on répète, plus c'est robuste.", src: "diapo 78" },
+      { lab: "neu-synapse", q: "Une stimulation de haute fréquence (tétanus) dans l'hippocampe…", options: ["peut durer 1 s à 200 Hz", "induit une potentialisation à long terme", "est suivie de simples chocs toutes les 30 s pour mesurer la réponse", "induit une dépression à long terme", "diminue l'entrée de Ca2+"], answer: [0, 1, 2], why: "D : la DLT vient d'une stimulation de basse fréquence. E : la PLT suppose une forte entrée de Ca2+.", src: "diapos 83-85" },
+      { lab: "neu-synapse", q: "La coopérativité de la PLT signifie que…", options: ["une stimulation de trop faible intensité ne potentialise pas", "il faut activer assez de fibres en même temps", "une voie faible associée à une voie forte est renforcée", "seule la voie stimulée change", "la PLT se transmet à tout le cerveau"], answer: [0, 1], why: "C : c'est l'associativité ; D : la spécificité. E : elle est spécifique de la voie stimulée.", src: "diapos 88-94" },
+      { base: true, lab: "neu-synapse", q: "La dépression à long terme (DLT)…", options: ["suit une stimulation de basse fréquence", "diminue durablement le PPSE", "est spécifique et associative", "suppose une très forte entrée de Ca2+", "n'existe que chez l'Aplysie"], answer: [0, 1, 2], why: "D : une entrée de Ca2+ faible conduit à la DLT. E : elle est étudiée ici dans l'hippocampe.", src: "diapos 96-102" },
+      { base: true, lab: "neu-synapse", q: "Le récepteur NMDA…", options: ["laisse entrer le Ca2+", "s'ouvre quand le neurone postsynaptique est assez actif", "est un récepteur du glutamate", "fait passer le Na+ qui produit la transmission habituelle", "est un récepteur du GABA"], answer: [0, 1, 2], why: "D : c'est le rôle du récepteur AMPA. E : c'est un récepteur du glutamate.", src: "diapos 99-103" },
+      { lab: "neu-volume", q: "Pour Krasne (1978), un système modulateur…", options: ["ne se trouve pas là où la plasticité se produit", "peut en modifier le développement, le maintien et l'expression", "est une synapse entre deux neurones voisins", "agit uniquement sur les muscles", "est un groupe de neurones de l'hippocampe"], answer: [0, 1], why: "Ces systèmes viennent du tronc cérébral, ont peu de neurones et sont divergents.", src: "diapo 108" },
+      { lab: "neu-volume", q: "Les systèmes modulateurs excitateurs, et leur origine :", options: ["noradrénaline, locus coeruleus", "sérotonine, noyaux du raphé", "acétylcholine, noyaux du pont", "dopamine, substance noire et aire tegmentale ventrale", "GABA, locus coeruleus"], answer: [0, 1, 2, 3], why: "E : le GABA est le système modulateur inhibiteur.", src: "diapos 110-111" },
+      { lab: "neu-volume", q: "Dans l'expérience de Lim et al. (2010)…", options: ["on stimule l'hippocampe à haute fréquence", "on enregistre dans le cortex préfrontal", "stimuler en plus le locus coeruleus renforce la PLT", "la clonidine augmente la noradrénaline disponible", "la nisoxétine bloque la recapture de la noradrénaline"], answer: [0, 1, 2, 4], why: "D : la clonidine diminue la noradrénaline disponible ; la PLT est alors presque absente.", src: "diapos 113-114" },
+      { lab: "neu-volume", q: "D'après la diapo 114, jouent aussi sur la recapture des monoamines…", options: ["les antidépresseurs", "la cocaïne", "les amphétamines", "l'anisomycine", "le BrdU"], answer: [0, 1, 2], why: "D : l'anisomycine bloque la synthèse des protéines. E : le BrdU marque les cellules qui se divisent.", src: "diapo 114" },
+      { id: "2fd5cr", lab: "neu-aplysie", q: "Dans la sensibilisation de l'Aplysie, des processus postsynaptiques interviennent aussi :", options: ["l'action de la 5-HT sur le motoneurone", "la modulation des récepteurs AMPA postsynaptiques", "un messager rétrograde qui favorise la plasticité à long terme", "la disparition des synapses du neurone sensoriel", "l'entrée de Ca2+ dans le muscle uniquement"], answer: [0, 1, 2], why: "La vision historique les disait « principalement » présynaptiques ; la diapo 77 ajoute ces processus postsynaptiques.", src: "diapo 77" },
+      { id: "h6c18n", lab: "neu-aplysie", q: "Les deux mécanismes présynaptiques historiques de l'Aplysie :", options: ["l'habituation diminue l'ouverture des canaux Ca2+ voltage-dépendants", "la sensibilisation retarde l'ouverture des canaux K+ voltage-dépendants", "l'habituation retarde l'ouverture des canaux K+", "la sensibilisation diminue l'entrée de Ca2+", "les deux passent par la sérotonine"], answer: [0, 1], why: "C et D : les mécanismes sont inversés. E : seule la sensibilisation passe par la sérotonine (5-HT).", src: "diapo 77" },
+      { lab: "neu-synapse", q: "Pour étudier la PLT dans l'hippocampe…", options: ["on utilise le circuit trisynaptique classique", "on stimule deux voies, S1 et S2, en simple choc toutes les 15 s, pour avoir une ligne de base", "on mesure le PPSE pendant des heures", "on enregistre dans le cervelet", "on mesure le retrait des branchies"], answer: [0, 1, 2], why: "D : c'est l'hippocampe. E : c'est l'Aplysie.", src: "diapos 82-94" },
+      { lab: "neu-synapse", q: "Une stimulation de haute fréquence de faible intensité appliquée seule sur S1…", options: ["ne potentialise pas S1", "illustre la coopérativité", "potentialise S1 et S2", "potentialise toujours S1", "illustre la spécificité"], answer: [0, 1], why: "Si on l'associe à une forte stimulation de S2 au même moment, S1 est potentialisée : c'est l'associativité.", src: "diapos 89-94" },
+      { lab: "neu-synapse", q: "Le « modèle unificateur » de Michmizos et al. (2011)…", options: ["relie PLT et DLT à la quantité de Ca2+ postsynaptique", "prévoit une DLT pour une entrée de Ca2+ faible", "prévoit une PLT pour une entrée de Ca2+ forte", "dit que PLT et DLT n'ont aucun lien", "dit que le Ca2+ n'intervient que dans la DLT"], answer: [0, 1, 2], why: "C'est le schéma [Ca2+] postsynaptique : faible → DLT, forte → PLT.", src: "diapos 104-106" },
+      { lab: "neu-volume", q: "Les systèmes neuromodulateurs…", options: ["agissent entre structures et à l'intérieur d'une structure", "comptent un système inhibiteur, le GABA", "partent de quelques milliers de neurones du tronc cérébral", "ont chacun un seul neurone cible", "sont tous des récepteurs ionotropiques"], answer: [0, 1, 2], why: "D : ils sont divergents (1 neurone vers 10⁵). E : ils agissent souvent par des récepteurs métabotropiques.", src: "diapos 109-112" },
     ],
   },
 

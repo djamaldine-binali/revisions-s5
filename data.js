@@ -125,7 +125,7 @@ export const PLAN = [
   { date: "2026-12-26", tasks: [
     { s: "soc", text: "CM3 : heuristiques, preuve sociale, réciprocité, consistance, partage des émotions (diapos 1 à 20 environ)", learn: "CM3", links: [doc("soc-cm3", "Fiche CM3"), mod("resource", 5075937, "CM 3"), quiz("soc-c", "Mini-examen")] },
     { s: "ppo", text: "CM3 + TD3 : le Code de déontologie, les avis de la CNCDP", learn: "CM3 + TD3", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis"), quiz("ppo-c-quiz", "Quiz pour retenir"), quiz("ppo-c", "Mini-examen")] },
-    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [doc("neu-vid2", "Fiche vidéos 2 et 3"), mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
+    { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [lab("neu-aplysie", "Labo : l'Aplysie"), lab("neu-synapse", "Labo : plus fort, plus faible"), lab("neu-volume", "Labo : le bouton de volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
   ] },
   { date: "2026-12-27", tasks: [
     { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
@@ -150,7 +150,7 @@ export const PLAN = [
     { s: "neu", tag: "2e tour", text: "Les apprentissages, diapos 1 à 18", links: [lab("neu-cloche", "Labo : la cloche et le levier"), lab("neu-habitude", "Labo : s'habituer"), doc("neu-cm1", "Fiche CM1"), neuroSlides, quiz("neu-a", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "La mémoire, diapos 19 à 41", links: [lab("neu-liste", "Labo : début, milieu, fin"), lab("neu-memoires", "Labo : les mémoires"), doc("neu-cm2", "Fiche CM2"), neuroSlides, quiz("neu-b", "Quiz")] },
     { s: "neu", tag: "2e tour", text: "Vidéos 1a et 1b : le cerveau se transforme, diapos 43 à 71", links: [lab("neu-trace", "Labo : la trace d'un souvenir"), lab("neu-fixer", "Labo : fixer, puis garder"), doc("neu-vid1", "Fiche vidéos 1a et 1b"), neuroSlides, quiz("neu-c", "Quiz")] },
-    { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
+    { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [lab("neu-aplysie", "Labo : l'Aplysie"), lab("neu-synapse", "Labo : plus fort, plus faible"), lab("neu-volume", "Labo : le bouton de volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet, le QCM d'entraînement d'AMeTICE, puis toutes les questions ratées", links: [quiz("neu", "Quiz complet"), mod("quiz", 5032011, "QCM d'entraînement"), quiz("a-revoir-neu", "À revoir")] },
   ] },
   { date: "2027-01-01", note: "Bonne année ! Toute la clinique aujourd'hui : l'examen est lundi.", tasks: [

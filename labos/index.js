@@ -8,6 +8,7 @@ import fixer from "./fixer.js";
 import gain from "./gain.js";
 import groupes from "./groupes.js";
 import habitude from "./habitude.js";
+import labyrinthe from "./labyrinthe.js";
 import lecture from "./lecture.js";
 import lien from "./lien.js";
 import liste from "./liste.js";
@@ -25,6 +26,7 @@ export const LABS = {
   "neu-habitude": habitude,
   "neu-liste": liste,
   "neu-memoires": memoires,
+  "neu-labyrinthe": labyrinthe,
   "neu-trace": trace,
   "neu-fixer": fixer,
   "neu-aplysie": aplysie,

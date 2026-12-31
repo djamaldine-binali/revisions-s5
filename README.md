@@ -23,6 +23,8 @@ Put a text and a new `id` in `message.json`, then merge to `main`. The app reads
 
 With `askProgress` instead of `text`, the message has a button that sends her progress (ticked sessions, answers, stars) to the `revision-progress` function of the Supabase project of programme-12-semaines. Nothing is sent before she taps it.
 
+`gifts` offers stars: add `{ "id": "2027-01-05", "title": "…", "reason": "…" }` to the list and leave the earlier ones, so a star sent while the app is closed still arrives. Gift stars open the `REWARDS` of `data.js`, counted since the first one: the reward stays hidden until then, and until it has a `name`. Its ticket is claimed in real life.
+
 ## Quizzes
 
 `quizzes.js` holds one short exam per revision session, in the format of that subject's exam (`multi`, `single`, `english`, `truefalse`, `written`, see `FORMATS`). `written: [...]` adds one question to answer on paper at the end. `memo: true` marks a quiz that only helps to remember the course, for the subjects whose exam is an essay or a case. `#quiz/<id>` opens a part, `#quiz/<subject>` all the parts of a subject, `#quiz/<id>/3` three random questions. `#quiz/a-revoir` (or `#quiz/a-revoir-<subject>`) holds every question still to review (missed, or flagged with the « À revoir » button under the correction, then not yet answered right twice; a right answer in a retry straight after the quiz does not count), plus five basic ones from the same courses: those marked `base: true`, or any question of a `memo` quiz. A question is learnt after two right answers: right once, it is « à confirmer » and comes back before the learnt ones. Options are shuffled: in a `why`, name them as « C et D : … », only the letters before a colon follow.
@@ -33,7 +35,7 @@ Lessons to handle live in `labos/`, one file each (their shared parts are in `sc
 
 `programme.js` holds « Ce qui tombe » (what each exam covers, key dates, the to-do list) and `trame.js` the TER oral script, split by speaker. What the user ticks (sessions done, to-do items, night mode) stays in the browser's `localStorage`.
 
-The « Sauvegarde » card of the Étoiles tab writes the progress (sessions, to-do items, quiz answers, stars) to a JSON file and restores it. Anything new worth keeping goes in `saveBackup`, `isBackup` and `restoreBackup`.
+The « Sauvegarde » card of the Étoiles tab writes the progress (sessions, to-do items, quiz answers, stars, gifts and rewards) to a JSON file and restores it. Anything new worth keeping goes in `saveBackup`, `isBackup` and `restoreBackup`.
 
 ## Regenerate the sheet images
 

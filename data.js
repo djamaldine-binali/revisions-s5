@@ -63,6 +63,12 @@ export const DOCS = {
 
 const neuroSlides = mod("resource", 5031985, "Diaporama complet");
 
+// Opened by the gift stars, counted since the first one. Without a name, a reward stays a surprise.
+export const REWARDS = [
+  { stars: 1, name: "Une tarte framboise pistache" },
+  { stars: 5 },
+];
+
 // The internship: weekdays from 14/12, 9h15-17h15. It ended on 17/12.
 // On those days the sessions are 1 hour each, in the evening.
 export const STAGE = {

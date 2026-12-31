@@ -71,7 +71,7 @@ export default {
       names: [["shape", "forme"], ["work", "fonction"]],
       beats: [() => `${term("model", "La plasticité morphologique", "", "C'est la forme qui change. On dit aussi structurale.")}
         ${term("seen", "La plasticité fonctionnelle", "", "Un neurone active l'autre plus ou moins facilement.")}
-        <p>Ce labo parle de la forme. Le cours y range aussi la <strong>neurogenèse</strong>, la naissance de nouveaux neurones : c'est le prochain labo.</p>`],
+        <p>La lésion, plus loin dans ce labo, montre un changement de forme. Le cours y range aussi la <strong>neurogenèse</strong>, la naissance de nouveaux neurones : c'est le prochain labo.</p>`],
     }),
     {
       title: "Un souvenir entre dans le réseau",

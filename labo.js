@@ -12,7 +12,7 @@ let kept = null;
 
 export function mountLab(host, id, changed) {
   const { steps, start } = LABS[id];
-  if (kept?.id !== id) kept = { id, step: 0, beat: 0, done: new Set(), moved: new Set(), state: start() };
+  if (kept?.id !== id) kept = { id, step: 0, beat: 0, done: new Set(), moved: new Set(), before: {}, state: start() };
   const at = kept;
   const { state } = at;
 
@@ -73,19 +73,29 @@ export function mountLab(host, id, changed) {
   const status = () => ({
     step: at.step,
     count: steps.length,
-    first: at.step === 0 && at.beat === 0,
+    first: at.step === 0 && at.beat === 0 && !at.done.has(0),
     last: isLast(),
     waiting: !isDone(),
   });
 
   function open(step, beat, animated = true) {
     Object.assign(at, { step, beat });
+    at.before[step] ??= structuredClone(state);
     title.textContent = tidy(current().title);
     ask.textContent = beat === 0 ? tidy(current().ask ?? "") : "";
     beatBox.classList.add("in");
     draw(animated);
     words.scrollTop = 0;
     changed(status());
+  }
+
+  // Puts the step back as it was before her gesture.
+  function undo() {
+    for (const key of Object.keys(state)) delete state[key];
+    Object.assign(state, at.before[at.step]);
+    delete at.before[at.step];
+    at.done.delete(at.step);
+    for (const key of at.moved) if (key.startsWith(`${at.step}/`)) at.moved.delete(key);
   }
 
   open(at.step, at.beat, false);
@@ -101,7 +111,12 @@ export function mountLab(host, id, changed) {
     },
     back() {
       if (at.beat > 0) open(at.step, at.beat - 1);
-      else if (at.step > 0) open(at.step - 1, steps[at.step - 1].beats.length - 1);
+      else {
+        const wasDone = at.done.has(at.step);
+        undo();
+        if (wasDone) open(at.step, 0);
+        else open(at.step - 1, steps[at.step - 1].beats.length - 1);
+      }
       words.focus({ preventScroll: true });
     },
     restart() {

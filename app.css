@@ -108,7 +108,7 @@ body.focus main { margin-left: 0; }
 }
 
 /* The recall bell, bottom left of the page */
-.recall { position: fixed; left: 260px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 5; }
+.recall { position: fixed; left: 260px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 5; display: flex; align-items: center; gap: 10px; }
 body.focus .recall { display: none; }
 body:not(.focus) main { padding-bottom: 56px; }
 .recall-base { position: relative; display: flex; align-items: center; width: fit-content; height: 48px; }
@@ -119,6 +119,10 @@ body:not(.focus) main { padding-bottom: 56px; }
 }
 .recall-pill:focus-visible { border-radius: 24px; }
 .recall.open .recall-pill { width: 120px; }
+.reward-pill {
+  display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 16px 0 10px; border-radius: 22px; background: #ffe1ee; color: #a3174f; font-size: 15px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(40, 32, 80, .18), 0 12px 22px -10px rgba(40, 32, 80, .5);
+}
 .recall-bell { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; transform-origin: 50% 22%; }
 .recall-bell .icon { width: 22px; height: 22px; stroke-width: 2.2; }
 .recall.waiting .recall-bell { animation: ring 5s ease-in-out 1s infinite; }

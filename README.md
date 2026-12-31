@@ -23,7 +23,7 @@ Put a text and a new `id` in `message.json`, then merge to `main`. The app reads
 
 With `askProgress` instead of `text`, the message has a button that sends her progress (ticked sessions, answers, stars) to the `revision-progress` function of the Supabase project of programme-12-semaines. Nothing is sent before she taps it.
 
-`gifts` offers stars: add `{ "id": "2027-01-05", "title": "…", "reason": "…" }` to the list and leave the earlier ones, so a star sent while the app is closed still arrives. Gift stars open the `REWARDS` of `data.js`, counted since the first one: the reward stays hidden until then, and until it has a `name`. Its `photo` (cut out, in `rewards/`, also listed in the `SHELL` of `sw.js`) takes the place of the big star. Its ticket is claimed in real life.
+`gifts` offers stars: add `{ "id": "2027-01-05", "title": "…", "reason": "…" }` to the list and leave the earlier ones, so a star sent while the app is closed still arrives. Gift stars open the `REWARDS` of `data.js`, counted since the first one: the reward stays hidden until then, and until it has a `name`. Its `photo` (cut out, in `rewards/`, also listed in the `SHELL` of `sw.js`) takes the place of the big star. Its ticket is claimed in real life. As long as an unlocked reward is unused, a pill next to the recall bell reminds her of it.
 
 ## Admin page
 

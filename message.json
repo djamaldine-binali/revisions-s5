@@ -1,1 +1,2 @@
-{ "id": 2, "askProgress": "Tu m'envoies ta progression ? Je prépare un résumé de ce qu'il te reste à réviser. Ça envoie tes séances cochées, tes réponses aux quiz et tes étoiles." }
+{ "id": 2, "askProgress": "Tu m'envoies ta progression ? Je prépare un résumé de ce qu'il te reste à réviser. Ça envoie tes séances cochées, tes réponses aux quiz et tes étoiles.",
+  "gifts": [{ "id": "2026-12-31", "title": "Bonnes révisions !", "reason": "Pour ta reprise." }] }

@@ -39,6 +39,8 @@ Lessons to handle live in `labos/`, one file each (their shared parts are in `sc
 
 `programme.js` holds « Ce qui tombe » (what each exam covers, key dates, the to-do list) and `trame.js` the TER oral script, split by speaker. What the user ticks (sessions done, to-do items, night mode) stays in the browser's `localStorage`.
 
+The « Relier cet appareil » card of the Étoiles tab asks for access to the server. The device shows a code, the same as in the « Appareils » card of `admin.html`; once accepted there, it receives the stars, words and rewards of the server, and its tickets get a « Utiliser » button. Without a link, the app only reads `message.json` and the `REWARDS` of `data.js`.
+
 The « Sauvegarde » card of the Étoiles tab writes the progress (sessions, to-do items, quiz answers, stars, gifts and rewards) to a JSON file and restores it. Anything new worth keeping goes in `saveBackup`, `isBackup` and `restoreBackup`.
 
 ## Regenerate the sheet images

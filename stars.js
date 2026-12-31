@@ -173,14 +173,43 @@ export function giftStar(title, reason, onclose) {
 }
 
 // The reward takes the place of the big star, in the same lights.
-export function showTicket({ name, photo }) {
-  const panel = wonCard("Bon pour", name, "Montre-moi ce ticket quand tu en as envie.", "Garder mon ticket", closePanel);
+// `use` tells that the ticket is used and says whether that worked; without it, she just shows the ticket.
+export function showTicket({ name, photo }, usedOn, use, onclose) {
+  const later = node('<button type="button" class="btn2">Plus tard</button>');
+  later.addEventListener("click", closePanel);
+  let asked = false;
+  const useTicket = async ({ currentTarget: button }) => {
+    if (!asked) {
+      asked = true;
+      words.textContent = "Tu veux l'utiliser maintenant ? Un ticket ne sert qu'une fois.";
+      button.textContent = "Oui, maintenant";
+      return;
+    }
+    button.disabled = true;
+    words.textContent = "Envoi…";
+    if (await use()) {
+      words.textContent = "C'est envoyé, je m'en occupe !";
+      later.textContent = "Fermer";
+      later.focus();
+      button.remove();
+    } else {
+      words.textContent = "Ce n'est pas parti, ton ticket est toujours valable. Réessaie un peu plus tard.";
+      button.textContent = "Réessayer";
+      button.disabled = false;
+    }
+  };
+  let panel;
+  if (usedOn) panel = wonCard("Bon pour", name, `Utilisé le ${usedOn}.`, "Fermer", closePanel);
+  else if (use) panel = wonCard("Bon pour", name, "Utilise ton ticket quand tu en as envie : je reçois une notification.", "Utiliser", useTicket, later);
+  else panel = wonCard("Bon pour", name, "Montre-moi ce ticket quand tu en as envie.", "Garder mon ticket", closePanel);
+  const words = panel.querySelector(".sub");
+  words.setAttribute("role", "status");
   if (photo) {
     const gem = panel.querySelector(".gem");
     gem.classList.add("photo");
     gem.replaceChildren(node(`<img src="${photo}" alt="" draggable="false">`));
   }
-  openPanel("Ma récompense", panel);
+  openPanel("Ma récompense", panel, onclose);
 }
 
 // ---------- Placing a star

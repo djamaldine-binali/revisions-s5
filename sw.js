@@ -137,3 +137,14 @@ async function saveDocs() {
   // A failed image is simply fetched again the next time the app opens.
   await Promise.allSettled(missing.map((url) => cache.add(url)));
 }
+
+// A reward ticket was used: only the phones that asked for it on tickets.html get this.
+self.addEventListener("push", (event) => {
+  const { title, body } = event.data.json();
+  event.waitUntil(self.registration.showNotification(title, { body, icon: "icons/icon-192.png" }));
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil(self.clients.openWindow("tickets.html"));
+});

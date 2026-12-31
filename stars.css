@@ -156,3 +156,9 @@
   .rising, .dust, .glint, .twinkle, .sheen { display: none; }
   .crowned .sheet .blot { visibility: hidden; animation: none; }
 }
+
+/* The page that asks to be told when a ticket is used */
+.alerts { align-items: flex-start; }
+.alerts h1 { font-family: var(--serif); font-size: 32px; line-height: 1.1; }
+.alerts .state { font-weight: 600; }
+.alerts .state:empty { display: none; }

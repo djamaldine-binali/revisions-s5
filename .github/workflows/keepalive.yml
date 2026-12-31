@@ -1,0 +1,21 @@
+name: Keep the server awake
+
+# Free Supabase projects pause after a quiet week: one real query a day avoids it.
+on:
+  schedule:
+    - cron: "40 3 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          token=$(printf '0%.0s' $(seq 64))
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            -H 'Content-Type: application/json' -d "{\"token\":\"$token\",\"stars\":1}" \
+            https://mnmchzyptqpjmugxnvkt.supabase.co/functions/v1/use-ticket)
+          # an unknown device is refused, after the database has been read
+          test "$status" = 403

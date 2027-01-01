@@ -71,7 +71,9 @@
 .goal { display: flex; align-items: center; margin-top: 4px; }
 
 /* The board */
-.tray { display: flex; align-items: center; gap: 14px; padding: 10px 16px; }
+.sky { display: flex; flex-direction: column; gap: 16px; }
+/* follows the scroll, so the star and any blot fit on a small screen together */
+.tray { position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 3; display: flex; align-items: center; gap: 14px; padding: 10px 16px; }
 .tray .star { cursor: grab; touch-action: none; }
 .tray .star:active { cursor: grabbing; }
 @media (prefers-reduced-motion: no-preference) { .tray .star { animation: wait 1.9s ease-in-out infinite alternate; } }

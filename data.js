@@ -53,7 +53,7 @@ export const DOCS = {
   "ppo-cm1": { subject: "ppo", title: "PPO · CM1 · Psychologie sociale appliquée" },
   "ppo-cm2": { subject: "ppo", title: "PPO · CM2 · Préparer, vivre et raconter son stage" },
   "ppo-cm3": { subject: "ppo", title: "PPO · CM3 · Le Code de déontologie" },
-  "ppo-td11": { subject: "ppo", title: "PPO · TD 11 · Le travail en groupe" },
+  "ppo-td11": { subject: "ppo", title: "PPO · CM 11 et TD 11 · Le travail en groupe" },
   "ter-diapo": { subject: "ter", title: "TER · Le diaporama de l'oral (corrigé le 12/12)" },
   "ang-td1": { subject: "ang", title: "Anglais · TD1 et teste-toi" },
   "ang-cm12": { subject: "ang", title: "Anglais · CM1 et CM2 · Articles, CBT, QALMRI" },
@@ -137,7 +137,7 @@ export const PLAN = [
     { s: "neu", text: "Vidéos 2 + 3, diapos 72 à 114 : Aplysie, PLT, DLT, neuromodulation", learn: "diapos 72 à 114", links: [lab("neu-aplysie"), lab("neu-synapse"), lab("neu-volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), mod("url", 5119010, "Vidéo 2"), mod("url", 5123495, "Vidéo 3"), neuroSlides, quiz("neu-d", "Mini-examen")] },
   ] },
   { date: "2026-12-27", tasks: [
-    { s: "ppo", text: "CM 11 et 12 de décembre, au programme : méthodes des groupes, analyse de pratiques (notes à récupérer) + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen")] },
+    { s: "ppo", text: "CM 11 et TD 11 : les méthodes des groupes + 2e tour des articles clés du Code", learn: "décembre + Code", links: [doc("ppo-td11", "Fiche CM 11 et TD 11"), doc("ppo-cm3", "Fiche CM3"), course(162666, "Page du cours"), quiz("ppo-d-quiz", "Quiz pour retenir"), quiz("ppo-d", "Mini-examen"), quiz("ppo-e", "Mini-examen sur les groupes")] },
   ] },
   { date: "2026-12-28", tasks: [
     { s: "sta", text: "CM1 + TD1 : le modèle linéaire, comparer des groupes", learn: "CM1 + TD1", links: [lab("sta-droite"), lab("sta-lien"), lab("sta-groupes"), doc("sta-cm1", "Fiche CM1 et TD1"), quiz("sta-a", "Mini-examen")] },
@@ -167,7 +167,7 @@ export const PLAN = [
     { s: "ppo", tag: "2e tour", text: "CM1 et TD1 : la psychologie sociale appliquée", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz")] },
     { s: "ppo", tag: "2e tour", text: "CM2 et TD2 : préparer, vivre et raconter son stage", links: [doc("ppo-cm2", "Fiche CM2"), quiz("ppo-b-quiz", "Quiz")] },
     { s: "ppo", tag: "2e tour", text: "CM3 et TD3 : le Code de déontologie, les avis de la CNCDP", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis"), quiz("ppo-c-quiz", "Quiz")] },
-    { s: "ppo", tag: "2e tour", text: "TD 11 : le travail en groupe, et les articles clés du Code", links: [doc("ppo-td11", "Fiche TD 11"), quiz("ppo-d-quiz", "Quiz")] },
+    { s: "ppo", tag: "2e tour", id: "TD 11 : le travail en groupe, et les articles clés du Code", text: "CM 11 et TD 11 : le travail en groupe, et les articles clés du Code", links: [doc("ppo-td11", "Fiche CM 11 et TD 11"), quiz("ppo-d-quiz", "Quiz"), quiz("ppo-e", "Mini-cas")] },
     { s: "ppo", tag: "format examen", text: "Une question longue sur un cas professionnel, en 1h30, sans document", links: [quiz("ppo-examen-1", "Examen blanc 1"), quiz("ppo-examen-2", "Examen blanc 2"), doc("ppo-cm3", "Fiche CM3")] },
   ] },
   { date: "2027-01-02", note: "Toute la clinique aujourd'hui : l'examen est lundi.", tasks: [

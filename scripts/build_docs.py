@@ -51,7 +51,7 @@ SOURCES = {
     "ppo-cm1": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 1, 8),
     "ppo-cm2": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 9, 14),
     "ppo-cm3": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 15, 21),
-    "ppo-td11": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 23, 26),
+    "ppo-td11": ("Sociale PPO/" + FICHES.format("Sociale PPO"), 23, 28),
     # the lexique page (4) is the teacher's own list, so it stays out of this public repository
     "ang-td1": ("Anglais/" + FICHES.format("Anglais"), 1, 3),
     "ang-cm12": ("Anglais/" + FICHES.format("Anglais"), 5, 6),

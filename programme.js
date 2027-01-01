@@ -106,7 +106,7 @@ export const PROGRAMME = [
         line("Les CM et TD 11 et 12 de décembre : méthodes des groupes (2/12 et 3/12), puis analyse de pratiques de stage (9/12).", { sure: true, src: "V. Fointiat, 16/12" }),
         line("Le diaporama du CM 11 est sur AMeTICE (vérifié le 1/01). La séance du 9/12 n'en a pas."),
       ] },
-      { title: "L'épreuve", links: [{ quiz: "ppo-examen-1", label: "Examen blanc 1" }, { quiz: "ppo-examen-2", label: "Examen blanc 2" }], lines: [
+      { title: "L'épreuve", links: [{ doc: "ppo-mots", label: "Fiche des mots pour rédiger" }, { quiz: "ppo-examen-1", label: "Examen blanc 1" }, { quiz: "ppo-examen-2", label: "Examen blanc 2" }], lines: [
         line("Écrit d'1h30, sans document : une question longue sur un cas professionnel."),
       ] },
       { title: "Pas au programme", lines: [
@@ -116,7 +116,7 @@ export const PROGRAMME = [
       { title: "Devant l'examen", lines: [
         line("J-3 : un cas rédigé en 1h30."),
         line("J-2 : les articles clés des codes de déontologie et les avis de la CNCDP."),
-        line("J-1 : tes fiches CM 1 à CM 3, et la fiche CM 11 et TD 11."),
+        line("J-1 : tes fiches CM 1 à CM 3, la fiche CM 11 et TD 11, puis la fiche des mots pour rédiger."),
       ] },
     ],
   },

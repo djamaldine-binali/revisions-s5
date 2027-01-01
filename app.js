@@ -1711,6 +1711,8 @@ const stars = load("stars", []);
 const STAR_SUBJECTS = ["cli", "soc", "ppo", "neu", "mep", "sta", "ang"];
 let starSubject = "cli";
 let newStar = null;
+let chosenStar = null;
+let choosingStar = false;
 let revealing = null;
 
 // A written exercise has no score and a mock exam is not a quiz: neither gives a star.
@@ -1729,6 +1731,12 @@ function starIds(subject) {
 function starSubjectOf(id) {
   const merged = MERGED_DOCS[id.replace("doc/", "")];
   return merged ? DOCS[merged].subject : STAR_SUBJECTS.find((subject) => starIds(subject).includes(id));
+}
+
+function starName(id) {
+  const { quizzes, docs } = starList(starSubjectOf(id));
+  const merged = MERGED_DOCS[id.replace("doc/", "")];
+  return [...quizzes, ...docs].find((item) => item.id === (merged ? `doc/${merged}` : id)).name;
 }
 
 function earnStar(id) {
@@ -1760,11 +1768,13 @@ const boardFull = (subject) => countedOn(subject) === starIds(subject).length;
 const hasBadge = (subject) => boardFull(subject) && subject !== revealing;
 
 function placeStar(subject, x, y) {
-  const waiting = waitingStars().find((one) => starSubjectOf(one.id) === subject);
-  if (!waiting) {
-    say(`Pas d'étoile à poser sur ${SUBJECTS[subject]}.`);
+  const expected = starSubjectOf(chosenStar);
+  if (subject !== expected) {
+    say(`Cette étoile va sur ${SUBJECTS[expected]}.`);
     return;
   }
+  const waiting = stars.find((one) => one.id === chosenStar);
+  chosenStar = null;
   const inside = (value) => Math.min(94, Math.max(6, value));
   Object.assign(waiting, { x: inside(x), y: inside(y), angle: Math.round(Math.random() * 36 - 18) });
   save("stars", stars);
@@ -1796,9 +1806,51 @@ function openParty(subject) {
   });
 }
 
+function chooseStar(id) {
+  chosenStar = id;
+  choosingStar = false;
+  route();
+  document.querySelector('[data-focus="pick-star"]').focus({ preventScroll: true });
+  document.querySelector(".board .target").scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
+}
+
+// She picks the star first, so touching a blot never places one by surprise.
+function starTray(waiting, ondrop) {
+  const only = waiting.length === 1;
+  const shape = star(76);
+  if (chosenStar) shape.addEventListener("pointerdown", (event) => dragStar(event, (cell, end) => cell && ondrop(cell, end)));
+  const pick = () => {
+    if (only && !chosenStar) {
+      chooseStar(waiting[0].id);
+      return;
+    }
+    choosingStar = !only && (chosenStar !== null || !choosingStar);
+    chosenStar = null;
+    route();
+  };
+  let title = plural(waiting.length, "étoile à poser", "étoiles à poser");
+  let hint = only ? "Touche l'étoile quand tu veux la poser." : "Touche l'étoile, puis choisis celle que tu veux poser.";
+  if (chosenStar) {
+    title = starName(chosenStar);
+    hint = `Touche la tache « ${SUBJECTS[starSubjectOf(chosenStar)]} » là où tu la veux, ou fais glisser l'étoile.`;
+  }
+  return el("div", { class: `card tray ${chosenStar ? "chosen" : ""}` },
+    el("div", { class: "tray-in" },
+      el("button", { type: "button", "data-focus": "pick-star", "aria-label": chosenStar ? "Changer d'avis" : "Choisir l'étoile à poser", "aria-expanded": only ? undefined : String(choosingStar), onclick: pick }, shape),
+      el("div", {}, el("strong", {}, title), el("span", {}, hint)),
+    ),
+    choosingStar ? el("div", { class: "picks" }, waiting.map(({ id }) => {
+      const subject = starSubjectOf(id);
+      return el("button", { type: "button", class: "li", onclick: () => chooseStar(id) },
+        blot(subject, 28),
+        el("span", { class: "txt" }, el("span", { class: "t1" }, `${SUBJECTS[subject]} · ${id.startsWith("doc/") ? "fiche lue" : "quiz sans faute"}`), el("span", { class: "t2" }, starName(id))),
+      );
+    })) : null,
+  );
+}
+
 function renderStars(main) {
   const waiting = waitingStars();
-  const targets = STAR_SUBJECTS.filter((subject) => waiting.some((one) => starSubjectOf(one.id) === subject));
   const pointIn = (cell, event) => {
     const box = cell.querySelector(".sheet").getBoundingClientRect();
     return [((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.height) * 100];
@@ -1808,7 +1860,7 @@ function renderStars(main) {
     const placed = placedOn(subject);
     const total = starIds(subject).length;
     const complete = hasBadge(subject);
-    const target = targets.includes(subject);
+    const target = chosenStar !== null && starSubjectOf(chosenStar) === subject;
     let label = `${total} étoiles à gagner`;
     if (complete) label = "Badge complet";
     else if (placed.length) label = `${countedOn(subject)} sur ${total}`;
@@ -1816,7 +1868,7 @@ function renderStars(main) {
     ink.style.backgroundImage = dye(placed);
     return el(
       "button",
-      { type: "button", class: `${target ? "target" : ""} ${complete ? "complete" : ""}`, "data-s": subject, "data-focus": `stars-${subject}`, "aria-pressed": target ? undefined : String(subject === starSubject), "aria-label": `${SUBJECTS[subject]}, ${label}${target ? ". Poser une étoile ici" : ""}`, onclick: (event) => {
+      { type: "button", class: `${target ? "target" : ""} ${complete ? "complete" : ""}`, "data-s": subject, "data-focus": `stars-${subject}`, "aria-pressed": target ? undefined : String(subject === starSubject), "aria-label": `${SUBJECTS[subject]}, ${label}${target ? ". Poser l'étoile ici" : ""}`, onclick: (event) => {
         // a click from the keyboard has no position: the star goes to the middle
         if (target) placeStar(subject, ...(event.detail ? pointIn(event.currentTarget, event) : [50, 45]));
         else {
@@ -1830,17 +1882,7 @@ function renderStars(main) {
     );
   });
 
-  let tray = null;
-  if (targets.length) {
-    const waitingStar = star(76);
-    waitingStar.addEventListener("pointerdown", (event) => dragStar(event, (cell, end) => {
-      if (cell) placeStar(cell.dataset.s, ...pointIn(cell, end));
-    }));
-    const places = new Intl.ListFormat("fr", { type: "disjunction" }).format(targets.map((subject) => SUBJECTS[subject]));
-    tray = el("div", { class: "card tray" }, waitingStar, el("div", {},
-      el("strong", {}, waiting.length > 1 ? `${waiting.length} étoiles à poser` : "Ta nouvelle étoile"),
-      el("span", {}, `${waiting.length > 1 ? "Pose-les" : "Pose-la"} quand tu veux sur ${places} : touche la tache, ou fais glisser l'étoile.`)));
-  }
+  const tray = waiting.length ? starTray(waiting, (cell, end) => placeStar(cell.dataset.s, ...pointIn(cell, end))) : null;
 
   const { quizzes, docs } = starList(starSubject);
   const rows = (items) => items.map(({ id, name }) => {
@@ -2264,6 +2306,8 @@ function route() {
     cameFromApp = lastHash !== null;
     // a sheet opened again from elsewhere starts at its first page
     if (name === "doc" && !lastHash?.startsWith("#doc/")) docState = { id: null, page: 0 };
+    chosenStar = null;
+    choosingStar = false;
     lastHash = hash;
   }
   renderedDay = today();

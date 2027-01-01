@@ -1,4 +1,4 @@
-export const DOC_VERSION = 1798809109;
+export const DOC_VERSION = 1798820147;
 export const DOC_PAGES = {
   "sta-cm1": {
     "count": 14,
@@ -114,6 +114,10 @@ export const DOC_PAGES = {
   },
   "ppo-td11": {
     "count": 6,
+    "ratio": 1.4148
+  },
+  "ppo-mots": {
+    "count": 8,
     "ratio": 1.4148
   },
   "ang-td1": {

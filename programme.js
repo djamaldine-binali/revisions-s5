@@ -22,7 +22,6 @@ export const TODO = [
   { id: "neu-sondage", text: "Répondre au sondage de F. Chaillan pour la séance de révision de neuro sur Zoom (lien en haut de la page du cours).", until: "2026-12-12" },
   { id: "ter-creneau", text: "Inscrire le groupe au créneau de l'oral du TER, si ce n'est pas fait." },
   { id: "sta-forum", text: "Une question sur le cours de stats : la poser sur le forum avant le 20/12.", until: "2026-12-20" },
-  { id: "ppo-notes", text: "Récupérer des notes du CM 11 de PPO, « méthodes des groupes » (2/12) : il est au programme et rien n'est sur AMeTICE." },
 ];
 
 const line = (t, extra = {}) => ({ t, ...extra });
@@ -105,7 +104,7 @@ export const PROGRAMME = [
       { title: "À réviser", lines: [
         line("Les trois premières semaines : CM 1 + TD 1 (le stage, ses objectifs), CM 2 + TD 2 (préparer et observer son stage), CM 3 + TD 3 (code de déontologie, avis de la CNCDP).", { sure: true }),
         line("Les CM et TD 11 et 12 de décembre : méthodes des groupes (2/12 et 3/12), puis analyse de pratiques de stage (9/12).", { sure: true, src: "V. Fointiat, 16/12" }),
-        line("Aucun support de ces cours n'est sur AMeTICE (vérifié le 20/12) : récupérer des notes."),
+        line("Le diaporama du CM 11 est sur AMeTICE (vérifié le 1/01). La séance du 9/12 n'en a pas."),
       ] },
       { title: "L'épreuve", links: [{ quiz: "ppo-examen-1", label: "Examen blanc 1" }, { quiz: "ppo-examen-2", label: "Examen blanc 2" }], lines: [
         line("Écrit d'1h30, sans document : une question longue sur un cas professionnel."),
@@ -117,7 +116,7 @@ export const PROGRAMME = [
       { title: "Devant l'examen", lines: [
         line("J-3 : un cas rédigé en 1h30."),
         line("J-2 : les articles clés des codes de déontologie et les avis de la CNCDP."),
-        line("J-1 : tes fiches CM 1 à CM 3."),
+        line("J-1 : tes fiches CM 1 à CM 3, et la fiche CM 11 et TD 11."),
       ] },
     ],
   },

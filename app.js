@@ -1760,10 +1760,9 @@ const boardFull = (subject) => countedOn(subject) === starIds(subject).length;
 const hasBadge = (subject) => boardFull(subject) && subject !== revealing;
 
 function placeStar(subject, x, y) {
-  const [waiting] = waitingStars();
-  const expected = starSubjectOf(waiting.id);
-  if (subject !== expected) {
-    say(`Cette étoile va sur ${SUBJECTS[expected]}.`);
+  const waiting = waitingStars().find((one) => starSubjectOf(one.id) === subject);
+  if (!waiting) {
+    say(`Pas d'étoile à poser sur ${SUBJECTS[subject]}.`);
     return;
   }
   const inside = (value) => Math.min(94, Math.max(6, value));
@@ -1799,7 +1798,7 @@ function openParty(subject) {
 
 function renderStars(main) {
   const waiting = waitingStars();
-  const target = waiting.length ? starSubjectOf(waiting[0].id) : null;
+  const targets = STAR_SUBJECTS.filter((subject) => waiting.some((one) => starSubjectOf(one.id) === subject));
   const pointIn = (cell, event) => {
     const box = cell.querySelector(".sheet").getBoundingClientRect();
     return [((event.clientX - box.left) / box.width) * 100, ((event.clientY - box.top) / box.height) * 100];
@@ -1809,6 +1808,7 @@ function renderStars(main) {
     const placed = placedOn(subject);
     const total = starIds(subject).length;
     const complete = hasBadge(subject);
+    const target = targets.includes(subject);
     let label = `${total} étoiles à gagner`;
     if (complete) label = "Badge complet";
     else if (placed.length) label = `${countedOn(subject)} sur ${total}`;
@@ -1816,7 +1816,7 @@ function renderStars(main) {
     ink.style.backgroundImage = dye(placed);
     return el(
       "button",
-      { type: "button", class: `${subject === target ? "target" : ""} ${complete ? "complete" : ""}`, "data-s": subject, "data-focus": `stars-${subject}`, "aria-pressed": target ? undefined : String(subject === starSubject), "aria-label": `${SUBJECTS[subject]}, ${label}${subject === target ? ". Poser l'étoile ici" : ""}`, onclick: (event) => {
+      { type: "button", class: `${target ? "target" : ""} ${complete ? "complete" : ""}`, "data-s": subject, "data-focus": `stars-${subject}`, "aria-pressed": target ? undefined : String(subject === starSubject), "aria-label": `${SUBJECTS[subject]}, ${label}${target ? ". Poser une étoile ici" : ""}`, onclick: (event) => {
         // a click from the keyboard has no position: the star goes to the middle
         if (target) placeStar(subject, ...(event.detail ? pointIn(event.currentTarget, event) : [50, 45]));
         else {
@@ -1831,14 +1831,15 @@ function renderStars(main) {
   });
 
   let tray = null;
-  if (target) {
+  if (targets.length) {
     const waitingStar = star(76);
     waitingStar.addEventListener("pointerdown", (event) => dragStar(event, (cell, end) => {
       if (cell) placeStar(cell.dataset.s, ...pointIn(cell, end));
     }));
+    const places = new Intl.ListFormat("fr", { type: "disjunction" }).format(targets.map((subject) => SUBJECTS[subject]));
     tray = el("div", { class: "card tray" }, waitingStar, el("div", {},
       el("strong", {}, waiting.length > 1 ? `${waiting.length} étoiles à poser` : "Ta nouvelle étoile"),
-      el("span", {}, `Fais-la glisser sur la tache de ${SUBJECTS[target]}, ou touche l'endroit où tu la veux.`)));
+      el("span", {}, `${waiting.length > 1 ? "Pose-les" : "Pose-la"} quand tu veux sur ${places} : touche la tache, ou fais glisser l'étoile.`)));
   }
 
   const { quizzes, docs } = starList(starSubject);
@@ -1850,9 +1851,11 @@ function renderStars(main) {
   const mark = hasBadge(starSubject) ? el("span", { class: "mini-medal", style: "width: 28px; height: 25px" }, badge(starSubject)) : blot(starSubject, 28);
   main.replaceChildren(phoneTop(), el("div", { class: "wrap" },
     pageHead(`${plural(placedCount, "étoile", "étoiles")}, ${plural(STAR_SUBJECTS.filter(hasBadge).length, "badge", "badges")}`, "Mes étoiles"),
-    tray,
     gifts.length ? rewardsCard() : null,
-    el("div", { class: "board", onpointermove: followMouse }, cells, el("p", { class: "rule" }, "Une étoile par quiz sans faute, une par fiche lue jusqu'au bout. Toutes réunies : un badge.")),
+    el("div", { class: "sky" },
+      tray,
+      el("div", { class: "board", onpointermove: followMouse }, cells, el("p", { class: "rule" }, "Une étoile par quiz sans faute, une par fiche lue jusqu'au bout. Toutes réunies : un badge.")),
+    ),
     card(
       el("div", { class: "card-h big" }, mark, el("h2", {}, SUBJECTS[starSubject]), el("span", { class: "meta" }, `${countedOn(starSubject)} sur ${quizzes.length + docs.length}`)),
       el("h3", { class: "part" }, "Quiz sans faute"), rows(quizzes),

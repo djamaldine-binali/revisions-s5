@@ -163,19 +163,19 @@ export const PLAN = [
     { s: "neu", tag: "2e tour", text: "Vidéos 2 et 3 : la synapse s'ajuste, diapos 72 à 114", links: [lab("neu-aplysie"), lab("neu-synapse"), lab("neu-volume"), doc("neu-vid2", "Fiche vidéos 2 et 3"), neuroSlides, quiz("neu-d", "Quiz")] },
     { s: "neu", tag: "format examen", text: "Le quiz complet, le QCM d'entraînement d'AMeTICE, puis toutes les questions ratées", links: [quiz("neu", "Quiz complet"), mod("quiz", 5032011, "QCM d'entraînement"), quiz("a-revoir-neu", "À revoir")] },
   ] },
-  { date: "2027-01-01", note: "Bonne année ! Toute la clinique aujourd'hui : l'examen est lundi.", tasks: [
-    { s: "cli", tag: "2e tour", text: "CM1 et TD1 : le normal et la folie", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-td1", "Fiche TD1"), quiz("cli-a-quiz", "Quiz CM1"), quiz("cli-c-quiz", "Quiz TD1")] },
-    { s: "cli", tag: "2e tour", text: "CM2 : les aliénistes", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz CM2")] },
-    { s: "cli", tag: "2e tour", text: "CM3 : l'approche phénoménologique", links: [doc("cli-cm3", "Fiche CM3"), quiz("cli-d-quiz", "Quiz CM3")] },
-    { s: "cli", tag: "2e tour", text: "Les textes : les auteurs à citer, puis les lignes de correction", links: [doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes"), quiz("cli-e-court", "Réponses courtes sur les textes"), section(1450920, "Lignes de correction")] },
-    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur papier, puis la copie rédigée pour comparer", links: [quiz("cli-examen-1", "Examen blanc 1"), doc("cli-textes", "Fiche des textes"), mod("resource", 4758517, "Anciens sujets")] },
-  ] },
-  { date: "2027-01-02", note: "Toute la PPO aujourd'hui.", tasks: [
+  { date: "2027-01-01", note: "Bonne année ! Toute la PPO aujourd'hui.", tasks: [
     { s: "ppo", tag: "2e tour", text: "CM1 et TD1 : la psychologie sociale appliquée", links: [doc("ppo-cm1", "Fiche CM1"), quiz("ppo-a-quiz", "Quiz")] },
     { s: "ppo", tag: "2e tour", text: "CM2 et TD2 : préparer, vivre et raconter son stage", links: [doc("ppo-cm2", "Fiche CM2"), quiz("ppo-b-quiz", "Quiz")] },
     { s: "ppo", tag: "2e tour", text: "CM3 et TD3 : le Code de déontologie, les avis de la CNCDP", links: [doc("ppo-cm3", "Fiche CM3"), mod("folder", 4985612, "Codes et avis"), quiz("ppo-c-quiz", "Quiz")] },
     { s: "ppo", tag: "2e tour", text: "TD 11 : le travail en groupe, et les articles clés du Code", links: [doc("ppo-td11", "Fiche TD 11"), quiz("ppo-d-quiz", "Quiz")] },
     { s: "ppo", tag: "format examen", text: "Une question longue sur un cas professionnel, en 1h30, sans document", links: [quiz("ppo-examen-1", "Examen blanc 1"), quiz("ppo-examen-2", "Examen blanc 2"), doc("ppo-cm3", "Fiche CM3")] },
+  ] },
+  { date: "2027-01-02", note: "Toute la clinique aujourd'hui : l'examen est lundi.", tasks: [
+    { s: "cli", tag: "2e tour", text: "CM1 et TD1 : le normal et la folie", links: [doc("cli-cm1", "Fiche CM1"), doc("cli-td1", "Fiche TD1"), quiz("cli-a-quiz", "Quiz CM1"), quiz("cli-c-quiz", "Quiz TD1")] },
+    { s: "cli", tag: "2e tour", text: "CM2 : les aliénistes", links: [doc("cli-cm2", "Fiche CM2"), quiz("cli-b-quiz", "Quiz CM2")] },
+    { s: "cli", tag: "2e tour", text: "CM3 : l'approche phénoménologique", links: [doc("cli-cm3", "Fiche CM3"), quiz("cli-d-quiz", "Quiz CM3")] },
+    { s: "cli", tag: "2e tour", text: "Les textes : les auteurs à citer, puis les lignes de correction", links: [doc("cli-textes", "Fiche des textes"), quiz("cli-e-quiz", "Quiz des textes"), quiz("cli-e-court", "Réponses courtes sur les textes"), section(1450920, "Lignes de correction")] },
+    { s: "cli", tag: "format examen", text: "Une dissertation complète en 2 h, sur papier, puis la copie rédigée pour comparer", links: [quiz("cli-examen-1", "Examen blanc 1"), doc("cli-textes", "Fiche des textes"), mod("resource", 4758517, "Anciens sujets")] },
   ] },
   { date: "2027-01-03", note: "Toute la Sociale A, puis 30 min de clinique pour demain. Couche-toi tôt.", tasks: [
     { s: "soc", tag: "2e tour", text: "Chapitre 1 : les facteurs généraux de la communication", links: [doc("soc-ch1", "Fiche chapitre 1"), quiz("soc-a", "Quiz")] },
